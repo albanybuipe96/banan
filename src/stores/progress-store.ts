@@ -2,19 +2,22 @@
 import { defineStore } from 'pinia'
 import type { KeyTotals } from '../../shared/learning'
 import { useLearningStore } from './learning-store'
-import { HOME_ROW_WORDS } from '@/content/words/home-row'
 import { localDay } from '@/domain/dates'
-import { partId, partsInOrder, type LessonPart } from '@/domain/path/lessons'
+import { weakKeysOf } from '@/domain/drills/weak-keys'
+import {
+  keysLearnedBy,
+  LESSON_COUNT,
+  LESSON_PARTS,
+  partId,
+  type LessonPart,
+} from '@/domain/path/lessons'
 import { attemptsOf, currentPart, isMastered, isOpen, passesOf } from '@/domain/path/mastery'
 import type { Attempts } from '@/domain/path/mastery'
 import type { TypingResult } from '@/domain/typing/results'
 
-/** The lessons that have their words so far. */
-export const LESSONS_READY = Math.max(...Object.keys(HOME_ROW_WORDS).map(Number))
-
 export const useProgressStore = defineStore('progress', {
   getters: {
-    parts: (): LessonPart[] => partsInOrder(LESSONS_READY),
+    parts: (): readonly LessonPart[] => LESSON_PARTS,
     attempts(): Attempts {
       const learning = useLearningStore()
       return attemptsOf(learning.data.attempts, learning.learnerId)
@@ -30,6 +33,14 @@ export const useProgressStore = defineStore('progress', {
     },
     passes(): (part: LessonPart) => number {
       return (part) => passesOf(part, this.attempts)
+    },
+    /** The letters to take care of, worst first; none when all goes well. */
+    weakKeys(): string[] {
+      const { data, learnerId } = useLearningStore()
+      return weakKeysOf(data.keyDays, learnerId, keysLearnedBy(this.lessonReached), new Date())
+    },
+    lessonReached(): number {
+      return this.current?.lesson ?? LESSON_COUNT
     },
     /** The part that follows this one, or null after the last. */
     after(): (part: LessonPart) => LessonPart | null {

@@ -24,7 +24,8 @@ export async function openAsLearner(page: Page, mastered: string[] = [], layout:
 /** Presses the key the screen asks for; returns its code. */
 export async function pressNext(page: Page): Promise<string> {
   const code = (await page.locator('.key.next').getAttribute('data-code'))!
-  await page.keyboard.press(code)
+  const shift = (await page.locator('.shift.held').count()) ? 'Shift+' : ''
+  await page.keyboard.press(shift + code)
   return code
 }
 

@@ -15,6 +15,7 @@ const place = computed(() => (props.press ? placeOf(props.press.code) : undefine
     <template v-else-if="place">
       {{ t.practice.nextLetter }} <b>{{ character }}</b> {{ t.practice.fingers[place.finger] }}
       {{ t.practice.hands[place.hand] }}
+      <template v-if="press?.shift">{{ t.practice.withShift }}</template>
     </template>
   </p>
 </template>

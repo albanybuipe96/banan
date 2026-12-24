@@ -9,8 +9,13 @@ export const practice = {
     paragraphs: 'الفِقرات',
     essays: 'الـمقالات',
   },
-  headings: { keys: 'مفتاحان جديدان', words: 'كلمات من الـحروف التي تعلّمتها' },
-  back: 'العودة إلـىٰ الدروس',
+  parts: { keys: 'الـمفاتيح', words: 'الكلمات', review: 'حروف تحتاج إلـىٰ عناية' },
+  headings: {
+    keys: 'مفتاحان جديدان',
+    words: 'كلمات من الـحروف التي تعلّمتها',
+    review: 'حروف تحتاج إلـىٰ عناية',
+  },
+  back: 'العودة إلـىٰ الـمسار',
 
   accuracy: 'الدقّة',
   speed: 'السرعة',
@@ -30,12 +35,14 @@ export const practice = {
     thumb: 'بالإبهام',
   },
   hands: { right: 'من اليد اليمنى', left: 'من اليد اليسرى' },
+  withShift: 'مع مفتاح Shift',
   keyboard: 'لوحة الـمفاتيح',
 }
 
 export const result = {
   mastered: 'أتقنتَ هٰذا الـجزء',
   passed: 'أحسنتَ! مرّة أخرى وتُتقنه',
+  reviewed: 'أحسنتَ! تحسّنت هٰذه الـحروف',
   notYet: 'اقتربتَ، فأعِد الـمحاولة',
   needsAccuracy: (percent: string) => `الـمطلوب دقّة ${percent}، فلا تستعجل.`,
   needsSpeed: (speed: string) => `دقّتك حسنة، والـمطلوب سرعة ${speed}.`,

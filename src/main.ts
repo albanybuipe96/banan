@@ -3,7 +3,7 @@ import './styles/fonts.css'
 import './styles/base.css'
 import './styles/header.css'
 import './styles/learners.css'
-import './styles/lessons.css'
+import './styles/path.css'
 import './styles/practice.css'
 import './styles/keyboard.css'
 

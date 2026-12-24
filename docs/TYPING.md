@@ -30,6 +30,13 @@ mastered when its marks are met twice (`mastery.ts`), which opens the next. What
 ## Drills (`domain/drills/`)
 
 A keys drill starts with the two new keys alone, then mixes in the earlier ones, half the letters
-staying new. Letters put together by chance can spell a coarse word, so a group holding one of the
+staying new. ة and ى only ever end a group, as they only ever end a word. Letters put together by chance can spell a coarse word, so a group holding one of the
 words in `unwanted-words.ts` is made again. A words drill takes its words from `src/content/words/`.
 Chance comes from a seed (`random.ts`), so tests can repeat a drill.
+
+## Weak keys (`weak-keys.ts`)
+
+A letter is weak when, over the last two weeks, more than one press in twenty on it was a slip (and
+it was pressed at least ten times). Weak keys come up more in the next lessons' drills, and get a
+practice of their own (`review-drill.ts`): letters, then real words that hold them. That practice is
+beside the path: it is saved, but never needed to go on.

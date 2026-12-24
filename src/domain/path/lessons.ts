@@ -21,13 +21,24 @@ export const LESSON_KEYS = [
   'طظ',
 ] as const
 
-export type PartKind = 'keys' | 'words'
+/** `review` is practice for weak keys: beside the path, never needed to go on. */
+export type PartKind = 'keys' | 'words' | 'review'
 
-/** One thing to practise: the keys, or the words, of a lesson (counted from 1). */
+export const LESSON_COUNT = LESSON_KEYS.length
+
+/** One thing to practise: the keys, or the words, of a lesson (counted from 1). A review belongs
+ * to the lesson the learner has reached. */
 export interface LessonPart {
   lesson: number
   kind: PartKind
 }
+
+/** The lessons in three chapters: the home row, the letters used most, and the rest. */
+export const CHAPTERS = {
+  homeRow: [1, 2, 3, 4, 5],
+  frequent: [6, 7, 8, 9, 10],
+  remaining: [11, 12, 13, 14, 15],
+} as const
 
 const FIRST_LESSON_WITH_WORDS = 2
 
@@ -42,8 +53,9 @@ export const partsOf = (lesson: number): LessonPart[] => [
   ...(lesson >= FIRST_LESSON_WITH_WORDS ? [{ lesson, kind: 'words' } as const] : []),
 ]
 
-/** Every part of the first `lessons` lessons, in the order they are learned. */
-export const partsInOrder = (lessons: number): LessonPart[] =>
-  Array.from({ length: lessons }, (_, index) => partsOf(index + 1)).flat()
+/** Every part of the path so far, in the order they are learned. */
+export const LESSON_PARTS: readonly LessonPart[] = LESSON_KEYS.flatMap((_, index) =>
+  partsOf(index + 1),
+)
 
 export const partId = (part: LessonPart): string => `${part.lesson}-${part.kind}`

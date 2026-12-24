@@ -18,7 +18,7 @@ test('a new learner is welcomed, and finds the work again after closing the app'
   await typeToTheEnd(page)
   await page.reload()
   await expect(page.locator('.app-header')).toContainText('مريم')
-  await expect(page.locator('.lesson-part').first()).toContainText('١ من ٢')
+  await expect(page.locator('.lesson-part').first()).toHaveAttribute('title', '١ من ٢')
 })
 
 test('mastering a part opens the next one only', async ({ page }) => {
@@ -39,7 +39,7 @@ test('several learners share the computer; removing one asks first', async ({ pa
   // with two learners, the app asks who is learning
   await page.reload()
   await expect(page.locator('.learner')).toHaveCount(2)
-  await expect(page.locator('.learner').first()).toContainText('أتقن ١ من ٩')
+  await expect(page.locator('.learner').first()).toContainText('أتقن ١ من ٢٩')
   await page.getByRole('button', { name: 'تعديل' }).first().click()
   await page.getByRole('button', { name: 'حذف' }).click()
   await page.getByRole('button', { name: 'لا، أبقِه' }).click()
