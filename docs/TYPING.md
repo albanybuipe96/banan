@@ -1,0 +1,35 @@
+# Keys, typing and mastery
+
+The rules behind practice, all in plain TypeScript (`src/domain/`).
+
+## Layouts (`domain/layouts/`)
+
+`key-places.ts` says where each physical key is and which finger presses it; `mac-layout.ts` and
+`windows-layout.ts` say what each key types. A press is read by its **physical key**
+(`KeyboardEvent.code`), so the computer's own language doesn't matter. `pressFor` goes the other
+way, from a character to the press that types it, for the keyboard on the screen.
+
+The characters come from the Unicode project's key maps (CLDR 43). The Mac's describe macOS 10.9:
+check them on a real Mac before 1.0.
+
+## A typing session (`domain/typing/session.ts`)
+
+A session is one line being typed. The text waits at a wrong key; the slip belongs to the letter
+that was wanted. Windows' لا key gives both letters in one press, and is right wherever ل then ا
+is wanted. Digits are right in either form.
+
+- **Accuracy** is right presses out of all presses.
+- **Speed** is in words of five characters a minute, from the first press. A wait longer than five
+  seconds counts as five: resting isn't slow typing.
+
+## Lessons and mastery (`domain/path/`)
+
+Each lesson (`lessons.ts`) has a *keys* part and, from the second, a *words* part. A part is
+mastered when its marks are met twice (`mastery.ts`), which opens the next.
+
+## Drills (`domain/drills/`)
+
+A keys drill starts with the two new keys alone, then mixes in the earlier ones, half the letters
+staying new. Letters put together by chance can spell a coarse word, so a group holding one of the
+words in `unwanted-words.ts` is made again. A words drill takes its words from `src/content/words/`.
+Chance comes from a seed (`random.ts`), so tests can repeat a drill.
