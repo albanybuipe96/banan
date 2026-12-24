@@ -8,7 +8,7 @@ import StageRibbon from './StageRibbon.vue'
 import StarMark from '@/components/common/StarMark.vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
-import { keysLearnedBy, type LessonPart } from '@/domain/path/lessons'
+import { keysLearnedBy, textKind, topicOf, type LessonPart } from '@/domain/path/lessons'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { t } from '@/strings/ar'
@@ -19,9 +19,15 @@ const practice = usePracticeStore()
 const learning = useLearningStore()
 const learned = computed(() => keysLearnedBy(props.part.lesson))
 
+const stage = computed(() => {
+  const { lesson, kind } = props.part
+  if (topicOf(lesson) !== 'letters') return 'signs'
+  return kind === 'words' ? 'words' : 'keys'
+})
+
 const heading = computed(() => {
   const { lesson, kind } = props.part
-  const about = t.practice.headings[kind]
+  const about = t.practice.headings[textKind(props.part)]
   return kind === 'review' ? about : `${t.path.lesson(lesson)}: ${about}`
 })
 
@@ -36,7 +42,7 @@ useTypingKeys((press, now) => {
 
 <template>
   <main class="practice-page">
-    <StageRibbon :current="part.kind === 'review' ? 'keys' : part.kind" />
+    <StageRibbon :current="stage" />
     <section class="framed-page">
       <div class="ornament-line">
         <StarMark :size="24" />

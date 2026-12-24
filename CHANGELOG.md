@@ -13,3 +13,6 @@
 - The path page: the next step, the lessons in three chapters, and the stages to come.
 - Letters that are often missed come up more, and have a practice of their own.
 - The keyboard shows Shift when a letter needs it (ى on a Mac).
+- Stage 3: hamza's forms, the taṭwīl, punctuation and digits, with words and phrases; and the
+  tashkīl as an optional branch.
+- Signs are called by their names under the keyboard.

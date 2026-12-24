@@ -1,4 +1,5 @@
 /** Reading a press as a character, and finding the press that types a character. */
+import { otherDigit } from '../arabic-digits'
 import { MAC_LAYOUT } from './mac-layout'
 import type { KeyboardLayout, KeyPress, LayoutId } from './types'
 import { WINDOWS_LAYOUT } from './windows-layout'
@@ -26,13 +27,20 @@ export function charactersOf(layout: KeyboardLayout, press: KeyPress): string | 
 type Presses = ReadonlyMap<string, KeyPress>
 const pressesOfLayouts = new Map<LayoutId, Presses>()
 
+/**
+ * The Mac types a taṭwīl from two keys. Shift and the hyphen is the one to teach: the other, left
+ * of 1, is in another place on European Macs. Either is right when pressed.
+ */
+const isNotTaught = (layout: KeyboardLayout, code: string) =>
+  layout.id === 'mac' && code === 'Backquote'
+
 /** Every character of a layout with its easiest press: alone before Shift, Shift before Option. */
 function listPresses(layout: KeyboardLayout): Presses {
   const presses = new Map<string, KeyPress>()
   const add = (character: string | undefined, press: KeyPress) => {
     if (character && !presses.has(character)) presses.set(character, press)
   }
-  const keys = Object.entries(layout.characters)
+  const keys = Object.entries(layout.characters).filter(([code]) => !isNotTaught(layout, code))
   keys.forEach(([code, key]) => add(key.base, { code, shift: false, option: false }))
   keys.forEach(([code, key]) => add(key.shift, { code, shift: true, option: false }))
   keys.forEach(([code, key]) => add(key.option, { code, shift: false, option: true }))
@@ -46,5 +54,6 @@ export function pressFor(layout: KeyboardLayout, character: string): KeyPress | 
     presses = listPresses(layout)
     pressesOfLayouts.set(layout.id, presses)
   }
-  return presses.get(character) ?? null
+  // a digit is on the same key whether the layout types ٣ or 3
+  return presses.get(character) ?? presses.get(otherDigit(character)) ?? null
 }

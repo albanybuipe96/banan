@@ -2,6 +2,7 @@
 // The keyboard on the screen: a guide for the eyes, not something to click.
 import { computed } from 'vue'
 import type { KeyboardProps } from './keyboard-props'
+import { shownAlone } from '@/domain/arabic-marks'
 import { KEY_PLACES, placeOf } from '@/domain/layouts/key-places'
 import { pressFor } from '@/domain/layouts/layouts'
 import type { KeyPlace, RowName } from '@/domain/layouts/types'
@@ -29,7 +30,7 @@ const isBump = (code: string) => code === 'KeyF' || code === 'KeyJ'
 function labelOf(code: string): string {
   const key = props.layout.characters[code]
   const isShifted = props.next?.shift && props.next.code === code
-  return (isShifted ? key?.shift : key?.base)?.trim() ?? ''
+  return shownAlone((isShifted ? key?.shift : key?.base)?.trim() ?? '')
 }
 
 /** Shift is held by the hand that isn't typing the letter. */

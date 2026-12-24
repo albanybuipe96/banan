@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { KEY_PLACES, placeOf } from '@/domain/layouts/key-places'
 import { charactersOf, LAYOUTS, pressFor, suggestLayout } from '@/domain/layouts/layouts'
 import type { LayoutId } from '@/domain/layouts/types'
-import { keysLearnedBy, LESSON_KEYS } from '@/domain/path/lessons'
+import { keysLearnedBy, LESSONS } from '@/domain/path/lessons'
 
 const { mac, windows } = LAYOUTS
 const press = (code: string, held: 'shift' | 'option' | null = null) => ({
@@ -26,7 +26,7 @@ describe('the layouts', () => {
   })
 
   it('share 21 letters, so the first seven lessons are the same on both', () => {
-    const everyLetter = keysLearnedBy(LESSON_KEYS.length)
+    const everyLetter = keysLearnedBy(15)
     const same = everyLetter.filter(
       (letter) => pressFor(mac, letter)!.code === pressFor(windows, letter)!.code,
     )
@@ -50,6 +50,19 @@ describe('the layouts', () => {
     expect(charactersOf(windows, press('KeyB'))).toBe('لا')
     expect(charactersOf(mac, press('KeyH', 'option'))).toBe('\u0670')
     expect(pressFor(windows, '\u0670')).toBeNull()
+  })
+
+  it.each(['mac', 'windows'] as LayoutId[])('have a key for everything taught: %s', (id) => {
+    for (const key of keysLearnedBy(LESSONS.length)) {
+      expect(pressFor(LAYOUTS[id], key), key).not.toBeNull()
+    }
+    expect(pressFor(LAYOUTS[id], '٣')).toEqual(press('Digit3'))
+    expect(pressFor(LAYOUTS[id], 'x')).toBeNull()
+  })
+
+  it('teach the taṭwīl with Shift and the hyphen on a Mac, and take the other key too', () => {
+    expect(pressFor(mac, 'ـ')).toEqual(press('Minus', 'shift'))
+    expect(charactersOf(mac, press('Backquote'))).toBe('ـ')
   })
 
   it('type nothing for other keys', () => {

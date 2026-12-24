@@ -3,6 +3,7 @@
 import { computed } from 'vue'
 import StarMark from '@/components/common/StarMark.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
+import { shownAlone } from '@/domain/arabic-marks'
 import type { LessonPart } from '@/domain/path/lessons'
 import { isPass, MASTERY_MARKS } from '@/domain/path/mastery'
 import type { TypingResult } from '@/domain/typing/results'
@@ -78,7 +79,7 @@ useTypingKeys((press) => {
       </dl>
       <p v-if="practice.weakKeys.length" class="weak-keys">
         {{ t.result.weakKeys }}
-        <b v-for="key in practice.weakKeys" :key="key">{{ key }}</b>
+        <b v-for="key in practice.weakKeys" :key="key">{{ shownAlone(key) }}</b>
       </p>
       <div class="page-actions">
         <button type="button" class="primary" @click="goOn">

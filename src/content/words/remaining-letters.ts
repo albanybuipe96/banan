@@ -1,4 +1,4 @@
-import { wordList as words } from './word-list'
+import { words } from './word-list'
 
 /**
  * Words for lessons 11 to 15, which complete the letters. Written for this app and awaiting the

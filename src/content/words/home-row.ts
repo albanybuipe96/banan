@@ -1,4 +1,4 @@
-import { wordList as words } from './word-list'
+import { words } from './word-list'
 
 /**
  * Words for the home row's lessons (2 to 5). Written for this app and awaiting the maintainer's

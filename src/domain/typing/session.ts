@@ -6,6 +6,7 @@
  * A session is plain data; every press returns a new one.
  */
 import type { KeyTotals } from '../../../shared/learning'
+import { isMark, shaddaFirst } from '../arabic-marks'
 import { sameCharacter } from './same-character'
 
 export interface TypingSession {
@@ -27,7 +28,7 @@ export const LONGEST_COUNTED_WAIT = 5000
 
 export function startSession(text: string): TypingSession {
   return {
-    characters: [...text],
+    characters: [...shaddaFirst(text)],
     position: 0,
     slips: new Set(),
     rightPresses: 0,
@@ -49,6 +50,22 @@ function isExpected(session: TypingSession, typed: string): boolean {
   })
 }
 
+/**
+ * Two marks on one letter (a shadda and its vowel) may be typed in either order: the one typed is
+ * brought forward, and the other waits.
+ */
+function withMarkFirst(session: TypingSession, typed: string): TypingSession {
+  const { characters, position } = session
+  if (!isMark(typed)) return session
+  let index = position
+  while (isMark(characters[index] ?? '') && characters[index] !== typed) index++
+  if (index === position || characters[index] !== typed) return session
+  const reordered = [...characters]
+  reordered.splice(index, 1)
+  reordered.splice(position, 0, typed)
+  return { ...session, characters: reordered }
+}
+
 function withPress(
   keys: TypingSession['keys'],
   character: string,
@@ -65,8 +82,9 @@ function withPress(
 }
 
 /** @param now the time of the press, in milliseconds. */
-export function typeCharacters(session: TypingSession, typed: string, now: number): TypingSession {
-  if (isFinished(session) || !typed) return session
+export function typeCharacters(before: TypingSession, typed: string, now: number): TypingSession {
+  if (isFinished(before) || !typed) return before
+  const session = withMarkFirst(before, typed)
   const wait =
     session.lastPressAt === null
       ? 0

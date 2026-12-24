@@ -17,11 +17,16 @@ describe('the coloured runs of a line', () => {
     ])
   })
 
-  it('keep a mark with its letter', () => {
-    const runs = textRuns(startSession('بَتَ'))
-    expect(runs).toEqual([
+  it('keep a mark with its letter, which stays the next one until its marks are typed', () => {
+    const text = 'بَتَ'
+    const typedSoFar = (keys: string) => textRuns(typed(text, keys)).map((run) => run.state)
+    expect(textRuns(startSession(text))).toEqual([
       { state: 'next', text: 'بَ' },
       { state: 'waiting', text: 'تَ' },
     ])
+    expect(typedSoFar('ب')).toEqual(['next', 'waiting'])
+    expect(typedSoFar('بَ')).toEqual(['typed', 'next'])
+    // a slip on the mark colours the letter with it
+    expect(typedSoFar('بتَ')).toEqual(['slip', 'next'])
   })
 })

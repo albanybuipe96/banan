@@ -1,10 +1,10 @@
 /**
- * The lines that teach a lesson's new keys: first the new keys alone, over and over, then mixed
+ * The lines that teach a lesson's new letters: first the new keys alone, over and over, then mixed
  * with the keys already known, still leaning on the new ones. The learner's weak keys come up
  * more often among the known ones.
  */
-import { keysLearnedBy, newKeysOf } from '../path/lessons'
-import { isFinalOnly } from './final-letters'
+import { lettersLearnedBy, newKeysOf } from '../path/lessons'
+import { isLastOnly } from './letter-places'
 import { mixedLine } from './mixed-line'
 import type { Random } from './random'
 import { holdsUnwantedWord } from './unwanted-words'
@@ -20,7 +20,7 @@ const WEAK_KEY_WEIGHT = 3
 function firstLine([first, second]: readonly string[]): string {
   const a = first!
   const b = second!
-  const groups = isFinalOnly(b)
+  const groups = isLastOnly(b)
     ? [a.repeat(4), a + b, a.repeat(2) + b, a.repeat(3) + b, a.repeat(2) + b, a + b]
     : [a.repeat(4), b.repeat(4), a + a + b + b, b + b + a + a, a + b + a + b, b + a + b + a]
   return groups.filter((letters) => !holdsUnwantedWord(letters)).join(' ')
@@ -28,8 +28,10 @@ function firstLine([first, second]: readonly string[]): string {
 
 export function keyDrill(lesson: number, weakKeys: readonly string[], random: Random): string[] {
   const newKeys = newKeysOf(lesson)
-  const extra = Array.from({ length: WEAK_KEY_WEIGHT }, () => weakKeys).flat()
-  const known = [...keysLearnedBy(lesson), ...extra]
+  const letters = lettersLearnedBy(lesson)
+  const weakLetters = weakKeys.filter((key) => letters.includes(key))
+  const extra = Array.from({ length: WEAK_KEY_WEIGHT }, () => weakLetters).flat()
+  const known = [...letters, ...extra]
   return [
     firstLine(newKeys),
     ...Array.from({ length: MIXED_LINES }, () => mixedLine(newKeys, known, random)),

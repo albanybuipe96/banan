@@ -43,6 +43,24 @@ describe('typing a text', () => {
     expect(typeAll('ى', ['ي'])).toMatchObject({ position: 0, wrongPresses: 1 })
   })
 
+  it('takes the marks of a letter in either order, and counts the right ones', () => {
+    const [fatha, shadda] = ['\u064e', '\u0651']
+    const text = `ب${fatha}${shadda}ت`
+    for (const marks of [
+      [shadda, fatha],
+      [fatha, shadda],
+    ]) {
+      const session = typeAll(text, ['ب', ...marks, 'ت'])
+      expect(session).toMatchObject({ rightPresses: 4, wrongPresses: 0 })
+      expect(isFinished(session)).toBe(true)
+      expect(session.keys[fatha]).toMatchObject({ presses: 1, slips: 0 })
+    }
+    // shadda is asked for first, however the text was written
+    expect(startSession(text).characters[1]).toBe(shadda)
+    // a mark of the next letter is not this letter's
+    expect(typeAll(`ب${shadda}ت${fatha}`, ['ب', fatha])).toMatchObject({ wrongPresses: 1 })
+  })
+
   it('ignores presses after the end', () => {
     const done = typeAll('ب', ['ب'])
     expect(typeCharacters(done, 'ت', 9999)).toBe(done)

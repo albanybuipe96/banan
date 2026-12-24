@@ -43,6 +43,10 @@
   line-height: 1.8;
   white-space: pre-wrap;
 }
+.practice-line.vowelled,
+.practice-next-line.vowelled {
+  line-height: 2.4;
+}
 .run-typed {
   color: var(--green-soft);
 }
