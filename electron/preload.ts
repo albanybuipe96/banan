@@ -1,12 +1,17 @@
 // Runs before the page loads, with limited access to Electron. Its only job is to hand the page
 // a small, safe set of facts and functions (see shared/desktop-bridge.ts). The page itself has
 // no access to Node.js or the file system.
-import { contextBridge } from 'electron'
-import { BRIDGE_NAME, type DesktopBridge } from '../shared/desktop-bridge'
+import { contextBridge, ipcRenderer } from 'electron'
+import { BRIDGE_NAME, CHANNELS, type DesktopBridge } from '../shared/desktop-bridge'
 
 const bridge: DesktopBridge = {
   isDesktop: true,
   platform: process.platform,
+  load: () => ipcRenderer.invoke(CHANNELS.load),
+  saveLearner: (learner) => ipcRenderer.invoke(CHANNELS.saveLearner, learner),
+  removeLearner: (id) => ipcRenderer.invoke(CHANNELS.removeLearner, id),
+  savePractice: (practice) => ipcRenderer.invoke(CHANNELS.savePractice, practice),
+  saveLastLearner: (id) => ipcRenderer.invoke(CHANNELS.saveLastLearner, id),
 }
 
 contextBridge.exposeInMainWorld(BRIDGE_NAME, bridge)

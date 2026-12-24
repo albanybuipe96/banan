@@ -25,7 +25,7 @@ is wanted. Digits are right in either form.
 ## Lessons and mastery (`domain/path/`)
 
 Each lesson (`lessons.ts`) has a *keys* part and, from the second, a *words* part. A part is
-mastered when its marks are met twice (`mastery.ts`), which opens the next.
+mastered when its marks are met twice (`mastery.ts`), which opens the next. What is mastered stays open.
 
 ## Drills (`domain/drills/`)
 

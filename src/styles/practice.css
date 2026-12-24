@@ -124,28 +124,6 @@
   font-size: 1.9rem;
   color: var(--slip);
 }
-.result-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 24px;
-}
-.result-actions button {
-  padding: 6px 24px;
-  background: var(--ivory);
-  border: 1px solid var(--gold);
-  border-radius: var(--radius);
-}
-.result-actions button:hover {
-  background: var(--gold-wash);
-}
-.result-actions .primary {
-  background: var(--green);
-  color: var(--on-green);
-}
-.result-actions .primary:hover {
-  background: var(--green-soft);
-}
 .enter-hint {
   margin-top: 8px;
   font-size: 1rem;

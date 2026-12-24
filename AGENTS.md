@@ -36,7 +36,8 @@ isnaadinstitute.org).
 
 ## Code rules
 
-- **Stack:** Vue 3 `<script setup>` + TypeScript, Pinia option stores, Vite and electron-vite.
+- **Stack:** Vue 3 `<script setup>` + TypeScript, Pinia option stores, Vite and electron-vite,
+  sql.js (SQLite in WebAssembly) for the desktop database.
   Tests: Vitest (happy-dom) and Playwright.
 - **Two halves that never mix:** the rules (`src/domain`, `src/content`) are plain TypeScript with
   no Vue; the screen (`src/components`, `src/stores`, `src/composables`) uses Vue. State changes
@@ -51,6 +52,8 @@ isnaadinstitute.org).
 - **Arabic spelling:** the maintainer's forms: علـىٰ، إلـىٰ، هٰذا، ذٰلك, and the taṭwīl after the
   article before م ج ح خ (الـمفاتيح، الـحروف). Digits shown in the interface are ٠–٩.
 - **Comments:** plain English, explaining *why*.
+- **The database:** tables change only by adding a migration at the end of
+  `electron/library/schema.ts`; never edit one that has shipped.
 - **The data folder's name is `Banan`** (`APP_NAME` in `electron/strings.ts`). Never change it:
   learners' progress is found by it.
 
@@ -62,3 +65,4 @@ isnaadinstitute.org).
 | Folders, the two halves, the desktop app | `docs/ARCHITECTURE.md` |
 | Layouts, typing sessions, accuracy, speed, mastery, drills | `docs/TYPING.md` |
 | The practice screen, and replacing its keyboard | `docs/PRACTICE.md` |
+| Learners and saving: SQLite, the browser, safety copies | `docs/SAVING.md` |

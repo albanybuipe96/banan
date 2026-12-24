@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resultOf, weakestKeys } from '@/domain/typing/results'
+import { keyTotalsOf, resultOf, weakestKeys } from '@/domain/typing/results'
 import {
   isFinished,
   LONGEST_COUNTED_WAIT,
@@ -68,8 +68,8 @@ describe('the result', () => {
   it('joins several lines, and finds the weakest keys in all of them', () => {
     const lines = [typeAll('بت', ['ب', 'ن', 'ت']), typeAll('تب', ['ت', 'ن', 'ن', 'ب'])]
     expect(resultOf(lines).accuracy).toBeCloseTo(4 / 7)
-    expect(weakestKeys(lines, 5)).toEqual(['ب', 'ت'])
-    expect(weakestKeys(lines, 1)).toEqual(['ب'])
-    expect(weakestKeys([typeAll('ب', ['ب'])], 5)).toEqual([])
+    expect(weakestKeys(keyTotalsOf(lines), 5)).toEqual(['ب', 'ت'])
+    expect(weakestKeys(keyTotalsOf(lines), 1)).toEqual(['ب'])
+    expect(weakestKeys(keyTotalsOf([typeAll('ب', ['ب'])]), 5)).toEqual([])
   })
 })

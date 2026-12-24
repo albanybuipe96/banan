@@ -1,4 +1,5 @@
 /** When a part is mastered, and which parts that opens. */
+import type { Attempt } from '../../../shared/learning'
 import type { TypingResult } from '../typing/results'
 import { partId, type LessonPart, type PartKind } from './lessons'
 
@@ -18,6 +19,15 @@ export const PASSES_NEEDED = 2
 
 /** Results by part (`partId`), in the order they were made. */
 export type Attempts = Readonly<Record<string, readonly TypingResult[]>>
+
+/** One learner's results, from everybody's. */
+export function attemptsOf(all: readonly Attempt[], learnerId: string | null): Attempts {
+  const byPart: Record<string, TypingResult[]> = {}
+  for (const { part, accuracy, speed, learnerId: id } of all) {
+    if (id === learnerId) (byPart[part] ??= []).push({ accuracy, speed })
+  }
+  return byPart
+}
 
 export const isPass = (kind: PartKind, result: TypingResult): boolean =>
   result.accuracy >= MASTERY_MARKS[kind].accuracy && result.speed >= MASTERY_MARKS[kind].speed

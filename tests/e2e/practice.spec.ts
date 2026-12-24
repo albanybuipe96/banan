@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
-import { openPart, pressNext, typeToTheEnd } from './support'
+import { openAsLearner, openPart, pressNext, typeToTheEnd } from './support'
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/')
+  await openAsLearner(page)
 })
 
 test('two good tries master the first lesson and lead to the next', async ({ page }) => {
@@ -44,7 +44,7 @@ test('the finger to use is named', async ({ page }) => {
 })
 
 test('the Windows layout has its own keys, and types لا with one', async ({ page }) => {
-  await page.getByRole('button', { name: 'ويندوز' }).click()
+  await openAsLearner(page, ['1-keys', '2-keys'], 'windows')
   await openPart(page, 2, 1)
   await expect(page.locator('[data-code="KeyV"]')).toHaveText('ر')
   // go to the first لا of the drill, then type it with its own key
@@ -64,6 +64,7 @@ test('the Windows layout has its own keys, and types لا with one', async ({ pa
 })
 
 test('colouring letters does not break their joins', async ({ page }) => {
+  await openAsLearner(page, ['1-keys', '2-keys'])
   await openPart(page, 2, 1)
   for (let i = 0; i < 4; i++) await pressNext(page)
   const [coloured, plain] = await page.locator('.practice-line').evaluate((line) => {

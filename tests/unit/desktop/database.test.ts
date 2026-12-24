@@ -1,0 +1,118 @@
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import initSqlJs, { type SqlJsStatic } from 'sql.js'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { keepDailyCopy, openDatabaseFile } from '../../../electron/library/database-file'
+import {
+  deleteLearner,
+  readLearning,
+  writeLastLearner,
+  writeLearner,
+  writePractice,
+} from '../../../electron/library/learning'
+import { MIGRATIONS } from '../../../electron/library/schema'
+import { SqliteConnection } from '../../../electron/library/sqlite-connection'
+import { handleLearningRequests } from '../../../electron/learning-ipc'
+import { CHANNELS } from '../../../shared/desktop-bridge'
+import { nothingSaved, type LearningData } from '../../../shared/learning'
+import { withLearner, withoutLearner, withPractice } from '@/domain/learners/change-saved'
+import { learner, practice } from '../../helpers/learning'
+
+let SQL: SqlJsStatic
+beforeAll(async () => {
+  SQL = await initSqlJs({
+    locateFile: (file) => resolve(__dirname, '../../../node_modules/sql.js/dist', file),
+  })
+})
+
+describe('the database', () => {
+  let db: SqliteConnection
+  beforeEach(() => {
+    db = new SqliteConnection(SQL, null)
+  })
+
+  it('starts with nothing saved, and counts its upgrades', () => {
+    expect(readLearning(db)).toEqual(nothingSaved())
+    expect(db.schemaVersion()).toBe(MIGRATIONS.length)
+  })
+
+  it('does to the data exactly what the page does', () => {
+    let page: LearningData = nothingSaved()
+    const step = (inPage: LearningData) => {
+      page = inPage
+      expect(readLearning(db)).toEqual(page)
+    }
+    const [a, b] = [learner('a', 'مريم'), learner('bb', 'Yusuf', 'windows')]
+    writeLearner(db, a)
+    step(withLearner(page, a))
+    writeLearner(db, b)
+    step(withLearner(page, b))
+    // the same day twice adds up; another day stays apart
+    for (const done of [
+      practice('a'),
+      practice('a'),
+      practice('bb'),
+      practice('a', '2-keys', '2026-12-25'),
+    ]) {
+      writePractice(db, done)
+      step(withPractice(page, done))
+    }
+    expect(page.keyDays[0]).toMatchObject({ character: 'ب', presses: 20, slips: 2, time: 6000 })
+    // changing a learner keeps what the learner did
+    writeLearner(db, { ...a, name: 'مريم بنت علي' })
+    step(withLearner(page, { ...a, name: 'مريم بنت علي' }))
+    writeLastLearner(db, 'a')
+    step({ ...page, lastLearnerId: 'a' })
+    deleteLearner(db, 'a')
+    step(withoutLearner(page, 'a'))
+    expect(page.attempts).toHaveLength(1)
+  })
+
+  it('answers false when a save fails, and keeps none of it', () => {
+    const handlers = new Map<string, (event: unknown, value: unknown) => unknown>()
+    handleLearningRequests({ handle: handlers.set.bind(handlers) } as never, db)
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(handlers.get(CHANNELS.savePractice)!({}, practice('nobody'))).toBe(false)
+    expect(quiet).toHaveBeenCalled()
+    quiet.mockRestore()
+    expect(handlers.get(CHANNELS.saveLearner)!({}, learner('a'))).toBe(true)
+    expect(handlers.get(CHANNELS.savePractice)!({}, practice('a'))).toBe(true)
+    expect(handlers.get(CHANNELS.load)!({}, undefined)).toMatchObject({
+      attempts: [{ learnerId: 'a' }],
+    })
+  })
+})
+
+describe('the database file', () => {
+  const folder = () => mkdtempSync(join(tmpdir(), 'banan-'))
+
+  it('is written, and read again the next time, with a copy of the day before it', () => {
+    const at = folder()
+    const first = openDatabaseFile(SQL, at, '2026-12-24')
+    writeLearner(first.connection, learner('a'))
+    first.writeNow()
+    const second = openDatabaseFile(SQL, at, '2026-12-25')
+    expect(readLearning(second.connection).learners).toEqual([learner('a')])
+    expect(readdirSync(join(at, 'Daily copies'))).toEqual(['banan-2026-12-25.sqlite'])
+    expect(readdirSync(at)).toContain('banan.previous-session.sqlite')
+  })
+
+  it('puts an unreadable file aside, and starts a new one', () => {
+    const at = folder()
+    writeFileSync(join(at, 'banan.sqlite'), 'not a database')
+    const opened = openDatabaseFile(SQL, at, '2026-12-24')
+    expect(readFileSync(opened.unreadableFileMovedTo!, 'utf8')).toBe('not a database')
+    expect(readLearning(opened.connection)).toEqual(nothingSaved())
+  })
+
+  it('keeps the last fourteen daily copies', () => {
+    const at = folder()
+    const file = join(at, 'banan.sqlite')
+    writeFileSync(file, 'x')
+    for (let day = 10; day < 30; day++) keepDailyCopy(file, join(at, 'daily'), `2026-12-${day}`)
+    const copies = readdirSync(join(at, 'daily')).sort()
+    expect(copies).toHaveLength(14)
+    expect(copies[0]).toBe('banan-2026-12-16.sqlite')
+  })
+})

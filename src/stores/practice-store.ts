@@ -1,14 +1,14 @@
 /** The practice under way: its lines, the one being typed, and the result at the end. */
 import { defineStore } from 'pinia'
+import { useLearningStore } from './learning-store'
 import { useProgressStore } from './progress-store'
-import { useSettingsStore } from './settings-store'
 import { HOME_ROW_WORDS } from '@/content/words/home-row'
 import { buildDrill } from '@/domain/drills/build-drill'
 import { seededRandom } from '@/domain/drills/random'
 import { charactersOf, pressFor } from '@/domain/layouts/layouts'
 import type { KeyPress } from '@/domain/layouts/types'
 import type { LessonPart } from '@/domain/path/lessons'
-import { resultOf, weakestKeys, type TypingResult } from '@/domain/typing/results'
+import { keyTotalsOf, resultOf, weakestKeys, type TypingResult } from '@/domain/typing/results'
 import {
   isFinished,
   startSession,
@@ -48,21 +48,20 @@ export const usePracticeStore = defineStore('practice', {
     },
     nextPress(): KeyPress | null {
       if (this.nextCharacter === null) return null
-      return pressFor(useSettingsStore().layout, this.nextCharacter)
+      return pressFor(useLearningStore().layout, this.nextCharacter)
     },
     resultSoFar: (state): TypingResult => resultOf(state.sessions),
-    weakKeys: (state): string[] =>
-      weakestKeys(state.sessions, WEAK_KEYS_SHOWN).filter((character) => character !== ' '),
+    weakKeys: (state): string[] => weakestKeys(keyTotalsOf(state.sessions), WEAK_KEYS_SHOWN),
   },
   actions: {
     start(part: LessonPart, seed: number = Date.now()) {
       const lines = buildDrill(part, HOME_ROW_WORDS, seededRandom(seed))
-      this.$patch({ ...nothing(), part, lines, sessions: [startSession(lines[0]!)] })
+      this.replaceWith({ ...nothing(), part, lines, sessions: [startSession(lines[0]!)] })
     },
 
     /** Returns whether the key means anything to practice (so the browser needn't act on it). */
     press(press: KeyPress, now: number): boolean {
-      const typed = charactersOf(useSettingsStore().layout, press)
+      const typed = charactersOf(useLearningStore().layout, press)
       const session = this.session
       if (typed === null || !session || this.result) return false
       const after = typeCharacters(session, typed, now)
@@ -78,11 +77,19 @@ export const usePracticeStore = defineStore('practice', {
         return
       }
       this.result = resultOf(this.sessions)
-      useProgressStore().record(this.part!, this.result)
+      void useProgressStore().record(this.part!, this.result, keyTotalsOf(this.sessions))
+    },
+
+    /**
+     * Never `$patch` with an object here: it writes the new part's fields into the old part, which
+     * is the path's own, and so changes the path.
+     */
+    replaceWith(state: PracticeState) {
+      this.$patch((current) => void Object.assign(current, state))
     },
 
     leave() {
-      this.$patch(nothing())
+      this.replaceWith(nothing())
     },
   },
 })

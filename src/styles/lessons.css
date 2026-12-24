@@ -67,7 +67,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.lesson-part:hover {
+.lesson-part:enabled:hover {
   border-color: var(--gold);
   background: var(--gold-wash);
 }
@@ -76,7 +76,7 @@
   border-color: var(--gold);
   color: var(--on-green);
 }
-.lesson-part.current:hover {
+.lesson-part.current:enabled:hover {
   background: var(--green-soft);
 }
 .lesson-part.mastered {
@@ -85,4 +85,11 @@
 /* the first lesson has no words yet: its one button lines up with the others' last */
 .lesson-keys + .lesson-part {
   margin-top: auto;
+}
+.lesson-part:disabled {
+  color: #8d8776;
+  cursor: default;
+}
+.lesson-card.locked .lesson-keys {
+  opacity: 0.35;
 }

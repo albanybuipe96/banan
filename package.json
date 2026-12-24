@@ -25,7 +25,6 @@
     "dist:universal": "electron-vite build && electron-builder --mac dmg --universal",
     "dist:win": "electron-vite build && electron-builder --win nsis --x64 --publish never"
   },
-  "dependencies": {},
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@tsconfig/node22": "^22.0.7",
@@ -43,6 +42,7 @@
     "happy-dom": "^21.0.4",
     "pinia": "^4.1.0",
     "prettier": "^3.10.1",
+    "sql.js": "1.16.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2",
     "vite": "^8.3.8",

@@ -1,0 +1,58 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { nothingSaved } from '../../../shared/learning'
+import { BrowserStorage, STORAGE_KEY, UNREADABLE_KEY } from '@/storage/browser-storage'
+import { learner, practice } from '../../helpers/learning'
+
+beforeEach(() => localStorage.clear())
+afterEach(() => vi.unstubAllGlobals())
+
+describe('the browser storage', () => {
+  it('gives back what was saved', async () => {
+    const storage = new BrowserStorage()
+    expect(await storage.load()).toEqual(nothingSaved())
+    await storage.saveLearner(learner('a'))
+    await storage.savePractice(practice('a'))
+    expect(await storage.saveLastLearner('a')).toBe(true)
+    expect(await new BrowserStorage().load()).toEqual({
+      learners: [learner('a')],
+      attempts: [practice('a').attempt],
+      keyDays: practice('a').keys,
+      lastLearnerId: 'a',
+    })
+    await storage.removeLearner('a')
+    expect(await storage.load()).toEqual(nothingSaved())
+  })
+
+  it('keeps an unreadable text aside', async () => {
+    localStorage.setItem(STORAGE_KEY, '{"learners": [')
+    expect(await new BrowserStorage().load()).toEqual(nothingSaved())
+    expect(localStorage.getItem(UNREADABLE_KEY)).toBe('{"learners": [')
+  })
+
+  it('leaves out what makes no sense, and keeps the rest', async () => {
+    const good = { ...practice('a').attempt }
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        learners: [learner('a'), { id: 'b' }, null],
+        attempts: [good, { ...good, speed: 'fast' }, { ...good, learnerId: 'gone' }],
+        keyDays: 'none',
+        lastLearnerId: 'gone',
+      }),
+    )
+    expect(await new BrowserStorage().load()).toEqual({
+      learners: [learner('a')],
+      attempts: [good],
+      keyDays: [],
+      lastLearnerId: null,
+    })
+  })
+
+  it('answers false when the browser refuses', async () => {
+    const full = () => {
+      throw new Error('full')
+    }
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem: full })
+    expect(await new BrowserStorage().saveLearner(learner('a'))).toBe(false)
+  })
+})

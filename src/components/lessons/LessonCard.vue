@@ -14,6 +14,9 @@ const progress = useProgressStore()
 const isCurrent = (part: LessonPart) =>
   progress.current !== null && partId(progress.current) === partId(part)
 
+/** A lesson is reached once its first part is open. */
+const isStarted = (lesson: number) => progress.isOpen(partsOf(lesson)[0]!)
+
 function status(part: LessonPart): string {
   if (progress.isMastered(part)) return `✓ ${t.lessons.mastered}`
   const passes = progress.passes(part)
@@ -22,7 +25,7 @@ function status(part: LessonPart): string {
 </script>
 
 <template>
-  <section class="lesson-card">
+  <section class="lesson-card" :class="{ locked: !isStarted(lesson) }">
     <h2>{{ t.lessons.lesson(lesson) }}</h2>
     <p class="lesson-keys">
       <span v-for="key in newKeysOf(lesson)" :key="key">{{ key }}</span>
@@ -33,6 +36,8 @@ function status(part: LessonPart): string {
       type="button"
       class="lesson-part"
       :class="{ current: isCurrent(part), mastered: progress.isMastered(part) }"
+      :disabled="!progress.isOpen(part)"
+      :title="progress.isOpen(part) ? undefined : t.lessons.locked"
       @click="practice.start(part)"
     >
       <span>{{ t.lessons.parts[part.kind] }}</span>

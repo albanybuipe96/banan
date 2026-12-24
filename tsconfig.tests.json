@@ -6,6 +6,8 @@
     "src/**/*.ts",
     "src/**/*.vue",
     "shared/**/*.ts",
+    "electron/library/**/*.ts",
+    "electron/learning-ipc.ts",
     "electron/menu.ts",
     "electron/strings.ts",
     "tests/unit/**/*.ts",

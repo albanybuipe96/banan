@@ -21,13 +21,6 @@
 .app-header-end {
   margin-inline-start: auto;
 }
-.layout-choice {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--on-green-muted);
-}
-.layout-choice button,
 .header-button {
   padding: 2px 16px;
   background: none;
@@ -35,12 +28,13 @@
   border-radius: var(--radius);
   color: var(--on-green);
 }
-.layout-choice button:hover,
 .header-button:hover {
   background: var(--green-soft);
 }
-.layout-choice button[aria-pressed='true'] {
-  background: var(--gold-wash);
-  border-color: var(--gold);
-  color: var(--green);
+.not-saved {
+  padding: 8px 36px;
+  background: var(--slip-wash);
+  border-bottom: 1px solid var(--slip);
+  color: var(--slip);
+  text-align: center;
 }
