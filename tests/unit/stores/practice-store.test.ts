@@ -71,6 +71,15 @@ describe('a practice', () => {
     expect(progress.after({ lesson: 5, kind: 'words' })).toBeNull()
   })
 
+  it('leaves the path as it is when one part follows another', () => {
+    const practice = usePracticeStore()
+    const { parts } = useProgressStore()
+    const before = JSON.stringify(parts)
+    practice.start(parts[0]!, 1)
+    practice.start(parts[1]!, 1)
+    expect(JSON.stringify(parts)).toBe(before)
+  })
+
   it('starts clean each time', () => {
     const practice = usePracticeStore()
     practice.start(KEYS, 1)

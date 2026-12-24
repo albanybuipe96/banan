@@ -56,7 +56,7 @@ export const usePracticeStore = defineStore('practice', {
   actions: {
     start(part: LessonPart, seed: number = Date.now()) {
       const lines = buildDrill(part, HOME_ROW_WORDS, seededRandom(seed))
-      this.$patch({ ...nothing(), part, lines, sessions: [startSession(lines[0]!)] })
+      this.replaceWith({ ...nothing(), part, lines, sessions: [startSession(lines[0]!)] })
     },
 
     /** Returns whether the key means anything to practice (so the browser needn't act on it). */
@@ -80,8 +80,16 @@ export const usePracticeStore = defineStore('practice', {
       void useProgressStore().record(this.part!, this.result, keyTotalsOf(this.sessions))
     },
 
+    /**
+     * Never `$patch` with an object here: it writes the new part's fields into the old part, which
+     * is the path's own, and so changes the path.
+     */
+    replaceWith(state: PracticeState) {
+      this.$patch((current) => void Object.assign(current, state))
+    },
+
     leave() {
-      this.$patch(nothing())
+      this.replaceWith(nothing())
     },
   },
 })
