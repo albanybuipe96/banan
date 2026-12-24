@@ -66,7 +66,7 @@ useTypingKeys((press) => {
         {{ t.result.weakKeys }}
         <b v-for="key in practice.weakKeys" :key="key">{{ key }}</b>
       </p>
-      <div class="result-actions">
+      <div class="page-actions">
         <button type="button" class="primary" @click="goOn">
           {{ nextPart ? t.result.next : t.result.again }}
         </button>

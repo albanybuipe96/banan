@@ -6,6 +6,5 @@ export const lessons = {
   parts: { keys: 'الـمفاتيح', words: 'الكلمات' },
   mastered: 'أُتقِن',
   passes: (done: number, needed: number) => `${arabicDigits(done)} من ${arabicDigits(needed)}`,
-  layoutLabel: 'لوحة الـمفاتيح',
-  layouts: { mac: 'ماك', windows: 'ويندوز' },
+  locked: 'يُفتح بعد إتقان ما قبله',
 }

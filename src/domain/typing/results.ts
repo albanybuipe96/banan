@@ -1,4 +1,5 @@
 /** Accuracy and speed, from a session or several together. */
+import type { KeyTotals } from '../../../shared/learning'
 import type { TypingSession } from './session'
 
 export interface TypingResult {
@@ -25,20 +26,27 @@ export function resultOf(sessions: readonly TypingSession[]): TypingResult {
   }
 }
 
-/** The characters with the most slips for their presses, worst first. */
-export function weakestKeys(sessions: readonly TypingSession[], count: number): string[] {
-  const totals = new Map<string, { presses: number; slips: number }>()
+/** How each character went, added up over several sessions. */
+export function keyTotalsOf(sessions: readonly TypingSession[]): Record<string, KeyTotals> {
+  const totals: Record<string, KeyTotals> = {}
   for (const session of sessions) {
-    for (const [character, record] of Object.entries(session.keys)) {
-      const total = totals.get(character) ?? { presses: 0, slips: 0 }
-      total.presses += record.presses
-      total.slips += record.slips
-      totals.set(character, total)
+    for (const [character, key] of Object.entries(session.keys)) {
+      totals[character] = addTotals(totals[character], key)
     }
   }
-  return [...totals]
-    .filter(([, total]) => total.slips > 0)
+  return totals
+}
+
+export const addTotals = (a: KeyTotals | undefined, b: KeyTotals): KeyTotals => ({
+  presses: (a?.presses ?? 0) + b.presses,
+  slips: (a?.slips ?? 0) + b.slips,
+  time: (a?.time ?? 0) + b.time,
+})
+
+/** The characters with the most slips for their presses, worst first. */
+export const weakestKeys = (totals: Readonly<Record<string, KeyTotals>>, count: number): string[] =>
+  Object.entries(totals)
+    .filter(([character, key]) => key.slips > 0 && character !== ' ')
     .sort(([, a], [, b]) => b.slips / b.presses - a.slips / a.presses)
     .slice(0, count)
     .map(([character]) => character)
-}

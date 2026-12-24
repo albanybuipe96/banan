@@ -1,6 +1,8 @@
 /** What the app knows about a keyboard layout. */
 
-export type LayoutId = 'mac' | 'windows'
+import type { LayoutId } from '../../../shared/learning'
+
+export type { LayoutId }
 
 export type Hand = 'left' | 'right'
 export type Finger = 'little' | 'ring' | 'middle' | 'index' | 'thumb'

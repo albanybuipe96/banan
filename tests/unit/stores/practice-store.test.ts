@@ -1,9 +1,10 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { LessonPart } from '@/domain/path/lessons'
+import { useLearningStore } from '@/stores/learning-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
-import { useSettingsStore } from '@/stores/settings-store'
+import { fakeStorage } from '../../helpers/learning'
 
 const KEYS: LessonPart = { lesson: 1, kind: 'keys' }
 const WORDS: LessonPart = { lesson: 2, kind: 'words' }
@@ -16,9 +17,10 @@ function typeToTheEnd(gap: number) {
   for (let now = 0; !practice.result; now += gap) practice.press(practice.nextPress!, now)
 }
 
-beforeEach(() => {
+beforeEach(async () => {
   setActivePinia(createPinia())
-  useSettingsStore().chooseLayout('mac')
+  await useLearningStore().start(fakeStorage().storage)
+  await useLearningStore().addLearner('سعاد', 'mac')
 })
 
 describe('a practice', () => {
@@ -30,6 +32,8 @@ describe('a practice', () => {
     expect(practice.sessions).toHaveLength(4)
     expect(practice.result!.accuracy).toBe(1)
     expect(useProgressStore().passes(KEYS)).toBe(1)
+    const { keyDays } = useLearningStore().data
+    expect(keyDays.find((key) => key.character === 'ب')!.presses).toBeGreaterThan(12)
   })
 
   it('marks the wrong key until the next press, and does not move', () => {

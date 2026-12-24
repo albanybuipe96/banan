@@ -1,6 +1,6 @@
 # The practice screen
 
-`App.vue` shows the lessons, the practice or its result, whichever fits the practice store.
+`App.vue` shows the learners, the lessons, the practice or its result, whichever fits the stores.
 
 - **`stores/practice-store.ts`** holds the lines, one typing session a line, the key pressed by
   mistake and the result. `press` is the only way in.
@@ -18,9 +18,3 @@ It will be redrawn to look more natural and real. Everything about its look is i
 `components/keyboard/` and `styles/keyboard.css`; a new drawing only has to accept `KeyboardProps`
 (`keyboard-props.ts`), and to mark each key with `data-code` and the next one with `next`, which the
 end-to-end tests read.
-
-## For now
-
-Progress is kept only while the app is open, until saving arrives (piece 4 of the plan). So every
-part can be opened, and the one to do next is dark green. The rule that opens parts one by one is
-written and tested (`isOpen` in `domain/path/mastery.ts`), ready to be switched on then.

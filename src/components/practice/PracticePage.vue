@@ -9,14 +9,14 @@ import StarMark from '@/components/common/StarMark.vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
 import { keysLearnedBy, type LessonPart } from '@/domain/path/lessons'
+import { useLearningStore } from '@/stores/learning-store'
 import { usePracticeStore } from '@/stores/practice-store'
-import { useSettingsStore } from '@/stores/settings-store'
 import { t } from '@/strings/ar'
 
 const props = defineProps<{ part: LessonPart }>()
 
 const practice = usePracticeStore()
-const settings = useSettingsStore()
+const learning = useLearningStore()
 const learned = computed(() => keysLearnedBy(props.part.lesson))
 
 useTypingKeys((press, now) => {
@@ -45,7 +45,7 @@ useTypingKeys((press, now) => {
     </section>
     <PracticeStats />
     <KeyboardView
-      :layout="settings.layout"
+      :layout="learning.layout"
       :learned="learned"
       :next="practice.nextPress"
       :wrong-code="practice.wrongCode"

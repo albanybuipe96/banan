@@ -1,7 +1,8 @@
-// Starts the Vue app: the styles, then the page.
+// Starts the Vue app: the styles, what is saved, then the page.
 import './styles/fonts.css'
 import './styles/base.css'
 import './styles/header.css'
+import './styles/learners.css'
 import './styles/lessons.css'
 import './styles/practice.css'
 import './styles/keyboard.css'
@@ -9,5 +10,11 @@ import './styles/keyboard.css'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
+import { chooseStorage } from './storage/learning-storage'
+import { useLearningStore } from './stores/learning-store'
 
-createApp(App).use(createPinia()).mount('#app')
+const app = createApp(App).use(createPinia())
+// first what is saved, then the page: no welcome flashes by for a learner who is already known
+void useLearningStore()
+  .start(chooseStorage())
+  .then(() => app.mount('#app'))

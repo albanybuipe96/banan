@@ -60,6 +60,41 @@ button {
   border-radius: 2px;
 }
 
+/* a page's own buttons, in a row */
+.page-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.page-actions button {
+  padding: 6px 24px;
+  background: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+}
+.page-actions button:hover {
+  background: var(--gold-wash);
+}
+.page-actions .primary {
+  background: var(--green);
+  color: var(--on-green);
+}
+.page-actions .primary:hover {
+  background: var(--green-soft);
+}
+.page-actions .danger {
+  border-color: var(--slip);
+  color: var(--slip);
+}
+.page-actions .danger:hover {
+  background: var(--slip-wash);
+}
+.page-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

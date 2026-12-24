@@ -5,15 +5,8 @@
  *
  * A session is plain data; every press returns a new one.
  */
+import type { KeyTotals } from '../../../shared/learning'
 import { sameCharacter } from './same-character'
-
-/** How one character of the keyboard is going: the basis for finding weak keys. */
-export interface KeyRecord {
-  presses: number
-  slips: number
-  /** Time spent finding the key, in milliseconds. */
-  time: number
-}
 
 export interface TypingSession {
   characters: readonly string[]
@@ -26,7 +19,7 @@ export interface TypingSession {
   /** Time spent typing, in milliseconds, from the first press. */
   time: number
   lastPressAt: number | null
-  keys: Readonly<Record<string, KeyRecord>>
+  keys: Readonly<Record<string, KeyTotals>>
 }
 
 /** A longer wait than this is a rest, not typing: only this much of it is counted. */

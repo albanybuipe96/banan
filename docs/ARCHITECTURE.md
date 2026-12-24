@@ -13,13 +13,15 @@ counted.
 ## Folders
 
 ```
-shared/          the bridge: the contract between the desktop app and the page
-electron/        the desktop app: main.ts, the window, the menus, preload.ts (the bridge)
+shared/          what both sides agree on: the saved data (learning.ts) and the bridge between them
+electron/        the desktop app: main.ts, the window, the menus, preload.ts (the bridge),
+                 library/ (the SQLite database)
 src/
   domain/        the rules
   content/       word lists and texts, with their sources
   components/    the screen
   stores/        Pinia stores: the only place state changes
+  storage/       saving: the desktop database or the browser
   composables/   listening to the keyboard
   strings/       every word of the interface
   styles/        one stylesheet per area; the colours and type are in base.css

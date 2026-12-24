@@ -1,18 +1,47 @@
-// The Electron main process: builds the menus and opens the window. The page (src/) talks to it
-// only through the bridge in preload.ts.
-import { app, BrowserWindow, dialog, Menu } from 'electron'
+// The Electron main process: opens the SQLite database, builds the menus and opens the window.
+// The page (src/) talks to it only through the bridge in preload.ts.
+import { app, BrowserWindow, dialog, ipcMain, Menu } from 'electron'
+import initSqlJs from 'sql.js'
+// electron-vite copies the WebAssembly file next to the built main.js and gives its path
+import sqlWasmPath from 'sql.js/dist/sql-wasm.wasm?asset'
+import { handleLearningRequests } from './learning-ipc'
+import { openDatabaseFile, type DatabaseFile } from './library/database-file'
 import { createMainWindow } from './main-window'
 import { buildMenuTemplate } from './menu'
 import { APP_NAME, mainStrings } from './strings'
 
+let databaseFile: DatabaseFile | null = null
+
 const mainWindow = (): BrowserWindow | undefined => BrowserWindow.getAllWindows()[0]
+
+async function openDatabase(): Promise<void> {
+  const SQL = await initSqlJs({ locateFile: () => sqlWasmPath })
+  const today = new Date().toISOString().slice(0, 10)
+  databaseFile = openDatabaseFile(SQL, app.getPath('userData'), today)
+  if (databaseFile.unreadableFileMovedTo) {
+    dialog.showErrorBox(
+      APP_NAME,
+      mainStrings.databaseUnreadable(databaseFile.unreadableFileMovedTo),
+    )
+  }
+  handleLearningRequests(ipcMain, databaseFile.connection)
+}
+
+/** Writes the database file now, if anything is waiting. */
+function writeDatabase(): void {
+  try {
+    databaseFile?.writeNow()
+  } catch (error) {
+    console.error(error)
+  }
+}
 
 function showAbout(): void {
   void dialog.showMessageBox({
     type: 'info',
     title: APP_NAME,
     message: mainStrings.aboutTitle,
-    detail: mainStrings.aboutDetail(app.getVersion()),
+    detail: mainStrings.aboutDetail(app.getVersion(), databaseFile?.path ?? ''),
   })
 }
 
@@ -25,6 +54,13 @@ function showWindow(): void {
 
 async function start(): Promise<void> {
   await app.whenReady()
+  try {
+    await openDatabase()
+  } catch (error) {
+    dialog.showErrorBox(APP_NAME, mainStrings.databaseFailed(String((error as Error)?.message)))
+    app.quit()
+    return
+  }
   const isMac = process.platform === 'darwin'
   Menu.setApplicationMenu(Menu.buildFromTemplate(buildMenuTemplate({ about: showAbout }, isMac)))
   createMainWindow()
@@ -45,4 +81,5 @@ if (!app.requestSingleInstanceLock()) {
   })
   void start()
   app.on('window-all-closed', () => app.quit())
+  app.on('before-quit', writeDatabase)
 }

@@ -8,8 +8,11 @@ export const APP_NAME = 'Banan'
 
 export const mainStrings = {
   aboutTitle: 'بَنان',
-  aboutDetail: (version: string) =>
-    `تعلُّم الكتابة بالعربية على لوحة الـمفاتيح\nالإصدار ${version}\n\nIsnād Institute · Albany Buipe\nisnaadinstitute.org`,
+  aboutDetail: (version: string, path: string) =>
+    `تعلُّم الكتابة بالعربية على لوحة الـمفاتيح\nالإصدار ${version}\n\nIsnād Institute · Albany Buipe\nisnaadinstitute.org\n\nبيانات الـمتعلّمين: ${path}`,
+  databaseUnreadable: (movedTo: string) =>
+    `تعذّرت قراءة بيانات الـمتعلّمين، فبُدئ ملف جديد.\nوحُفظ الـملف القديم باسم:\n${movedTo}`,
+  databaseFailed: (message: string) => `تعذّر فتح بيانات الـمتعلّمين:\n${message}`,
 
   menu: {
     app: 'بَنان',

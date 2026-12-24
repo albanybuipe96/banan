@@ -1,12 +1,39 @@
 /**
  * The contract between the desktop app (electron/) and the page (src/): the only things the page
  * may ask of the computer. The web version has no bridge.
+ *
+ * Both sides import this file, so TypeScript reports a mismatch as soon as one side changes.
  */
+import type { FinishedPractice, Learner, LearningData } from './learning'
+
+/** The names of the messages between the page and the main process. */
+export const CHANNELS = {
+  load: 'learning:load',
+  saveLearner: 'learning:save-learner',
+  removeLearner: 'learning:remove-learner',
+  savePractice: 'learning:save-practice',
+  saveLastLearner: 'learning:save-last-learner',
+} as const
+
+/** Each save says whether it worked. */
 export interface DesktopBridge {
   isDesktop: true
   /** Node's name for the system: 'darwin' on a Mac, 'win32' on Windows. */
   platform: string
+  load(): Promise<LearningData>
+  /** Adds the learner, or changes the one with this id. */
+  saveLearner(learner: Learner): Promise<boolean>
+  /** Removes the learner and everything the learner did. */
+  removeLearner(id: string): Promise<boolean>
+  savePractice(practice: FinishedPractice): Promise<boolean>
+  saveLastLearner(id: string | null): Promise<boolean>
 }
 
 /** The bridge's name on the page's `window`. */
 export const BRIDGE_NAME = 'bananDesktop'
+
+declare global {
+  interface Window {
+    bananDesktop?: DesktopBridge
+  }
+}

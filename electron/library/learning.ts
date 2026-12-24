@@ -1,0 +1,76 @@
+/** Reading and writing what the learners have done (shared/learning.ts) in the database. */
+import type {
+  Attempt,
+  FinishedPractice,
+  KeyDay,
+  Learner,
+  LearningData,
+} from '../../shared/learning'
+import type { SqliteConnection } from './sqlite-connection'
+
+const LAST_LEARNER = 'lastLearnerId'
+
+export function readLearning(db: SqliteConnection): LearningData {
+  const last = db.one<{ value: string | null }>('SELECT value FROM settings WHERE key = ?', [
+    LAST_LEARNER,
+  ])
+  return {
+    learners: db.all<Learner>(
+      'SELECT id, name, layout, created_at AS createdAt FROM learners ORDER BY created_at, rowid',
+    ),
+    attempts: db.all<Attempt>(
+      'SELECT learner_id AS learnerId, part, accuracy, speed, at FROM attempts ORDER BY id',
+    ),
+    keyDays: db.all<KeyDay>(
+      `SELECT learner_id AS learnerId, character, day, presses, slips, time
+       FROM key_stats ORDER BY day, rowid`,
+    ),
+    lastLearnerId: last?.value ?? null,
+  }
+}
+
+export function writeLearner(db: SqliteConnection, learner: Learner): void {
+  db.transaction(() =>
+    // not INSERT OR REPLACE: that deletes the old row first, and the learner's work with it
+    db.run(
+      `INSERT INTO learners (id, name, layout, created_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT (id) DO UPDATE SET name = excluded.name, layout = excluded.layout`,
+      [learner.id, learner.name, learner.layout, learner.createdAt],
+    ),
+  )
+}
+
+export function deleteLearner(db: SqliteConnection, id: string): void {
+  db.transaction(() => {
+    db.run('DELETE FROM learners WHERE id = ?', [id])
+    db.run('DELETE FROM settings WHERE key = ? AND value = ?', [LAST_LEARNER, id])
+  })
+}
+
+export function writePractice(db: SqliteConnection, { attempt, keys }: FinishedPractice): void {
+  db.transaction(() => {
+    db.run('INSERT INTO attempts (learner_id, part, accuracy, speed, at) VALUES (?, ?, ?, ?, ?)', [
+      attempt.learnerId,
+      attempt.part,
+      attempt.accuracy,
+      attempt.speed,
+      attempt.at,
+    ])
+    for (const key of keys) {
+      db.run(
+        `INSERT INTO key_stats (learner_id, character, day, presses, slips, time)
+         VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT (learner_id, character, day) DO UPDATE SET
+           presses = presses + excluded.presses, slips = slips + excluded.slips,
+           time = time + excluded.time`,
+        [key.learnerId, key.character, key.day, key.presses, key.slips, key.time],
+      )
+    }
+  })
+}
+
+export function writeLastLearner(db: SqliteConnection, id: string | null): void {
+  db.transaction(() =>
+    db.run('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [LAST_LEARNER, id]),
+  )
+}
