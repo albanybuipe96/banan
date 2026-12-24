@@ -1,0 +1,120 @@
+{
+  "name": "banan",
+  "productName": "Banan",
+  "version": "0.1.0",
+  "description": "Banan (بَنان): learn to type in Arabic step by step, from the first keys to whole essays. Offline desktop app, and a single-file web version.",
+  "main": "out/main/main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Albany Buipe",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "dev:web": "vite --config vite.web.config.mts",
+    "build": "electron-vite build",
+    "build:web": "vite build --config vite.web.config.mts",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.web.json && vue-tsc --noEmit -p tsconfig.tests.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.e2e.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test",
+    "dist": "electron-vite build && electron-builder --mac dmg --arm64",
+    "dist:universal": "electron-vite build && electron-builder --mac dmg --universal",
+    "dist:win": "electron-vite build && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tsconfig/node22": "^22.0.7",
+    "@types/node": "^22.20.5",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/test-utils": "^2.6.0",
+    "@vue/tsconfig": "^0.9.1",
+    "electron": "45.3.3",
+    "electron-builder": "26.18.0",
+    "electron-vite": "^6.0.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-vue": "^10.12.1",
+    "happy-dom": "^21.0.4",
+    "pinia": "^4.1.0",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vite": "^8.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.0",
+    "vue": "^3.5.45",
+    "vue-tsc": "^3.3.14"
+  },
+  "build": {
+    "appId": "org.isnad.banan",
+    "productName": "Banan",
+    "copyright": "Isnād Institute",
+    "asar": false,
+    "artifactName": "Banan-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "assets/icon-1024.png",
+      "category": "public.app-category.education",
+      "minimumSystemVersion": "12.0",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "NSRequiresAquaSystemAppearance": true
+      }
+    },
+    "dmg": {
+      "title": "Banan",
+      "window": {
+        "width": 640,
+        "height": 420
+      },
+      "iconSize": 128,
+      "contents": [
+        {
+          "x": 170,
+          "y": 190
+        },
+        {
+          "x": 470,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "icon": "assets/icon-1024.png",
+      "executableName": "Banan",
+      "artifactName": "Banan-Setup-${version}-${arch}.${ext}",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Banan",
+      "uninstallDisplayName": "Banan",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

@@ -1,0 +1,70 @@
+/* The family's look: the website's colours (isnaadinstitute.org) and type. */
+:root {
+  --green: #123d30;
+  --green-soft: #1e5543;
+  --ivory: #f8f4ea;
+  --ivory-deep: #efe8d8;
+  --paper: #fffdf8;
+  --ink: #26292a;
+  --ink-muted: #545a57;
+  --gold: #b8954a;
+  --gold-text: #7b5d1c;
+  --gold-wash: #f3e3b8;
+  --on-green: #f8f4ea;
+  --on-green-muted: #cfd9d1;
+  --line: #dcd2bd;
+  --slip: #9c2f22;
+  --slip-wash: #f7e2dd;
+  --radius: 6px;
+
+  --font-text: Amiri, 'Alegreya Sans', serif;
+  --font-latin-display: 'Cormorant Garamond', Palatino, Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory) url('../assets/ornament/stars.svg');
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,62 @@
+# AGENTS.md: working on بَنان (Banan)
+
+Instructions for any coding agent (and any new developer) working in this repository. Read this
+first, then `docs/PLAN.md`. `CLAUDE.md` only imports this file.
+
+## What the app is
+
+بَنان (Banan, "fingertips") teaches typing in Arabic step by step, as Mavis Beacon does: two keys,
+then words, sentences, paragraphs and essays, each step opening when the one before it is mastered.
+It works offline, as an Electron app on macOS and Windows and as a single-file web version. The
+interface is Arabic and right to left; English comes later. It belongs with Madar and Curriculum
+Designer, and looks like the website. Developer: Albany Buipe (Isnād Institute,
+isnaadinstitute.org).
+
+## Workflow
+
+- **Branches:** `main` is the default branch; all work goes into **`dev`**. Never commit to `dev`
+  directly: branch from `dev` (`feature/...`) and open a pull request into `dev`.
+- **One pull request per piece of work**, reviewed and merged by the maintainer; never merge one
+  yourself. Before pushing more to a branch, check that its pull request is still open; if it was
+  merged, branch again from `dev`.
+- **Don't build the .dmg.** The maintainer runs `npm run dist` on his Mac.
+- **Questions to the maintainer** are asked as choices he can click, not as a list to answer in
+  writing.
+
+### Before every pull request
+
+1. `npm run check`: lint, format check, typecheck and unit tests.
+2. `npm run build` and `npm run build:web`.
+3. The end-to-end suite: `npx playwright test` (it builds the web version itself; with a local
+   Chrome, set `CHROME_PATH=/path/to/chrome`).
+4. A fresh-clone check: clone the branch elsewhere, then
+   `ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci && npm run check`.
+5. **Break each new behaviour on purpose and confirm a test catches it.** Then put it back.
+6. Update the docs in `docs/` and the CHANGELOG's "Unreleased" section to match.
+
+## Code rules
+
+- **Stack:** Vue 3 `<script setup>` + TypeScript, Pinia option stores, Vite and electron-vite.
+  Tests: Vitest (happy-dom) and Playwright.
+- **Two halves that never mix:** the rules (`src/domain`, `src/content`) are plain TypeScript with
+  no Vue; the screen (`src/components`, `src/stores`, `src/composables`) uses Vue. State changes
+  only in stores. See `docs/ARCHITECTURE.md`.
+- **Size limits are errors, not warnings** (ESLint): files ≤ 300 lines, functions ≤ 60 lines,
+  complexity ≤ 12, nesting ≤ 4 (comments and blank lines don't count). Keep CSS files under 300
+  lines too.
+- **Prettier:** no semicolons, single quotes, width 100 (Markdown is not formatted).
+- **Naming:** kebab-case TypeScript files, PascalCase Vue components.
+- **Text:** every interface string lives in `src/strings/ar-*.ts` and is used as `t.section.key`;
+  none in components. The Electron main process keeps its own in `electron/strings.ts`.
+- **Arabic spelling:** the maintainer's forms: علـىٰ، إلـىٰ، هٰذا، ذٰلك, and the taṭwīl after the
+  article before م ج ح خ (الـمفاتيح، الـحروف). Digits shown in the interface are ٠–٩.
+- **Comments:** plain English, explaining *why*.
+- **The data folder's name is `Banan`** (`APP_NAME` in `electron/strings.ts`). Never change it:
+  learners' progress is found by it.
+
+## Where things are explained
+
+| Topic | Page |
+|---|---|
+| What is being built, in what order, and what was decided | `docs/PLAN.md` |
+| Folders, the two halves, the desktop app | `docs/ARCHITECTURE.md` |
