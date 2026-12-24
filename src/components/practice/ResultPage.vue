@@ -21,8 +21,15 @@ const nextPart = computed(() =>
   progress.isMastered(props.part) ? progress.after(props.part) : null,
 )
 
+const primaryLabel = computed(() => {
+  if (nextPart.value) return t.result.next
+  const isDone = props.part.kind === 'review' && !progress.weakKeys.length
+  return isDone ? t.practice.back : t.result.again
+})
+
 const title = computed(() => {
   if (!passed.value) return t.result.notYet
+  if (props.part.kind === 'review') return t.result.reviewed
   return progress.isMastered(props.part) ? t.result.mastered : t.result.passed
 })
 const advice = computed(() => {
@@ -32,7 +39,14 @@ const advice = computed(() => {
     : t.result.needsSpeed(t.practice.wordsPerMinute(marks.value.speed))
 })
 
-const goOn = () => practice.start(nextPart.value ?? props.part)
+/** The same again; a review takes the letters that are weak now, or ends when none are. */
+function again() {
+  if (props.part.kind !== 'review') practice.start(props.part)
+  else if (progress.weakKeys.length) practice.review()
+  else practice.leave()
+}
+
+const goOn = () => (nextPart.value ? practice.start(nextPart.value) : again())
 
 // Enter only, and no button focused: a learner still typing would press it with Space
 useTypingKeys((press) => {
@@ -68,12 +82,14 @@ useTypingKeys((press) => {
       </p>
       <div class="page-actions">
         <button type="button" class="primary" @click="goOn">
-          {{ nextPart ? t.result.next : t.result.again }}
+          {{ primaryLabel }}
         </button>
-        <button v-if="nextPart" type="button" @click="practice.start(part)">
+        <button v-if="nextPart" type="button" @click="again">
           {{ t.result.again }}
         </button>
-        <button type="button" @click="practice.leave()">{{ t.practice.back }}</button>
+        <button v-if="primaryLabel !== t.practice.back" type="button" @click="practice.leave()">
+          {{ t.practice.back }}
+        </button>
       </div>
       <p class="enter-hint">{{ t.result.enterHint }}</p>
     </section>

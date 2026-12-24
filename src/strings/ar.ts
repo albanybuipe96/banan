@@ -4,13 +4,13 @@
  */
 import { common } from './ar-common'
 import { learners } from './ar-learners'
-import { lessons } from './ar-lessons'
+import { path } from './ar-path'
 import { practice, result } from './ar-practice'
 
 export const t = {
   common,
   learners,
-  lessons,
+  path,
   practice,
   result,
 }

@@ -2,7 +2,7 @@
 import { defineStore } from 'pinia'
 import { useLearningStore } from './learning-store'
 import { useProgressStore } from './progress-store'
-import { HOME_ROW_WORDS } from '@/content/words/home-row'
+import { WORDS_BY_LESSON } from '@/content/words/words-by-lesson'
 import { buildDrill } from '@/domain/drills/build-drill'
 import { seededRandom } from '@/domain/drills/random'
 import { charactersOf, pressFor } from '@/domain/layouts/layouts'
@@ -55,8 +55,16 @@ export const usePracticeStore = defineStore('practice', {
   },
   actions: {
     start(part: LessonPart, seed: number = Date.now()) {
-      const lines = buildDrill(part, HOME_ROW_WORDS, seededRandom(seed))
+      const material = { words: WORDS_BY_LESSON, weakKeys: useProgressStore().weakKeys }
+      const lines = buildDrill(part, material, seededRandom(seed))
       this.$patch({ ...nothing(), part, lines, sessions: [startSession(lines[0]!)] })
+    },
+
+    /** Practice for the weak keys, if there are any. */
+    review(seed?: number) {
+      const progress = useProgressStore()
+      if (progress.weakKeys.length)
+        this.start({ lesson: progress.lessonReached, kind: 'review' }, seed)
     },
 
     /** Returns whether the key means anything to practice (so the browser needn't act on it). */

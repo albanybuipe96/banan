@@ -68,7 +68,25 @@ describe('a practice', () => {
     }
     expect(progress.isMastered(WORDS)).toBe(true)
     expect(progress.after(WORDS)).toEqual({ lesson: 3, kind: 'keys' })
-    expect(progress.after({ lesson: 5, kind: 'words' })).toBeNull()
+    expect(progress.after({ lesson: 15, kind: 'words' })).toBeNull()
+  })
+
+  it('offers the letters that were missed, and leaves the path alone', async () => {
+    const practice = usePracticeStore()
+    const progress = useProgressStore()
+    practice.review(1)
+    expect(practice.part).toBeNull()
+    practice.start(KEYS, 1)
+    for (let now = 0; !practice.result; now += 300) {
+      if (practice.nextCharacter === 'ت') practice.press(WRONG, now)
+      practice.press(practice.nextPress!, now)
+    }
+    expect(progress.weakKeys).toEqual(['ت'])
+    practice.review(1)
+    expect(practice.part).toEqual({ lesson: 1, kind: 'review' })
+    typeToTheEnd(300)
+    expect(practice.result!.accuracy).toBe(1)
+    expect(progress.current).toEqual(KEYS)
   })
 
   it('starts clean each time', () => {
