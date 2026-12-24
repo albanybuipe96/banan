@@ -1,0 +1,78 @@
+import { createPinia, setActivePinia } from 'pinia'
+import { beforeEach, describe, expect, it } from 'vitest'
+import type { LessonPart } from '@/domain/path/lessons'
+import { usePracticeStore } from '@/stores/practice-store'
+import { useProgressStore } from '@/stores/progress-store'
+import { useSettingsStore } from '@/stores/settings-store'
+
+const KEYS: LessonPart = { lesson: 1, kind: 'keys' }
+const WORDS: LessonPart = { lesson: 2, kind: 'words' }
+const ESCAPE = { code: 'Escape', shift: false, option: false }
+const WRONG = { code: 'KeyQ', shift: false, option: false }
+
+/** Types the whole practice as the keyboard on the screen asks, `gap` ms apart. */
+function typeToTheEnd(gap: number) {
+  const practice = usePracticeStore()
+  for (let now = 0; !practice.result; now += gap) practice.press(practice.nextPress!, now)
+}
+
+beforeEach(() => {
+  setActivePinia(createPinia())
+  useSettingsStore().chooseLayout('mac')
+})
+
+describe('a practice', () => {
+  it('goes from line to line and ends with a result that is recorded', () => {
+    const practice = usePracticeStore()
+    practice.start(KEYS, 1)
+    expect(practice.lines).toHaveLength(4)
+    typeToTheEnd(300)
+    expect(practice.sessions).toHaveLength(4)
+    expect(practice.result!.accuracy).toBe(1)
+    expect(useProgressStore().passes(KEYS)).toBe(1)
+  })
+
+  it('marks the wrong key until the next press, and does not move', () => {
+    const practice = usePracticeStore()
+    practice.start(KEYS, 1)
+    expect(practice.press(WRONG, 0)).toBe(true)
+    expect(practice.wrongCode).toBe('KeyQ')
+    expect(practice.session!.position).toBe(0)
+    practice.press(practice.nextPress!, 300)
+    expect(practice.wrongCode).toBeNull()
+    expect(practice.weakKeys).toEqual(['ب'])
+  })
+
+  it('leaves keys that type nothing to the computer, and counts no slip', () => {
+    const practice = usePracticeStore()
+    practice.start(KEYS, 1)
+    expect(practice.press(ESCAPE, 0)).toBe(false)
+    expect(practice.session!.wrongPresses).toBe(0)
+  })
+
+  it('opens the next part after two good tries; slow words are not enough', () => {
+    const practice = usePracticeStore()
+    const progress = useProgressStore()
+    for (let i = 0; i < 2; i++) {
+      practice.start(WORDS, i)
+      typeToTheEnd(2000)
+    }
+    expect(progress.isMastered(WORDS)).toBe(false)
+    for (let i = 0; i < 2; i++) {
+      practice.start(WORDS, i)
+      typeToTheEnd(300)
+    }
+    expect(progress.isMastered(WORDS)).toBe(true)
+    expect(progress.after(WORDS)).toEqual({ lesson: 3, kind: 'keys' })
+    expect(progress.after({ lesson: 5, kind: 'words' })).toBeNull()
+  })
+
+  it('starts clean each time', () => {
+    const practice = usePracticeStore()
+    practice.start(KEYS, 1)
+    typeToTheEnd(300)
+    practice.start(KEYS, 2)
+    expect(practice.result).toBeNull()
+    expect(practice.sessions).toHaveLength(1)
+  })
+})

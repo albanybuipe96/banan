@@ -197,7 +197,7 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 |---|---|---|
 | 1 ✅ | **Setup:** the project, CI, `AGENTS.md`, an empty window in the family's look | The app opens |
 | 2 ✅ | **The rules:** both layouts, typing sessions, accuracy, speed, mastery | Tests only |
-| 3 | **Practice screen:** the text, the keyboard, finger guidance; lessons 1 to 5 | Type the home row |
+| 3 ✅ | **Practice screen:** the text, the keyboard, finger guidance; lessons 1 to 5 | Type the home row |
 | 4 | **Learners and saving** | Close the app, reopen it, carry on |
 | 5 | **All keys and words,** the path page, weak-key practice | Stages 1 and 2 |
 | 6 | **Signs:** hamza, punctuation, digits, taṭwīl, the tashkīl branch | Stage 3 |

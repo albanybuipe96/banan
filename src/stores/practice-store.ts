@@ -1,0 +1,88 @@
+/** The practice under way: its lines, the one being typed, and the result at the end. */
+import { defineStore } from 'pinia'
+import { useProgressStore } from './progress-store'
+import { useSettingsStore } from './settings-store'
+import { HOME_ROW_WORDS } from '@/content/words/home-row'
+import { buildDrill } from '@/domain/drills/build-drill'
+import { seededRandom } from '@/domain/drills/random'
+import { charactersOf, pressFor } from '@/domain/layouts/layouts'
+import type { KeyPress } from '@/domain/layouts/types'
+import type { LessonPart } from '@/domain/path/lessons'
+import { resultOf, weakestKeys, type TypingResult } from '@/domain/typing/results'
+import {
+  isFinished,
+  startSession,
+  typeCharacters,
+  type TypingSession,
+} from '@/domain/typing/session'
+
+const WEAK_KEYS_SHOWN = 3
+
+interface PracticeState {
+  /** What is being practised; null on the lessons page. */
+  part: LessonPart | null
+  lines: string[]
+  /** One session a line, the last one under way. */
+  sessions: TypingSession[]
+  /** The key just pressed by mistake, until the next press. */
+  wrongCode: string | null
+  /** Set when the last line is finished. */
+  result: TypingResult | null
+}
+
+const nothing = (): PracticeState => ({
+  part: null,
+  lines: [],
+  sessions: [],
+  wrongCode: null,
+  result: null,
+})
+
+export const usePracticeStore = defineStore('practice', {
+  state: nothing,
+  getters: {
+    session: (state): TypingSession | null => state.sessions.at(-1) ?? null,
+    nextLine: (state): string | null => state.lines[state.sessions.length] ?? null,
+    nextCharacter(): string | null {
+      return this.session?.characters[this.session.position] ?? null
+    },
+    nextPress(): KeyPress | null {
+      if (this.nextCharacter === null) return null
+      return pressFor(useSettingsStore().layout, this.nextCharacter)
+    },
+    resultSoFar: (state): TypingResult => resultOf(state.sessions),
+    weakKeys: (state): string[] =>
+      weakestKeys(state.sessions, WEAK_KEYS_SHOWN).filter((character) => character !== ' '),
+  },
+  actions: {
+    start(part: LessonPart, seed: number = Date.now()) {
+      const lines = buildDrill(part, HOME_ROW_WORDS, seededRandom(seed))
+      this.$patch({ ...nothing(), part, lines, sessions: [startSession(lines[0]!)] })
+    },
+
+    /** Returns whether the key means anything to practice (so the browser needn't act on it). */
+    press(press: KeyPress, now: number): boolean {
+      const typed = charactersOf(useSettingsStore().layout, press)
+      const session = this.session
+      if (typed === null || !session || this.result) return false
+      const after = typeCharacters(session, typed, now)
+      this.wrongCode = after.wrongPresses > session.wrongPresses ? press.code : null
+      this.sessions = [...this.sessions.slice(0, -1), after]
+      if (isFinished(after)) this.finishLine()
+      return true
+    },
+
+    finishLine() {
+      if (this.nextLine !== null) {
+        this.sessions = [...this.sessions, startSession(this.nextLine)]
+        return
+      }
+      this.result = resultOf(this.sessions)
+      useProgressStore().record(this.part!, this.result)
+    },
+
+    leave() {
+      this.$patch(nothing())
+    },
+  },
+})

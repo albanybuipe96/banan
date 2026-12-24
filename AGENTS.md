@@ -61,3 +61,4 @@ isnaadinstitute.org).
 | What is being built, in what order, and what was decided | `docs/PLAN.md` |
 | Folders, the two halves, the desktop app | `docs/ARCHITECTURE.md` |
 | Layouts, typing sessions, accuracy, speed, mastery, drills | `docs/TYPING.md` |
+| The practice screen, and replacing its keyboard | `docs/PRACTICE.md` |

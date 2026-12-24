@@ -1,0 +1,88 @@
+.ornament-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--gold-text);
+}
+.ornament-line::before,
+.ornament-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.55;
+}
+.ornament-line h1 {
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.lessons-page {
+  width: min(1180px, 100% - 48px);
+  margin: 40px auto;
+}
+.lessons-page .ornament-line h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.lesson-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 22px;
+  margin-top: 34px;
+}
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 20px;
+  background: var(--paper);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  outline: 1px solid var(--line);
+  outline-offset: 4px;
+  text-align: center;
+}
+.lesson-card h2 {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--gold-text);
+}
+.lesson-keys {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  padding-bottom: 14px;
+  font-size: 3.4rem;
+  line-height: 1.5;
+  color: var(--green);
+}
+.lesson-part {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 14px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.lesson-part:hover {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+}
+.lesson-part.current {
+  background: var(--green);
+  border-color: var(--gold);
+  color: var(--on-green);
+}
+.lesson-part.current:hover {
+  background: var(--green-soft);
+}
+.lesson-part.mastered {
+  color: var(--green-soft);
+}
+/* the first lesson has no words yet: its one button lines up with the others' last */
+.lesson-keys + .lesson-part {
+  margin-top: auto;
+}
