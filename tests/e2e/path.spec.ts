@@ -19,7 +19,8 @@ test('the path shows fifteen lessons and leads to the next step', async ({ page 
 test('on a Mac, ى asks for Shift with the other hand', async ({ page }) => {
   await openAsLearner(page, before(11))
   await openPart(page, 11, 0)
-  for (let i = 0; i < 5; i++) await pressNext(page)
+  // «خخخخ خى»: ى is the seventh
+  for (let i = 0; i < 6; i++) await pressNext(page)
   await expect(page.locator('.key.next')).toHaveText('ى')
   await expect(page.locator('.key.next')).toHaveAttribute('data-code', 'KeyD')
   await expect(page.locator('.shift-right')).toHaveClass(/held/)

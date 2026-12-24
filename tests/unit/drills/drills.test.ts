@@ -30,6 +30,17 @@ describe('a keys drill', () => {
     }
   })
 
+  it('keeps ة and ى for the end of a group, and still practises them', () => {
+    expect(keyDrill(9, [], seededRandom(1))[0]).toBe('دددد دة ددة دددة ددة دة')
+    for (const lesson of [9, 11, 15]) {
+      for (let seed = 0; seed < 60; seed++) {
+        const lines = keyDrill(lesson, ['ى'], seededRandom(seed))
+        expect(lines.filter((line) => /[ةى][^ ]/.test(line))).toEqual([])
+        if (lesson < 15) expect(lines.slice(1).join('').match(/[ةى]/g)!.length).toBeGreaterThan(6)
+      }
+    }
+  })
+
   it('is the same for the same seed, and different for another', () => {
     expect(keyDrill(4, [], seededRandom(7))).toEqual(keyDrill(4, [], seededRandom(7)))
     expect(keyDrill(4, [], seededRandom(7))).not.toEqual(keyDrill(4, [], seededRandom(8)))

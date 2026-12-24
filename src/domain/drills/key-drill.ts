@@ -4,6 +4,7 @@
  * more often among the known ones.
  */
 import { keysLearnedBy, newKeysOf } from '../path/lessons'
+import { isFinalOnly } from './final-letters'
 import { mixedLine } from './mixed-line'
 import type { Random } from './random'
 import { holdsUnwantedWord } from './unwanted-words'
@@ -12,13 +13,17 @@ const MIXED_LINES = 3
 /** How many more times a weak key is put among the known ones. */
 const WEAK_KEY_WEIGHT = 3
 
-/** For the keys ب and ت: بببب تتتت ببتت تتبب بتبت تبتب. */
+/**
+ * For the keys ب and ت: بببب تتتت ببتت تتبب بتبت تبتب. For د and ة, which must come last:
+ * دددد دة ددة دددة ددة دة.
+ */
 function firstLine([first, second]: readonly string[]): string {
   const a = first!
   const b = second!
-  return [a.repeat(4), b.repeat(4), a + a + b + b, b + b + a + a, a + b + a + b, b + a + b + a]
-    .filter((letters) => !holdsUnwantedWord(letters))
-    .join(' ')
+  const groups = isFinalOnly(b)
+    ? [a.repeat(4), a + b, a.repeat(2) + b, a.repeat(3) + b, a.repeat(2) + b, a + b]
+    : [a.repeat(4), b.repeat(4), a + a + b + b, b + b + a + a, a + b + a + b, b + a + b + a]
+  return groups.filter((letters) => !holdsUnwantedWord(letters)).join(' ')
 }
 
 export function keyDrill(lesson: number, weakKeys: readonly string[], random: Random): string[] {

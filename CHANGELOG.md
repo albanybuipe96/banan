@@ -9,3 +9,7 @@
   finger to use, live accuracy and speed, and a result with the weak letters.
 - Learners: several on one computer, each with a name, a keyboard and their own progress, which is
   saved. Lessons now open one by one, as each is mastered.
+- All fifteen lessons, which cover every letter, ة and ى, with their words.
+- The path page: the next step, the lessons in three chapters, and the stages to come.
+- Letters that are often missed come up more, and have a practice of their own.
+- The keyboard shows Shift when a letter needs it (ى on a Mac).

@@ -22,7 +22,7 @@ const learned = computed(() => keysLearnedBy(props.part.lesson))
 const heading = computed(() => {
   const { lesson, kind } = props.part
   const about = t.practice.headings[kind]
-  return kind === 'review' ? about : `${t.path.lesson(lesson)} · ${about}`
+  return kind === 'review' ? about : `${t.path.lesson(lesson)}: ${about}`
 })
 
 useTypingKeys((press, now) => {

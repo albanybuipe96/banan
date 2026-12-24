@@ -80,8 +80,8 @@ maintainer.**
 
 - A lesson is mastered when both marks are met **twice**, so one lucky try is not enough.
 - A "word" is five keystrokes, the usual measure for typing speed, so long and short words count fairly.
-- The app keeps accuracy and time for each key. Weak keys return in later drills and in a short
-  warm-up at the start of each day.
+- The app keeps accuracy and time for each key. Weak keys return in later drills, and
+  the path page offers a practice of their own while there are any.
 - A learner who already types can take a placement test and start further on.
 - **Mistakes:** in stages 1 to 3 the text waits until the right key is pressed. From sentences on,
   the learner must notice the mistake and correct it with Backspace, as in real typing.
@@ -199,7 +199,7 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 2 ✅ | **The rules:** both layouts, typing sessions, accuracy, speed, mastery | Tests only |
 | 3 ✅ | **Practice screen:** the text, the keyboard, finger guidance; lessons 1 to 5 | Type the home row |
 | 4 ✅ | **Learners and saving** | Close the app, reopen it, carry on |
-| 5 | **All keys and words,** the path page, weak-key practice | Stages 1 and 2 |
+| 5 ✅ | **All keys and words,** the path page, weak-key practice | Stages 1 and 2 |
 | 6 | **Signs:** hamza, punctuation, digits, taṭwīl, the tashkīl branch | Stage 3 |
 | 7 | **Sentences, paragraphs, essays,** My texts | The full path |
 | 8 | **Progress page, placement test, settings, English interface** | Everything in version 1 |

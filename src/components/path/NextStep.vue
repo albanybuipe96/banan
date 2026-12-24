@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // What to do now: the next part of the path, and the letters that need care, if any.
+// (No middle dot after a lesson's number: it looks like the digit ٠.)
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
 import { t } from '@/strings/ar'
@@ -13,7 +14,7 @@ const progress = useProgressStore()
     <div v-if="progress.current">
       <h2>{{ t.path.next }}</h2>
       <p>
-        {{ t.path.lesson(progress.current.lesson) }} ·
+        {{ t.path.lesson(progress.current.lesson) }}:
         {{ t.practice.parts[progress.current.kind] }}
       </p>
       <div class="page-actions">
