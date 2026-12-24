@@ -41,10 +41,10 @@ test('on Windows, ذ brings the number row', async ({ page }) => {
 test('a missed letter gets its own practice, and goes when it is better', async ({ page }) => {
   await openAsLearner(page)
   await openPart(page, 1, 0)
-  // miss ت three times out of its presses
+  // five slips in about fifty presses: well over one in twenty, and well under after the review
   for (let slips = 0; await page.locator('.practice-page').isVisible();) {
     const isTa = (await page.locator('.key.next').getAttribute('data-code')) === 'KeyJ'
-    if (isTa && slips < 3 && slips++ < 3) await page.keyboard.press('KeyQ')
+    if (isTa && slips++ < 5) await page.keyboard.press('KeyQ')
     await pressNext(page)
   }
   await page.keyboard.press('Escape')
