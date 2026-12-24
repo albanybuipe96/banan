@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest'
+import { KEY_PLACES, placeOf } from '@/domain/layouts/key-places'
+import { charactersOf, LAYOUTS, pressFor, suggestLayout } from '@/domain/layouts/layouts'
+import type { LayoutId } from '@/domain/layouts/types'
+import { keysLearnedBy, LESSON_KEYS } from '@/domain/path/lessons'
+
+const { mac, windows } = LAYOUTS
+const press = (code: string, held: 'shift' | 'option' | null = null) => ({
+  code,
+  shift: held === 'shift',
+  option: held === 'option',
+})
+const SHARED = 'ضصثقفغعهخحجشسيبلاتنمك'
+const TASHKEEL = [...'\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652']
+
+describe('the layouts', () => {
+  it('put the index fingers on ب and ت', () => {
+    for (const layout of [mac, windows]) {
+      for (const letter of 'بت') {
+        const place = placeOf(pressFor(layout, letter)!.code)!
+        expect(place).toMatchObject({ row: 'home', finger: 'index' })
+      }
+      expect(placeOf(pressFor(layout, 'ب')!.code)!.hand).toBe('left')
+      expect(placeOf(pressFor(layout, 'ت')!.code)!.hand).toBe('right')
+    }
+  })
+
+  it('share 21 letters, so the first seven lessons are the same on both', () => {
+    const everyLetter = keysLearnedBy(LESSON_KEYS.length)
+    const same = everyLetter.filter(
+      (letter) => pressFor(mac, letter)!.code === pressFor(windows, letter)!.code,
+    )
+    expect(new Set([...SHARED].filter((letter) => !same.includes(letter)))).toEqual(new Set())
+    expect(keysLearnedBy(7).every((letter) => SHARED.includes(letter))).toBe(true)
+  })
+
+  it.each(['mac', 'windows'] as LayoutId[])('type every Arabic letter and mark: %s', (id) => {
+    for (const character of [...'ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي،؛؟ـ', ...TASHKEEL]) {
+      const found = pressFor(LAYOUTS[id], character)
+      expect(found, character).not.toBeNull()
+      expect(charactersOf(LAYOUTS[id], found!)).toBe(character)
+    }
+  })
+
+  it('differ where the keyboards do', () => {
+    expect(charactersOf(mac, press('KeyV'))).toBe('د')
+    expect(charactersOf(windows, press('KeyV'))).toBe('ر')
+    expect(charactersOf(mac, press('Digit1'))).toBe('١')
+    expect(charactersOf(windows, press('Digit1'))).toBe('1')
+    expect(charactersOf(windows, press('KeyB'))).toBe('لا')
+    expect(charactersOf(mac, press('KeyH', 'option'))).toBe('\u0670')
+    expect(pressFor(windows, '\u0670')).toBeNull()
+  })
+
+  it('type nothing for other keys', () => {
+    expect(charactersOf(mac, press('Escape'))).toBeNull()
+    expect(charactersOf(mac, press('KeyF', 'shift'))).toBeNull()
+    expect(charactersOf(mac, press('Space', 'shift'))).toBe(' ')
+  })
+
+  it('know the place of every key they name', () => {
+    const codes = KEY_PLACES.map((place) => place.code).sort()
+    expect(Object.keys(mac.characters).sort()).toEqual(codes)
+    expect(Object.keys(windows.characters).sort()).toEqual(codes)
+  })
+
+  it('are suggested by the system', () => {
+    expect(suggestLayout('darwin')).toBe('mac')
+    expect(suggestLayout('MacIntel')).toBe('mac')
+    expect(suggestLayout('win32')).toBe('windows')
+    expect(suggestLayout('Linux x86_64')).toBe('windows')
+  })
+})

@@ -1,0 +1,50 @@
+/** Reading a press as a character, and finding the press that types a character. */
+import { MAC_LAYOUT } from './mac-layout'
+import type { KeyboardLayout, KeyPress, LayoutId } from './types'
+import { WINDOWS_LAYOUT } from './windows-layout'
+
+export const LAYOUTS: Readonly<Record<LayoutId, KeyboardLayout>> = {
+  mac: MAC_LAYOUT,
+  windows: WINDOWS_LAYOUT,
+}
+
+/** The layout people on this system most likely have (`navigator.platform` or Node's name). */
+export const suggestLayout = (platform: string): LayoutId =>
+  /mac|darwin|iphone|ipad/i.test(platform) ? 'mac' : 'windows'
+
+/**
+ * What a press types, or null for a key that types nothing here. The physical key decides, so it
+ * doesn't matter which language the computer is set to.
+ */
+export function charactersOf(layout: KeyboardLayout, press: KeyPress): string | null {
+  const key = layout.characters[press.code]
+  if (!key) return null
+  if (press.option) return key.option ?? null
+  return (press.shift ? key.shift : key.base) ?? (press.code === 'Space' ? key.base : null)
+}
+
+type Presses = ReadonlyMap<string, KeyPress>
+const pressesOfLayouts = new Map<LayoutId, Presses>()
+
+/** Every character of a layout with its easiest press: alone before Shift, Shift before Option. */
+function listPresses(layout: KeyboardLayout): Presses {
+  const presses = new Map<string, KeyPress>()
+  const add = (character: string | undefined, press: KeyPress) => {
+    if (character && !presses.has(character)) presses.set(character, press)
+  }
+  const keys = Object.entries(layout.characters)
+  keys.forEach(([code, key]) => add(key.base, { code, shift: false, option: false }))
+  keys.forEach(([code, key]) => add(key.shift, { code, shift: true, option: false }))
+  keys.forEach(([code, key]) => add(key.option, { code, shift: false, option: true }))
+  return presses
+}
+
+/** The press that types a character, or null when the layout doesn't have it. */
+export function pressFor(layout: KeyboardLayout, character: string): KeyPress | null {
+  let presses = pressesOfLayouts.get(layout.id)
+  if (!presses) {
+    presses = listPresses(layout)
+    pressesOfLayouts.set(layout.id, presses)
+  }
+  return presses.get(character) ?? null
+}
