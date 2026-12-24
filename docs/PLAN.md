@@ -1,7 +1,7 @@
 # بَنان (Banan): the plan
 
-> **Status: for the maintainer's review.** No app code is written until this is approved.
-> Decisions marked **(proposed)** are waiting for a yes or a change.
+> **Status: approved by the maintainer on 24 December 2026,** with the assumptions below.
+> The table in section 7 shows what is done.
 
 بَنان means *fingertips*: >بَلَىٰ قَادِرِينَ عَلَىٰ أَنْ نُسَوِّيَ بَنَانَهُ< (القيامة ٤).
 
@@ -13,7 +13,7 @@ is mastered, as in Mavis Beacon.
 
 *A mockup of the practice screen, to settle the look. It is a picture, not the app.*
 
-## 1. Who it is for (proposed)
+## 1. Who it is for
 
 - The institute's students, non-native speakers included, and anyone learning on their own.
 - Arabic interface first, with English as an option, using Curriculum Designer's method.
@@ -33,7 +33,7 @@ is mastered, as in Mavis Beacon.
 Hamza comes before sentences because ordinary Arabic can't be written without it (see the last two
 rows below).
 
-### The order of the keys (proposed)
+### The order of the keys
 
 The home row comes first. After it, the order follows how useful each letter is, not the rows.
 The last column is the share of everyday word use that can be typed with the keys so far.
@@ -67,7 +67,7 @@ guide, not exact for classical texts. That list also holds many misspellings (ا
 is used only for measuring: **the app's own word lists are written for it and reviewed by the
 maintainer.**
 
-### Mastery (proposed; adjustable in Settings)
+### Mastery (adjustable in Settings)
 
 | Stage | Accuracy | Speed (words a minute) |
 |---|---|---|
@@ -208,10 +208,14 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 **After version 1:** typing games, printed certificates, class reports for a teacher, sound, and
 the Qur'an texts if their source isn't settled in time for piece 7.
 
-## 8. Decisions needed
+## 8. Decisions
 
-1. **Learners:** several on one computer, Arabic interface first with English as an option?
-2. **Tashkīl:** an optional branch, not required for sentences?
-3. **Mastery marks:** are the numbers in section 2 right for your students?
-4. **Texts:** which books or essays do you want in stages 5 and 6?
-5. **The look:** does the mockup feel like the family?
+Settled by the maintainer (24 December 2026):
+
+1. Several learners on one computer; Arabic interface first, English as an option.
+2. Tashkīl is an optional branch, not required for sentences.
+3. The mastery marks in section 2 stand.
+4. The look in the mockup stands, **but the keyboard on the screen will be redrawn later to look
+   more natural and real.** It is kept as a separate part (`components/keyboard/`) for that reason.
+
+Still open: which books and essays to use in stages 5 and 6 (needed for piece 7).
