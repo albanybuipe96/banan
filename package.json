@@ -8,6 +8,7 @@
   "license": "UNLICENSED",
   "author": "Albany Buipe",
   "scripts": {
+    "predev": "install-electron",
     "dev": "electron-vite dev",
     "dev:web": "vite --config vite.web.config.mts",
     "build": "electron-vite build",

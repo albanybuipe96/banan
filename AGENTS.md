@@ -14,7 +14,7 @@ isnaadinstitute.org).
 
 ## Workflow
 
-- **Branches:** `main` is the default branch; all work goes into **`dev`**. Never commit to `dev`
+- **Branches:** `master` is the default branch; all work goes into **`dev`**. Never commit to `dev`
   directly: branch from `dev` (`feature/...`) and open a pull request into `dev`.
 - **One pull request per piece of work**, reviewed and merged by the maintainer; never merge one
   yourself. Before pushing more to a branch, check that its pull request is still open; if it was
@@ -53,6 +53,13 @@ isnaadinstitute.org).
 - **Comments:** plain English, explaining *why*.
 - **The data folder's name is `Banan`** (`APP_NAME` in `electron/strings.ts`). Never change it:
   learners' progress is found by it.
+
+### Pitfalls
+
+- **`npm install` doesn't download Electron itself** (Electron 45 has no install
+  script), and electron-vite then stops with "Electron uninstall". So `npm run dev` first runs
+  `install-electron` (`predev`), which does nothing once Electron is there. Test setup changes with
+  a fresh clone and `npm run dev`, not only with the checks.
 
 ## Where things are explained
 

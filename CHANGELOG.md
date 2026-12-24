@@ -7,3 +7,5 @@
   lessons, mastery, drills, and the words of the home row.
 - Practice: lessons 1 to 5 (the home row), with keys and words, the keyboard on the screen, the
   finger to use, live accuracy and speed, and a result with the weak letters.
+- Fixed: `npm run dev` stopped with "Electron uninstall" on a fresh copy; it now downloads Electron
+  the first time.
