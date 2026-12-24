@@ -1,0 +1,89 @@
+/* The keyboard on the screen. To be redrawn (docs/PLAN.md, section 8); nothing outside
+   components/keyboard/ uses these classes. */
+.keyboard {
+  --key: clamp(46px, 5vw, 70px);
+  padding: 18px 24px;
+  background: var(--ivory-deep);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+}
+.key-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.key-row:last-child {
+  margin-bottom: 0;
+}
+.row-top {
+  padding-left: calc(var(--key) * 0.5);
+}
+.row-home {
+  padding-left: calc(var(--key) * 0.8);
+}
+.row-bottom {
+  padding-left: calc(var(--key) * 1.3);
+}
+/* without the number row, the top row starts at the edge */
+.row-top:first-child,
+.row-top:first-child ~ .row-home,
+.row-top:first-child ~ .row-bottom {
+  margin-left: calc(var(--key) * -0.5);
+}
+.row-space {
+  justify-content: center;
+}
+.key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--key);
+  height: calc(var(--key) * 0.88);
+  padding-bottom: 6px;
+  background: var(--paper);
+  border: 1px solid #cbbfa5;
+  border-bottom: 4px solid var(--finger, #cbbfa5);
+  border-radius: 7px;
+  font-size: calc(var(--key) * 0.44);
+  line-height: 1;
+}
+.row-space .key {
+  width: 400px;
+  height: calc(var(--key) * 0.65);
+}
+.finger-little {
+  --finger: #8b6f8a;
+}
+.finger-ring {
+  --finger: #3f6f8f;
+}
+.finger-middle {
+  --finger: #b5523b;
+}
+.finger-index {
+  --finger: #1e5543;
+}
+.key.faded {
+  --finger: #cbbfa5;
+  opacity: 0.42;
+}
+.key.bump::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  width: 16px;
+  height: 2px;
+  background: var(--gold);
+}
+.key.next {
+  background: var(--green);
+  border-color: var(--gold);
+  color: var(--on-green);
+  box-shadow: 0 0 0 3px var(--gold);
+}
+.key.wrong {
+  background: var(--slip-wash);
+  border-color: var(--slip);
+  color: var(--slip);
+  opacity: 1;
+}
