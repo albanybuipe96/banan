@@ -42,6 +42,14 @@ describe('a keys drill', () => {
     }
   })
 
+  it('begins groups with إ, and nowhere else', () => {
+    for (let seed = 0; seed < 60; seed++) {
+      const mixed = keyDrill(16, [], seededRandom(seed)).slice(1).join(' ')
+      expect(mixed).not.toMatch(/[^ ]إ/)
+      expect(mixed.match(/إ/g)!.length).toBeGreaterThan(5)
+    }
+  })
+
   it('is the same for the same seed, and different for another', () => {
     expect(keyDrill(4, [], seededRandom(7))).toEqual(keyDrill(4, [], seededRandom(7)))
     expect(keyDrill(4, [], seededRandom(7))).not.toEqual(keyDrill(4, [], seededRandom(8)))

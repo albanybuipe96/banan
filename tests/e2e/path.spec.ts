@@ -87,3 +87,21 @@ test('a sign is called by its name, and a mark is shown on its letter', async ({
   // the marks have room: the line is taller than one without them
   await expect(page.locator('.practice-line')).toHaveClass(/vowelled/)
 })
+
+test('the practice page fits its window, even with tashkīl and all the keys', async ({ page }) => {
+  await openAsLearner(page, before(26))
+  await openPart(page, 25, 1)
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 1280, height: 720 },
+    // the smallest the desktop window can be, less its title bar
+    { width: 1000, height: 670 },
+  ]) {
+    await page.setViewportSize(size)
+    const over = await page.evaluate(() => {
+      const { scrollHeight, clientHeight, scrollWidth, clientWidth } = document.documentElement
+      return [scrollHeight - clientHeight, scrollWidth - clientWidth]
+    })
+    expect(over, JSON.stringify(size)).toEqual([0, 0])
+  }
+})

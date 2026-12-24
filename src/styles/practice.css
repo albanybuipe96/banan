@@ -45,7 +45,7 @@
 }
 .practice-line.vowelled,
 .practice-next-line.vowelled {
-  line-height: 2.4;
+  line-height: 2.1;
 }
 .run-typed {
   color: var(--green-soft);
@@ -132,4 +132,32 @@
   margin-top: 8px;
   font-size: 1rem;
   color: var(--ink-muted);
+}
+
+/* A short window: everything a little tighter, so that the keyboard never needs scrolling to. */
+@media (max-height: 800px) {
+  .practice-page {
+    padding-bottom: 6px;
+  }
+  .stage-ribbon {
+    margin: 4px 0 10px;
+  }
+  .practice-page .framed-page {
+    padding-block: 8px 4px;
+  }
+  .practice-line {
+    font-size: clamp(1.9rem, 6vh, 2.7rem);
+  }
+  .practice-next-line {
+    font-size: 1.25rem;
+  }
+  .practice-page .practice-stats {
+    margin: 10px 0 6px;
+  }
+  .practice-stats dd {
+    font-size: 1.35rem;
+  }
+  .finger-tip {
+    margin-top: 4px;
+  }
 }

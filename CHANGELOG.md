@@ -16,3 +16,4 @@
 - Stage 3: hamza's forms, the taṭwīl, punctuation and digits, with words and phrases; and the
   tashkīl as an optional branch.
 - Signs are called by their names under the keyboard.
+- The practice page fits its window at any size, keyboard and all.
