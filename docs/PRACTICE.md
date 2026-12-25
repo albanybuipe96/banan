@@ -9,6 +9,11 @@
 - **`PracticeText.vue`** colours the line in runs (`domain/typing/text-runs.ts`). Letters that look
   the same share a run, and a mark stays with its letter. An end-to-end test checks that the
   colours don't break the joins between letters.
+- **The clock** (`PracticeTimer.vue`, `domain/typing/stopwatch.ts`) starts with the first key and stops
+  with the last. While it is paused no key types; Enter or the button goes on. It pauses by itself
+  when a side panel opens or the window is out of sight. Beginning again keeps the same text. Speed
+  doesn't come from this clock (`docs/TYPING.md`), and a pause never lowers it. An essay that is kept
+  keeps its time.
 - **The result page** goes on with Enter. No button there is focused, so that a learner who is still
   typing doesn't press one with Space.
 

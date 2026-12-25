@@ -1,6 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { LESSON_PARTS, partId, TASHKEEL_PARTS, type LessonPart } from '@/domain/path/lessons'
+import { STOPPED, timeOn } from '@/domain/typing/stopwatch'
 import { useLearningStore } from '@/stores/learning-store'
 import { BACKSPACE, usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
@@ -150,7 +151,7 @@ describe('a practice', () => {
     for (let now = 0; now < 250 * 100; now += 100) practice.press(practice.nextPress!, now)
     const { length } = practice.sessions
     const { position, time } = practice.session!
-    practice.leave()
+    practice.leave(30_000)
     expect([practice.part, practice.isKept(essay)]).toEqual([null, true])
     const first = learning.learnerId!
     await learning.addLearner('خالد', 'mac')
@@ -158,11 +159,53 @@ describe('a practice', () => {
     await learning.choose(first)
     practice.start(essay)
     expect([practice.sessions.length, practice.session!.position]).toEqual([length, position])
+    expect(practice.watch).toEqual({ counted: 30_000, since: null })
     // the hour away is not typing
     practice.press(practice.nextPress!, 3_600_000)
     expect(practice.session!.time).toBe(time)
     typeToTheEnd(100)
     expect(practice.isKept(essay)).toBe(false)
+  })
+
+  it('runs its clock from the first key to the last', () => {
+    const practice = usePracticeStore()
+    practice.start(KEYS, 1)
+    practice.pause(500)
+    expect([practice.isPaused, practice.watch]).toEqual([false, STOPPED])
+    typeToTheEnd(300)
+    const presses = practice.lines.join('').length
+    expect(practice.watch).toEqual({ counted: (presses - 1) * 300, since: null })
+  })
+
+  it('waits while it is paused: the clock, the keys and the speed', () => {
+    const practice = usePracticeStore()
+    practice.start(KEYS, 1)
+    practice.press(practice.nextPress!, 1000)
+    practice.press(practice.nextPress!, 1300)
+    practice.pause(2000)
+    // the key is used up, so that Space doesn't scroll, but nothing is typed
+    expect(practice.press(practice.nextPress!, 2100)).toBe(true)
+    expect(practice.session!.position).toBe(2)
+    practice.resume(60_000)
+    practice.press(practice.nextPress!, 60_500)
+    expect(practice.session!.position).toBe(3)
+    expect(timeOn(practice.watch, 60_500)).toBe(1500)
+    expect(practice.session!.time).toBe(300)
+  })
+
+  it('begins the same text again', () => {
+    const practice = usePracticeStore()
+    practice.start(KEYS, 1)
+    const lines = [...practice.lines]
+    for (let now = 0; practice.sessions.length < 2; now += 300) {
+      practice.press(practice.nextPress!, now)
+    }
+    practice.pause(9000)
+    practice.restart()
+    expect(practice.lines).toEqual(lines)
+    expect([practice.sessions.length, practice.session!.position]).toEqual([1, 0])
+    expect([practice.isPaused, practice.watch]).toEqual([false, STOPPED])
+    expect(useLearningStore().data.attempts).toHaveLength(0)
   })
 
   it('leaves the path as it is when one part follows another', () => {

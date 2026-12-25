@@ -56,18 +56,18 @@
 .key-main {
   right: 14%;
   bottom: 21%;
-  font: calc(var(--u) * 0.4) / 1 var(--font-letters);
+  font: calc(var(--u) * 0.4) / 1 var(--font-keys);
 }
 .key-shift {
   top: 9%;
   right: 13%;
-  font: calc(var(--u) * 0.24) / 1 var(--font-letters);
+  font: calc(var(--u) * 0.24) / 1 var(--font-keys);
   color: #5b6b63;
 }
 .key-latin {
   top: 12%;
   left: 13%;
-  font: 400 calc(var(--u) * 0.19) / 1 var(--font-text);
+  font: 400 calc(var(--u) * 0.19) / 1 var(--font-key-names);
   color: #6b7a72;
 }
 .no-latin .key-main {
@@ -120,7 +120,7 @@
   white-space: nowrap;
   left: calc(var(--u) * 0.12);
   color: #5b6b63;
-  font: 400 calc(var(--u) * 0.18) / 1.25 var(--font-text);
+  font: 400 calc(var(--u) * 0.18) / 1.25 var(--font-key-names);
 }
 .key:last-child > .key-name {
   right: calc(var(--u) * 0.12);

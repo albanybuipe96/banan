@@ -142,7 +142,9 @@ test('the text is on a lens of glass that keeps to its size', async ({ page }) =
   const fits = () =>
     page.evaluate(() => {
       const pane = document.querySelector<HTMLElement>('.glass-pane')!
-      const filter = pane.querySelector('filter')!
+      const filter = pane.querySelector('filter')
+      // it is made once the pane has been measured
+      if (!filter) return false
       const glass = getComputedStyle(pane.querySelector('.glass-body')!).backdropFilter
       return (
         glass.includes(filter.id) &&
@@ -166,4 +168,46 @@ test.describe('in a browser that cannot bend what is behind', () => {
       .evaluate((body) => getComputedStyle(body).backdropFilter)
     expect(glass).toContain('blur')
   })
+})
+
+test('the clock starts with the first key, and is paused, gone on with and begun again', async ({
+  page,
+}) => {
+  await openPart(page, 1, 0)
+  const clock = page.getByRole('timer')
+  const pause = page.getByRole('button', { name: 'إيقاف مؤقت' })
+  await expect(pause).toBeDisabled()
+  await page.waitForTimeout(1100)
+  await expect(clock).toHaveText('٠٠:٠٠')
+  await pressNext(page)
+  await expect(clock).toHaveText('٠٠:٠١')
+  await pause.click()
+  await expect(page.locator('.finger-tip')).toContainText('توقّف مؤقت')
+  const stoppedAt = (await clock.textContent())!
+  // no key types
+  await pressNext(page)
+  await page.keyboard.press('Space')
+  await page.waitForTimeout(1200)
+  await expect(clock).toHaveText(stoppedAt)
+  await expect(page.locator('.run-typed')).toHaveText('ب')
+  await page.keyboard.press('Enter')
+  await expect(clock).not.toHaveText(stoppedAt)
+  // a button that was clicked isn't pressed again by the keys that follow
+  await pause.click()
+  await page.getByRole('button', { name: 'متابعة', exact: true }).click()
+  await page.keyboard.press('Enter')
+  await expect(pause).toBeVisible()
+  await pressNext(page)
+  await page.getByRole('button', { name: 'البدء من جديد' }).click()
+  await expect(clock).toHaveText('٠٠:٠٠')
+  await expect(page.locator('.run-typed')).toHaveCount(0)
+  await expect(pause).toBeDisabled()
+})
+
+test('the clock waits behind an open panel', async ({ page }) => {
+  await openPart(page, 1, 0)
+  await pressNext(page)
+  await page.getByRole('button', { name: 'الإعدادات' }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'متابعة', exact: true })).toBeEnabled()
 })

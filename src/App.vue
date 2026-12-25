@@ -7,12 +7,14 @@ import SidePanel from '@/components/panels/SidePanel.vue'
 import PathPage from '@/components/path/PathPage.vue'
 import PracticePage from '@/components/practice/PracticePage.vue'
 import ResultPage from '@/components/practice/ResultPage.vue'
+import { useFonts } from '@/composables/use-fonts'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { t } from '@/strings/ar'
 
 const learning = useLearningStore()
 const practice = usePracticeStore()
+useFonts()
 </script>
 
 <template>

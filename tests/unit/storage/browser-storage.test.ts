@@ -59,6 +59,15 @@ describe('the browser storage', () => {
     ])
   })
 
+  it('gives the usual fonts where none, or an unknown one, was saved', async () => {
+    const { fonts, ...before } = learner('a')
+    const odd = { ...learner('b'), fonts: { texts: 'papyrus', interface: 'cairo' } }
+    const own = { ...learner('c'), fonts: { texts: 'ruwudu', interface: 'alkalami' } }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners: [before, odd, own] }))
+    const { learners } = await new BrowserStorage().load()
+    expect(learners.map((one) => one.fonts)).toEqual([fonts, fonts, own.fonts])
+  })
+
   it('answers false when the browser refuses', async () => {
     const full = () => {
       throw new Error('full')

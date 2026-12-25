@@ -1,9 +1,10 @@
 <script setup lang="ts">
 // Practice: the text on its glass and how it is going, and at the bottom, as on a desk, the finger to
 // use and the keyboard.
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, watch } from 'vue'
 import FingerTip from './FingerTip.vue'
 import PracticeStats from './PracticeStats.vue'
+import PracticeTimer from './PracticeTimer.vue'
 import PracticeText from './PracticeText.vue'
 import StageRibbon from './StageRibbon.vue'
 import GlassPane from '@/components/glass/GlassPane.vue'
@@ -11,6 +12,7 @@ import KeyboardView from '@/components/keyboard/KeyboardView.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
 import { isText, keysLearnedBy, textKind, topicOf, type LessonPart } from '@/domain/path/lessons'
 import { useLearningStore } from '@/stores/learning-store'
+import { usePanelStore } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { t } from '@/strings/ar'
 
@@ -18,6 +20,7 @@ const props = defineProps<{ part: LessonPart }>()
 
 const practice = usePracticeStore()
 const learning = useLearningStore()
+const panel = usePanelStore()
 const learned = computed(() => keysLearnedBy(props.part.lesson))
 
 const stage = computed(() => {
@@ -34,7 +37,21 @@ const heading = computed(() => {
   return kind === 'review' ? about : `${t.path.lesson(lesson)}: ${about}`
 })
 
+// the clock doesn't run behind an open panel, or while the window is out of sight
+const pause = () => practice.pause(performance.now())
+const pauseWhenHidden = () => document.hidden && pause()
+watch(
+  () => panel.open,
+  (open) => open && pause(),
+)
+onMounted(() => document.addEventListener('visibilitychange', pauseWhenHidden))
+onUnmounted(() => document.removeEventListener('visibilitychange', pauseWhenHidden))
+
 useTypingKeys((press, now) => {
+  if (practice.isPaused && (press.code === 'Enter' || press.code === 'NumpadEnter')) {
+    practice.resume(now)
+    return true
+  }
   if (press.code === 'Escape') {
     practice.leave()
     return true
@@ -47,7 +64,7 @@ useTypingKeys((press, now) => {
   <main class="practice-page">
     <StageRibbon :current="stage" />
     <div class="practice-space">
-      <GlassPane>
+      <GlassPane :class="{ paused: practice.isPaused && !panel.open }">
         <h1>{{ heading }}</h1>
         <PracticeText
           v-if="practice.session"
@@ -56,11 +73,15 @@ useTypingKeys((press, now) => {
           :source="practice.source"
         />
       </GlassPane>
-      <PracticeStats />
+      <div class="practice-bar">
+        <PracticeTimer />
+        <PracticeStats />
+      </div>
     </div>
     <FingerTip
       :character="practice.nextCharacter"
       :is-wrong="practice.isWrong"
+      :is-paused="practice.isPaused"
       :press="practice.nextPress"
     />
     <KeyboardView

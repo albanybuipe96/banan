@@ -18,6 +18,18 @@ const progress = useProgressStore()
 
 <template>
   <aside class="glass-page next-step">
+    <nav class="path-pages" :aria-label="t.path.pagesLabel">
+      <button
+        v-for="(_, name) in PATH_PAGES"
+        :key="name"
+        type="button"
+        :aria-current="name === page ? 'page' : undefined"
+        @click="page = name"
+      >
+        {{ t.path.pages[name] }}
+      </button>
+    </nav>
+
     <section v-if="progress.current">
       <p v-if="isText(progress.current.kind)" class="next-title" aria-hidden="true">
         {{ t.path.texts[progress.current.lesson] }}
@@ -53,17 +65,5 @@ const progress = useProgressStore()
       </p>
       <button type="button" @click="practice.review()">{{ t.path.review }}</button>
     </section>
-
-    <nav class="path-pages" :aria-label="t.path.pagesLabel">
-      <button
-        v-for="(_, name) in PATH_PAGES"
-        :key="name"
-        type="button"
-        :aria-current="name === page ? 'page' : undefined"
-        @click="page = name"
-      >
-        {{ t.path.pages[name] }}
-      </button>
-    </nav>
   </aside>
 </template>

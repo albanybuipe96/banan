@@ -36,6 +36,12 @@ export const panels = {
   handsFaintness: 'شفافية اليدين',
   handsClearer: 'أوضح',
   handsFainter: 'أخفىٰ',
+  fonts: 'الـخطوط',
+  fontsHint: 'أحرف لوحة الـمفاتيح لا تتغيّر.',
+  fontFor: { texts: 'خط النصوص', interface: 'خط الواجهة' },
+  ownFont: 'الأصلي',
+  /** Shown in each font: letters of every shape. */
+  fontSample: 'أبجد هوّز حطّي',
   comingSettings: {
     themes: 'السِّمات',
     language: 'لغة الواجهة',

@@ -18,7 +18,7 @@
   backdrop-filter: blur(20px) saturate(1.5);
 }
 .app-name {
-  font: 700 1.8rem/1.2 var(--font-letters);
+  font: 700 1.8rem/1.2 var(--font-brand);
 }
 .app-name-latin {
   font: 600 1.1rem var(--font-latin-display);

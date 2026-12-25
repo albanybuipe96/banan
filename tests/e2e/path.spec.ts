@@ -154,3 +154,15 @@ test('the whole card answers the mouse, and starts the part to do next', async (
   await page.locator('.lesson-card').nth(9).locator('.lesson-keys').click()
   await expect(page.locator('.path-page')).toBeVisible()
 })
+
+test('the cards keep a sensible shape in a very tall window', async ({ page }) => {
+  await page.setViewportSize({ width: 1636, height: 1880 })
+  await openAsLearner(page)
+  for (const tab of [0, 1]) {
+    await page.locator('.path-pages button').nth(tab).click()
+    const shapes = await page
+      .locator('.lesson-card')
+      .evaluateAll((cards) => cards.map((card) => card.clientHeight / card.clientWidth))
+    expect(Math.max(...shapes)).toBeLessThan(1.2)
+  }
+})

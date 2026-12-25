@@ -27,8 +27,15 @@
   --radius-panel: 28px;
   --radius-tile: 18px;
 
+  /* the learner's to choose (composables/use-fonts.ts): the interface's text and its titles, and the
+     letters and texts that are learned */
   --font-text: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-title: Amiri, 'IBM Plex Sans Arabic', serif;
   --font-letters: Amiri, 'IBM Plex Sans Arabic', serif;
+  /* always these: what is printed on the keyboard (and plain labels), and the app's name */
+  --font-keys: Amiri, 'IBM Plex Sans Arabic', serif;
+  --font-key-names: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-brand: Amiri, serif;
   --font-latin-display: 'Cormorant Garamond', Palatino, Georgia, serif;
 }
 
@@ -61,7 +68,7 @@ p {
 }
 h1,
 h2 {
-  font-family: var(--font-letters);
+  font-family: var(--font-title);
 }
 
 button {

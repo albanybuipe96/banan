@@ -212,6 +212,7 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 5 ✅ | **All keys and words,** the path page, weak-key practice | Stages 1 and 2 |
 | 6 ✅ | **Signs:** hamza, punctuation, digits, taṭwīl, the tashkīl branch | Stage 3 |
 | 7a ✅ | **Sentences, paragraphs, essays** | The full path |
+| 7+ ✅ | **Fonts to choose, a clock** with pause and restart, and cards of a sensible size | Settings; any lesson |
 | 7b | **My texts:** paste any text and practise it | Your own texts |
 | 8 | **Progress page, placement test, settings, English interface** | Everything in version 1 |
 | 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |

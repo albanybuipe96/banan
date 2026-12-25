@@ -1,9 +1,9 @@
 /** Reading and writing what the learners have done (shared/learning.ts) in the database. */
 import {
+  DEFAULT_FONTS,
   DEFAULT_KEYBOARD_LOOK,
   type Attempt,
   type FinishedPractice,
-  type KeyboardLook,
   type KeyDay,
   type Learner,
   type LearningData,
@@ -12,14 +12,17 @@ import type { SqliteConnection } from './sqlite-connection'
 
 const LAST_LEARNER = 'lastLearnerId'
 
-type LearnerRow = Omit<Learner, 'keyboard'> & { keyboard: string | null }
+type LearnerRow = Omit<Learner, 'keyboard' | 'fonts'> & {
+  keyboard: string | null
+  fonts: string | null
+}
 
 /** A learner from before the choice was there, or an unreadable one, gets it as it comes. */
-function readKeyboard(json: string | null): KeyboardLook {
+function readChoice<T>(json: string | null, asItComes: T): T {
   try {
-    return { ...DEFAULT_KEYBOARD_LOOK, ...(JSON.parse(json ?? '{}') as Partial<KeyboardLook>) }
+    return { ...asItComes, ...(JSON.parse(json ?? '{}') as Partial<T>) }
   } catch {
-    return DEFAULT_KEYBOARD_LOOK
+    return asItComes
   }
 }
 
@@ -30,10 +33,14 @@ export function readLearning(db: SqliteConnection): LearningData {
   return {
     learners: db
       .all<LearnerRow>(
-        `SELECT id, name, layout, keyboard, created_at AS createdAt
+        `SELECT id, name, layout, keyboard, fonts, created_at AS createdAt
          FROM learners ORDER BY created_at, rowid`,
       )
-      .map((row) => ({ ...row, keyboard: readKeyboard(row.keyboard) })),
+      .map((row) => ({
+        ...row,
+        keyboard: readChoice(row.keyboard, DEFAULT_KEYBOARD_LOOK),
+        fonts: readChoice(row.fonts, DEFAULT_FONTS),
+      })),
     attempts: db.all<Attempt>(
       'SELECT learner_id AS learnerId, part, accuracy, speed, at FROM attempts ORDER BY id',
     ),
@@ -49,14 +56,16 @@ export function writeLearner(db: SqliteConnection, learner: Learner): void {
   db.transaction(() =>
     // not INSERT OR REPLACE: that deletes the old row first, and the learner's work with it
     db.run(
-      `INSERT INTO learners (id, name, layout, keyboard, created_at) VALUES (?, ?, ?, ?, ?)
+      `INSERT INTO learners (id, name, layout, keyboard, fonts, created_at)
+       VALUES (?, ?, ?, ?, ?, ?)
        ON CONFLICT (id) DO UPDATE SET name = excluded.name, layout = excluded.layout,
-         keyboard = excluded.keyboard`,
+         keyboard = excluded.keyboard, fonts = excluded.fonts`,
       [
         learner.id,
         learner.name,
         learner.layout,
         JSON.stringify(learner.keyboard),
+        JSON.stringify(learner.fonts),
         learner.createdAt,
       ],
     ),
