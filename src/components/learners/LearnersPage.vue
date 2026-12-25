@@ -3,7 +3,6 @@
 import { computed, ref } from 'vue'
 import type { Learner } from '../../../shared/learning'
 import LearnerForm from './LearnerForm.vue'
-import StarMark from '@/components/common/StarMark.vue'
 import { useLearningStore } from '@/stores/learning-store'
 import { useProgressStore } from '@/stores/progress-store'
 import { t } from '@/strings/ar'
@@ -25,12 +24,8 @@ const title = computed(() => {
 
 <template>
   <main class="learners-page">
-    <section class="framed-page">
-      <div class="ornament-line">
-        <StarMark :size="28" />
-        <h1>{{ title }}</h1>
-        <StarMark :size="28" />
-      </div>
+    <section class="glass-page">
+      <h1>{{ title }}</h1>
       <p v-if="isFirst" class="learners-intro">{{ t.learners.intro }}</p>
       <LearnerForm
         v-if="isFirst || form !== null"

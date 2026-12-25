@@ -56,6 +56,10 @@ export const useProgressStore = defineStore('progress', {
         return path[path.findIndex((other) => partId(other) === partId(part)) + 1] ?? null
       }
     },
+    /** How many parts this learner has mastered. */
+    masteredCount(): number {
+      return this.parts.filter((part) => this.isMastered(part)).length
+    },
     /** How many parts a learner has mastered, for the list of learners. */
     masteredBy(): (learnerId: string) => number {
       return (learnerId) => {

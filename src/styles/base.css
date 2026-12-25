@@ -1,24 +1,31 @@
-/* The family's look: the website's colours (isnaadinstitute.org) and type. */
+/* The family's green and gold (isnaadinstitute.org), seen through glass. */
 :root {
   --green: #123d30;
-  --green-soft: #1e5543;
-  --ivory: #f8f4ea;
-  --ivory-deep: #efe8d8;
-  --paper: #fffdf8;
-  --ink: #26292a;
-  --ink-muted: #545a57;
+  --green-soft: #1f6350;
+  --mist: #e6eee8;
   --gold: #b8954a;
-  --gold-text: #7b5d1c;
-  --gold-wash: #f3e3b8;
-  --on-green: #f8f4ea;
-  --on-green-muted: #cfd9d1;
-  --line: #dcd2bd;
-  --slip: #9c2f22;
-  --slip-wash: #f7e2dd;
-  --radius: 6px;
+  --gold-text: #6f5316;
+  --gold-wash: #f5e6be;
+  --ink: #17251f;
+  --ink-muted: #44544c;
+  --on-green: #f6f8f2;
+  --slip: #a02c1f;
+  --slip-wash: #fbe3de;
 
-  --font-text: Amiri, 'Alegreya Sans', serif;
-  --font-latin: 'Alegreya Sans', system-ui, sans-serif;
+  /* glass: how much light it lets through, its bright edge, and the shadow under it */
+  --glass: rgb(255 255 255 / 58%);
+  --glass-strong: rgb(255 255 255 / 86%);
+  --glass-tile: rgb(255 255 255 / 62%);
+  --glass-edge: rgb(255 255 255 / 85%);
+  --glass-line: rgb(18 61 48 / 12%);
+  --glass-blur: blur(22px) saturate(1.35);
+  --glass-shadow: 0 18px 50px -18px rgb(18 61 48 / 32%), 0 2px 6px rgb(18 61 48 / 6%);
+
+  --radius-panel: 28px;
+  --radius-tile: 18px;
+
+  --font-text: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-letters: Amiri, 'IBM Plex Sans Arabic', serif;
   --font-latin-display: 'Cormorant Garamond', Palatino, Georgia, serif;
 }
 
@@ -30,11 +37,11 @@
 
 body {
   margin: 0;
-  background: var(--ivory) url('../assets/ornament/stars.svg');
+  background: var(--mist);
   color: var(--ink);
   font-family: var(--font-text);
-  font-size: 1.25rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
 #app {
@@ -45,8 +52,13 @@ body {
 
 h1,
 h2,
+h3,
 p {
   margin: 0;
+}
+h1,
+h2 {
+  font-family: var(--font-letters);
 }
 
 button {
@@ -58,48 +70,13 @@ button {
 :focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* a page's own buttons, in a row */
-.page-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 24px;
-}
-.page-actions button {
-  padding: 6px 24px;
-  background: var(--ivory);
-  border: 1px solid var(--gold);
-  border-radius: var(--radius);
-}
-.page-actions button:hover {
-  background: var(--gold-wash);
-}
-.page-actions .primary {
-  background: var(--green);
-  color: var(--on-green);
-}
-.page-actions .primary:hover {
-  background: var(--green-soft);
-}
-.page-actions .danger {
-  border-color: var(--slip);
-  color: var(--slip);
-}
-.page-actions .danger:hover {
-  background: var(--slip-wash);
-}
-.page-actions button:disabled {
-  opacity: 0.5;
-  cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
+  *::after,
+  *::backdrop {
     transition: none !important;
     animation: none !important;
   }

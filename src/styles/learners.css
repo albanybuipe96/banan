@@ -4,12 +4,12 @@
   flex: 1;
   padding: 30px 0;
 }
-.learners-page .framed-page {
+.learners-page .glass-page {
   width: min(680px, 100% - 48px);
   padding-block: 28px;
 }
-.learners-page .ornament-line h1 {
-  font-size: 2.1rem;
+.learners-page h1 {
+  font-size: 2.4rem;
   font-weight: 700;
   color: var(--green);
 }
@@ -36,14 +36,15 @@
   justify-content: space-between;
   gap: 20px;
   min-width: 0;
-  padding: 8px 20px;
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding: 12px 22px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-tile);
 }
 .learner bdi {
   overflow: hidden;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -55,13 +56,13 @@
   border-color: var(--gold);
 }
 .learner:hover {
-  background: var(--gold-wash);
+  background: #fff;
 }
 .learner-edit {
   padding: 0 14px;
   background: none;
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--radius-tile);
   color: var(--gold-text);
 }
 .learner-edit:hover {
@@ -83,12 +84,11 @@
 .learner-form input {
   width: 100%;
   padding: 4px 14px;
-  background: var(--paper);
-  border: 1px solid var(--gold);
-  border-radius: var(--radius);
+  background: rgb(255 255 255 / 85%);
+  border: 1px solid rgb(18 61 48 / 45%);
+  border-radius: var(--radius-tile);
   color: var(--ink);
-  font: inherit;
-  font-size: 1.5rem;
+  font: 1.3rem/1.8 var(--font-text);
 }
 .layout-choice {
   display: flex;
@@ -97,9 +97,9 @@
 .layout-choice button {
   flex: 1;
   padding: 4px 16px;
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-tile);
   color: var(--ink);
 }
 .layout-choice button:hover {

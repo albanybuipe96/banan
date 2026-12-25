@@ -10,8 +10,8 @@ export function createMainWindow(): BrowserWindow {
     minWidth: 1000,
     minHeight: 700,
     title: APP_NAME,
-    // the page's ivory, so the window never flashes white while it opens
-    backgroundColor: '#f8f4ea',
+    // the page's pale green, so the window never flashes white while it opens
+    backgroundColor: '#e6eee8',
     show: false,
     webPreferences: {
       preload: join(__dirname, '../preload/preload.js'),

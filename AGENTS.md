@@ -9,7 +9,7 @@ first, then `docs/PLAN.md`. `CLAUDE.md` only imports this file.
 then words, sentences, paragraphs and essays, each step opening when the one before it is mastered.
 It works offline, as an Electron app on macOS and Windows and as a single-file web version. The
 interface is Arabic and right to left; English comes later. It belongs with Madar and Curriculum
-Designer, and looks like the website. Developer: Albany Buipe (Isnād Institute,
+Designer, with their green and gold; its look is glass (docs/PLAN.md, section 5). Developer: Albany Buipe (Isnād Institute,
 isnaadinstitute.org).
 
 ## Workflow
@@ -66,3 +66,4 @@ isnaadinstitute.org).
 | Layouts, typing sessions, accuracy, speed, mastery, drills | `docs/TYPING.md` |
 | The practice screen, and replacing its keyboard | `docs/PRACTICE.md` |
 | Learners and saving: SQLite, the browser, safety copies | `docs/SAVING.md` |
+| The look, the bar and the side panel | `docs/INTERFACE.md` |

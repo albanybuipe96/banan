@@ -141,17 +141,24 @@ Everything ships inside the app, and every text carries its source.
 
 ## 5. The look
 
-Classical and calm: a page from a well-made book, not a game.
+**Light through coloured glass.** (Changed at the maintainer's request on 25 December 2026; the first
+look was a classical book page, as in the mockup above.) Large eight-pointed stars, the family's
+own, stand still behind the page like a window, and panels of frosted glass move over them.
 
 | Part | Choice |
 |---|---|
-| Colours | The website's: deep green `#123d30`, ivory `#f8f4ea`, paper `#fffdf8`, gold `#b8954a` |
-| Arabic type | Amiri, for the practice text and the interface |
-| English type | Cormorant Garamond for titles, Alegreya Sans for text, as on the website |
-| Ornament | The family's eight-pointed star, faint behind the page and at chapter heads |
-| Practice text | Large, in a double gold frame. Green for typed, red where there was a slip |
-| Keyboard | Drawn on the page. Keys not yet learned are faded; a thin colour under each key shows its finger |
-| Motion | Little, and none when the computer asks for reduced motion |
+| Colours | Deep green `#123d30`, pale green `#e6eee8`, gold `#b8954a`, white glass |
+| Glass | One sheet for each large part (the bar, the next step, a chapter, the text, the keyboard); what lies on it is a lighter tile, without blur of its own |
+| Arabic type | Amiri for the letters being learned, the practice text and the headings; IBM Plex Sans Arabic, as in Madar, for the interface's small text |
+| The bar | Stays in place while the page scrolls. Its icons open a side panel |
+| Practice text | Large. Green for typed, red where there was a slip, gold for the next letter |
+| Keyboard | Keys not yet learned are faded; a thin colour under each key shows its finger |
+| Motion | Only the side panel sliding in, and none when the computer asks for reduced motion |
+| Less transparency | When the computer asks for it, the glass becomes plain paper |
+
+**The icons in the bar:** progress, my texts, games, certificates; help, settings; and the learner.
+Help, the learner, the keyboard's setting and a short summary of progress work now. The rest says
+what it will do and that it is being prepared (`components/panels/ComingPanel.vue`).
 
 One technical risk was tested for this plan: Arabic letters join, and colouring them one at a time
 could have broken the joins. In Chromium, with Amiri, words coloured letter by letter kept the same

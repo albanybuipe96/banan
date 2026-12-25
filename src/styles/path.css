@@ -1,133 +1,137 @@
-.ornament-line {
+.path-page {
+  display: grid;
+  gap: 22px;
+  width: min(1180px, 100% - 48px);
+  margin: 22px auto 40px;
+}
+
+/* what to do now: words at the start, the letters large at the end */
+.path-page .next-step {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
-  color: var(--gold-text);
-}
-.ornament-line::before,
-.ornament-line::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--gold);
-  opacity: 0.55;
-}
-.ornament-line h1,
-.ornament-line h2 {
-  font-size: 1.35rem;
-  font-weight: 400;
-}
-
-.path-page {
-  width: min(1180px, 100% - 48px);
-  margin: 30px auto 50px;
-}
-
-.path-page .next-step {
-  display: flex;
-  justify-content: center;
+  gap: 48px;
   width: 100%;
-  padding-block: 18px 22px;
-}
-.next-step > div {
-  flex: 1;
-}
-.next-step > .review {
-  border-inline-start: 1px solid var(--line);
+  min-height: 236px;
+  padding: 26px 44px 40px;
+  overflow: hidden;
+  text-align: start;
 }
 .next-step h2 {
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   font-weight: 400;
-  color: var(--gold-text);
+  color: var(--ink-muted);
 }
 .next-step p {
-  min-height: 3.2rem;
-  font-size: 1.9rem;
-  font-weight: 700;
+  margin-bottom: 14px;
+  font: 700 2.3rem/1.5 var(--font-letters);
   color: var(--green);
 }
-.next-step .page-actions {
-  margin-top: 8px;
+.next-step .review {
+  padding-inline-start: 44px;
+  border-inline-start: 1px solid var(--glass-line);
 }
 .next-step .weak-keys b:first-child {
   margin-inline-start: 0;
 }
-
-.chapter {
-  margin-top: 34px;
+.next-step .next-letters {
+  display: flex;
+  gap: 0.35em;
+  margin: 0 auto;
+  margin-inline-end: 0;
+  font-size: clamp(3.6rem, 9vw, 7.6rem);
+  font-weight: 400;
+  line-height: 1.35;
 }
-.chapter .ornament-line h2 {
-  font-size: 1.6rem;
-  font-weight: 700;
+/* five digits, or marks: more to show in the same room */
+.next-step .next-letters:has(:nth-child(3)) {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+}
+.next-step progress {
+  position: absolute;
+  inset: auto 44px 18px;
+  width: auto;
+}
+
+/* a chapter is one sheet of glass; its lessons are lighter tiles on it */
+.chapter {
+  padding: 18px 24px 24px;
+}
+.chapter > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 6px 12px;
+  color: var(--ink-muted);
+}
+.chapter h2 {
+  font-size: 1.65rem;
+  line-height: 1.5;
   color: var(--green);
 }
 .lesson-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 20px;
-  margin-top: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
 }
 .lesson-card {
   display: flex;
   flex-direction: column;
-  padding: 10px 14px 16px;
-  background: var(--paper);
-  border: 1px solid var(--gold);
-  border-radius: 4px;
-  outline: 1px solid var(--line);
-  outline-offset: 4px;
+  padding: 12px 12px 12px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-tile);
   text-align: center;
 }
+.lesson-card.locked {
+  background: rgb(255 255 255 / 30%);
+}
 .lesson-card h3 {
-  margin: 0;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 400;
-  color: var(--gold-text);
+  color: var(--ink-muted);
 }
 .lesson-keys {
   display: flex;
   justify-content: center;
   gap: 24px;
   padding-bottom: 12px;
-  font-size: 2.8rem;
-  line-height: 1.45;
+  font: 2.9rem/1.45 var(--font-letters);
   color: var(--green);
 }
 .lesson-keys.many {
   gap: 14px;
   font-size: 2.1rem;
-  line-height: 1.95;
+  line-height: 2;
 }
 .lesson-card.locked .lesson-keys {
-  opacity: 0.35;
+  opacity: 0.4;
 }
 .lesson-parts {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 .lesson-part {
   flex: 1;
-  padding: 2px 4px 7px;
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  font-size: 1.1rem;
+  padding: 5px 4px 9px;
+  background: rgb(18 61 48 / 7%);
+  border: 0;
+  border-radius: 12px;
+  font-size: 0.95rem;
 }
 .lesson-part:enabled:hover {
-  border-color: var(--gold);
   background: var(--gold-wash);
 }
 .lesson-part.current {
   background: var(--green);
-  border-color: var(--gold);
   color: var(--on-green);
 }
 .lesson-part.current:enabled:hover {
   background: var(--green-soft);
 }
 .lesson-part:disabled {
-  color: #8d8776;
+  background: none;
+  color: #5e6d65;
   cursor: default;
 }
 /* two dots: how many of the two good tries are done */
@@ -139,23 +143,27 @@
 .passes i {
   width: 8px;
   height: 8px;
-  border: 1px solid var(--gold);
+  border: 1.5px solid var(--gold);
   border-radius: 50%;
 }
 .passes .done {
   background: var(--gold);
 }
 .lesson-part:disabled .passes {
-  opacity: 0.4;
+  opacity: 0.45;
 }
 
 .coming-stages {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 44px;
-  margin: 14px 0 0;
+  gap: 10px;
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+.coming-stages li {
+  padding: 4px 20px;
+  background: rgb(255 255 255 / 34%);
+  border-radius: 99px;
   color: var(--ink-muted);
 }
