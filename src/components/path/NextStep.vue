@@ -6,6 +6,8 @@ import { partName } from './part-name'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { shownAlone } from '@/domain/arabic-marks'
 import { isText, newKeysOf, PATH_PAGES, type PathPage } from '@/domain/path/lessons'
+import { rewardGame } from '@/domain/games/reward'
+import { useGameStore } from '@/stores/game-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
 import { t } from '@/strings'
@@ -13,6 +15,7 @@ import { t } from '@/strings'
 const page = defineModel<PathPage>('page', { required: true })
 
 const practice = usePracticeStore()
+const game = useGameStore()
 const progress = useProgressStore()
 </script>
 
@@ -30,6 +33,14 @@ const progress = useProgressStore()
       </button>
     </nav>
 
+    <section v-if="game.rewardWaiting" class="path-reward">
+      <h2>{{ t.path.reward }}</h2>
+      <button type="button" class="primary" @click="game.startReward(game.rewardWaiting)">
+        <AppIcon :name="rewardGame(game.rewardWaiting.lesson)" :size="20" />
+        {{ t.games.names[rewardGame(game.rewardWaiting.lesson)] }}
+      </button>
+    </section>
+
     <section v-if="progress.current">
       <p v-if="isText(progress.current.kind)" class="next-title" aria-hidden="true">
         {{ t.path.texts[progress.current.lesson] }}
@@ -43,7 +54,11 @@ const progress = useProgressStore()
       <p class="next-name">
         {{ t.path.lesson(progress.current.lesson) }}: {{ partName(progress.current) }}
       </p>
-      <button type="button" class="primary" @click="practice.start(progress.current)">
+      <button
+        type="button"
+        :class="{ primary: !game.rewardWaiting }"
+        @click="practice.start(progress.current)"
+      >
         <AppIcon name="play" :size="18" />
         {{ practice.isKept(progress.current) ? t.path.goOn : t.path.go }}
       </button>

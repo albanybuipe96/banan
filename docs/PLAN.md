@@ -223,6 +223,7 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 8b ✅ | **Placement test** | On a new learner's path, or in the account |
 | 8+ ✅ | **Four games** | The third icon in the bar |
 | 8+ ✅ | **The journey** | A fifth game, along al-Ḥarīrī's maqāmāt: five cities so far, more in the book's order |
+| 8+ ✅ | **Rewards** | A game of the lesson's keys after every finished lesson |
 | 8+ ✅ | **A living background, themes, size of text, marks of mastery** | Settings |
 | 8c ✅ | **English interface** | Everything in version 1 |
 | 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |

@@ -31,6 +31,7 @@ export const path = {
   lockedBranch: 'Opens when the letters and signs are mastered',
   locked: 'Opens when what is before it is mastered',
 
+  reward: 'Your reward',
   next: 'Your next step',
   go: 'Start',
   review: 'Practise them',

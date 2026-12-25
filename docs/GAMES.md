@@ -11,6 +11,23 @@ goes on from day to day and has an end:
 | السباق (`race`) | races a line against a pace | the other arriving first | the fastest speed beaten |
 | الرحلة (`journey`) | types al-Ḥarīrī's maqāmāt along a road from city to city | the water running out | the city reached |
 
+## The rewards
+
+A finished lesson brings a game before the next one (the maintainer's wish).
+
+- **When** (`domain/games/reward.ts`, `rewardWaiting`): the last thing practised finished the lesson, for the
+  first time, and its game was not played since. This is worked out from what is saved already, so a
+  reward left before its end still waits on the path, also after the app is closed; going on to the next
+  lesson lets it go. The result page offers both.
+- **Which:** rain, the chain, the race and memory take turns. الرحلة is not one of them.
+- **Its words** (`rewardWords`): seven in ten have a new key of the lesson; the others are of the keys
+  mastered before. Where there are too few words, as with the first letters, groups of letters are added
+  from the lesson's drill. Lessons of signs give words with their signs, numbers, or vowelled words; those
+  of texts, words and stretches of their own texts.
+- The game's end leads to the next lesson. Its score counts for the best like any other.
+
+The games in the panel stay as they were: every key learned, and the learner's own texts.
+
 ## How they are made
 
 - **The rules** are plain TypeScript (`domain/games/`): `start`, `tick` (time passing) and `press` (a

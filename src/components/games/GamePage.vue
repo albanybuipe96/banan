@@ -54,7 +54,7 @@ useKeySounds(() => store.isPaused)
 useTypingKeys((press) => {
   const isEnter = press.code === 'Enter' || press.code === 'NumpadEnter'
   if (press.code === 'Escape') store.leave()
-  else if (isEnter && store.isOver) store.start(props.id)
+  else if (isEnter && store.isOver) store.goOn()
   else if (isEnter && store.isPaused) store.resume()
   else if (isEnter && store.isResting) store.setOff()
   else return store.press(press)

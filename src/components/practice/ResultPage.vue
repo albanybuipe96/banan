@@ -8,6 +8,8 @@ import type { LessonPart } from '@/domain/path/lessons'
 import { isPass } from '@/domain/path/mastery'
 import type { TypingResult } from '@/domain/typing/results'
 import { clockFace } from '@/domain/typing/stopwatch'
+import { rewardGame } from '@/domain/games/reward'
+import { useGameStore } from '@/stores/game-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
 import { useTextsStore } from '@/stores/texts-store'
@@ -31,7 +33,12 @@ const nextPart = computed(() => {
   return progress.isMastered(props.part) ? progress.after(props.part) : null
 })
 
+const game = useGameStore()
+/** Set when this practice finished a lesson: a game comes before the next one. */
+const reward = computed(() => game.rewardWaiting)
+
 const primaryLabel = computed(() => {
+  if (reward.value) return t.result.reward(t.games.names[rewardGame(reward.value.lesson)])
   if (nextPart.value) return props.part.kind === 'own' ? t.result.rest : t.result.next
   const isDone = props.part.kind === 'review' && !progress.weakKeys.length
   return isDone ? t.practice.back : t.result.again
@@ -41,9 +48,11 @@ const title = computed(() => {
   if (props.part.kind === 'own') return nextPart.value ? t.result.wellDone : t.result.textDone
   if (!passed.value) return t.result.notYet
   if (props.part.kind === 'review') return t.result.reviewed
+  if (reward.value) return t.result.lessonDone
   return progress.isMastered(props.part) ? t.result.mastered : t.result.passed
 })
 const advice = computed(() => {
+  if (reward.value) return t.result.rewardHint
   if (passed.value) return ''
   return props.result.accuracy < marks.value.accuracy
     ? t.result.needsAccuracy(t.practice.percent(marks.value.accuracy))
@@ -58,7 +67,11 @@ function again() {
   else practice.leave()
 }
 
-const goOn = () => (nextPart.value ? practice.start(nextPart.value) : again())
+function goOn() {
+  if (reward.value) game.startReward(reward.value)
+  else if (nextPart.value) practice.start(nextPart.value)
+  else again()
+}
 
 // Enter only, and no button focused: a learner still typing would press it with Space
 useTypingKeys((press) => {
@@ -96,7 +109,10 @@ useTypingKeys((press) => {
         <button type="button" class="primary" @click="goOn">
           {{ primaryLabel }}
         </button>
-        <button v-if="nextPart" type="button" @click="again">
+        <button v-if="reward && nextPart" type="button" @click="practice.start(nextPart)">
+          {{ t.result.nextLesson }}
+        </button>
+        <button v-if="nextPart && !reward" type="button" @click="again">
           {{ t.result.again }}
         </button>
         <button v-if="primaryLabel !== t.practice.back" type="button" @click="practice.leave()">

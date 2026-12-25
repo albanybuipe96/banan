@@ -1,0 +1,15 @@
+/* The game that waits after a lesson, on the path. */
+.path-reward .primary .app-icon:dir(rtl) {
+  /* a picture, not an arrow: it doesn't turn with the page */
+  transform: none;
+}
+/* room for it above the next step */
+.next-step:has(.path-reward) .next-letters {
+  font-size: clamp(2.2rem, 8.5vh, 5rem);
+}
+.next-step:has(.path-reward) .next-title {
+  font-size: clamp(1.5rem, 5vh, 2.8rem);
+}
+.game-over .enter-hint {
+  color: rgb(255 250 240 / 88%);
+}

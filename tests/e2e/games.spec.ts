@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { openAsLearner } from './support'
+import { openAsLearner, openPart, typeToTheEnd } from './support'
 
 /** Every part before a lesson of letters. */
 const before = (lesson: number) =>
@@ -42,6 +42,41 @@ test('the games open with the third lesson, and are left with Esc', async ({ pag
   expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('BODY')
   await page.keyboard.press('Escape')
   await expect(page.locator('.path-page')).toBeVisible()
+})
+
+test('a finished lesson brings a game of its keys, and the game leads to the next lesson', async ({
+  page,
+}) => {
+  await openAsLearner(page, ['1-keys', '2-keys'])
+  await openPart(page, 2, 1)
+  await typeToTheEnd(page)
+  await page.keyboard.press('Enter')
+  await typeToTheEnd(page)
+  await expect(page.locator('.result-page h1')).toHaveText('أتقنتَ الدرس!')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.game-bar h1')).toHaveText('السلسلة')
+  expect(await page.locator('.game-word').innerText()).toMatch(/^[بتال]+$/)
+  // left before its end, it waits on the path, even after the app was closed
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.path-reward')).toContainText('السلسلة')
+  await page.reload()
+  await page.locator('.path-reward button').click()
+  for (let i = 0; i < 3; i++) await page.keyboard.press('KeyQ')
+  await expect(page.locator('.game-over')).toBeVisible()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.practice-page h1')).toContainText('الدرس ٣')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.path-reward')).toHaveCount(0)
+})
+
+test('the path has room for a reward in a small window', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 670 })
+  await openAsLearner(page, before(6), 'mac', ['ل', 'ن'])
+  await expect(page.locator('.path-reward')).toBeVisible()
+  const isCut = await page
+    .locator('.next-step')
+    .evaluate((column) => column.scrollHeight > column.clientHeight)
+  expect(isCut).toBe(false)
 })
 
 test('rain: a word is typed as it falls', async ({ page }) => {
