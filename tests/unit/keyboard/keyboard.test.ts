@@ -10,7 +10,7 @@ import { LAYOUTS } from '@/domain/layouts/layouts'
 import type { KeyPress, LayoutId } from '@/domain/layouts/types'
 
 const press = (code: string, shift = false): KeyPress => ({ code, shift, option: false })
-const both = ['mac', 'windows'] as LayoutId[]
+const both = ['mac', 'windows'] as const
 
 describe.each(both)('the whole keyboard: %s', (id) => {
   it('has rows of one width, every typing key once, and no key twice', () => {
@@ -72,7 +72,7 @@ describe('the hands', () => {
 })
 
 describe('the drawn keyboard', () => {
-  const draw = (look = { hands: true, faintness: 0, latin: true }, id: LayoutId = 'mac') =>
+  const draw = (look = { hands: true, faintness: 0, latin: true }, id: LayoutId = 'mac-apple') =>
     mount(KeyboardView, {
       props: { layout: LAYOUTS[id], learned: ['ب', 'ت'], next: null, wrongCode: null, look },
     })

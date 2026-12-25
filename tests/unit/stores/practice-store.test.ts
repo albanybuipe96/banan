@@ -92,7 +92,7 @@ describe('a practice', () => {
     expect(progress.current).toEqual(KEYS)
   })
 
-  it.each(['mac', 'windows'] as const)(
+  it.each(['mac', 'mac-apple', 'windows'] as const)(
     'can type every part of every lesson: %s',
     async (layout) => {
       const practice = usePracticeStore()

@@ -100,11 +100,17 @@
 }
 .layout-choice button {
   flex: 1;
-  padding: 4px 16px;
+  padding: 4px 6px;
   background: var(--glass-tile);
   border: 1px solid var(--glass-line);
   border-radius: var(--radius-tile);
   color: var(--ink);
+}
+.layout-choice small {
+  display: block;
+  white-space: nowrap;
+  font-family: var(--font-keys);
+  color: var(--ink-muted);
 }
 .layout-choice button:hover {
   border-color: var(--gold);

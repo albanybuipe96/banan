@@ -68,6 +68,16 @@ describe('the browser storage', () => {
     expect(learners.map((one) => one.fonts)).toEqual([fonts, fonts, own.fonts])
   })
 
+  it('knows every keyboard, and leaves out a learner with one it does not know', async () => {
+    const learners = ['mac', 'mac-apple', 'windows', 'toString'].map((layout, i) => ({
+      ...learner(`l${i}`),
+      layout,
+    }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners }))
+    const saved = await new BrowserStorage().load()
+    expect(saved.learners.map((one) => one.layout)).toEqual(['mac', 'mac-apple', 'windows'])
+  })
+
   it('gives the usual sounds where none, or an unknown one, was saved', async () => {
     const { sounds, ...before } = learner('a')
     const strange = { keys: 'bang', keysVolume: 900, music: 'yes', musicVolume: -1 }

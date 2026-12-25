@@ -2,7 +2,7 @@
  * A whole keyboard, key by key, as on a desk: every key in its place and of its size. Sizes are in
  * key widths (a letter's key is 1 wide); every row is ROW_WIDTH wide, as on real keyboards.
  */
-import type { LayoutId } from '../layouts/types'
+import type { KeysId } from '../layouts/types'
 
 export const ROW_WIDTH = 15
 export const ROW_COUNT = 5
@@ -94,7 +94,7 @@ const WINDOWS_ROWS: KeyShape[][] = [
   ],
 ]
 
-export const KEY_ROWS: Readonly<Record<LayoutId, readonly (readonly KeyShape[])[]>> = {
+export const KEY_ROWS: Readonly<Record<KeysId, readonly (readonly KeyShape[])[]>> = {
   mac: MAC_ROWS,
   windows: WINDOWS_ROWS,
 }
@@ -117,7 +117,7 @@ function findCentres(rows: readonly (readonly KeyShape[])[]): ReadonlyMap<string
   return centres
 }
 
-export const KEY_CENTRES: Readonly<Record<LayoutId, ReadonlyMap<string, Point>>> = {
+export const KEY_CENTRES: Readonly<Record<KeysId, ReadonlyMap<string, Point>>> = {
   mac: findCentres(MAC_ROWS),
   windows: findCentres(WINDOWS_ROWS),
 }

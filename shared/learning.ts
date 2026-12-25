@@ -3,7 +3,8 @@
  * and by the desktop app's database, so both agree on its shape.
  */
 
-export type LayoutId = 'mac' | 'windows'
+/** `mac` has the letters where a PC has them, `mac-apple` where Apple has them. */
+export type LayoutId = 'mac' | 'mac-apple' | 'windows'
 
 /** How a learner wants the keyboard on the screen. */
 export interface KeyboardLook {

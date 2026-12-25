@@ -17,9 +17,18 @@ test.beforeEach(({ page }) =>
       if (this instanceof GainNode) listening.heard.push(this.gain.value)
       return (connect as (...to: unknown[]) => AudioNode).apply(this, to)
     } as typeof connect
+    // not `userActivation`: Chrome may carry that over a reload
+    let isTouched = false
+    for (const gesture of ['pointerdown', 'keydown']) {
+      addEventListener(gesture, () => (isTouched = true), { capture: true })
+    }
     const RealAudio = window.Audio
     window.Audio = function () {
-      return (listening.player = new RealAudio())
+      const player = new RealAudio()
+      const play = player.play.bind(player)
+      // Chrome refuses only on sites it doesn't know yet; here it always does until a click or key
+      player.play = () => (isTouched ? play() : Promise.reject(new Error('refused')))
+      return (listening.player = player)
     } as unknown as typeof Audio
   }),
 )
@@ -118,6 +127,7 @@ test("the learner's own music plays behind every page, and stays after a restart
   await page.getByRole('switch', { name: 'تشغيل الـخلفية' }).click()
   expect((await playing(page)).isPlaying).toBe(false)
   await page.getByRole('button', { name: 'إزالة one two' }).click()
+  await expect(tracks).toHaveCount(1)
   await page.reload()
   await openSounds(page)
   await expect(tracks).toHaveCount(1)

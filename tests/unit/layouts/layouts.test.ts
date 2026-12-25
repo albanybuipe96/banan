@@ -4,7 +4,7 @@ import { charactersOf, LAYOUTS, pressFor, suggestLayout } from '@/domain/layouts
 import type { LayoutId } from '@/domain/layouts/types'
 import { keysLearnedBy, LESSONS } from '@/domain/path/lessons'
 
-const { mac, windows } = LAYOUTS
+const { mac: pc, 'mac-apple': mac, windows } = LAYOUTS
 const press = (code: string, held: 'shift' | 'option' | null = null) => ({
   code,
   shift: held === 'shift',
@@ -15,7 +15,7 @@ const TASHKEEL = [...'\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652']
 
 describe('the layouts', () => {
   it('put the index fingers on ب and ت', () => {
-    for (const layout of [mac, windows]) {
+    for (const layout of [pc, mac, windows]) {
       for (const letter of 'بت') {
         const place = placeOf(pressFor(layout, letter)!.code)!
         expect(place).toMatchObject({ row: 'home', finger: 'index' })
@@ -34,13 +34,16 @@ describe('the layouts', () => {
     expect(keysLearnedBy(7).every((letter) => SHARED.includes(letter))).toBe(true)
   })
 
-  it.each(['mac', 'windows'] as LayoutId[])('type every Arabic letter and mark: %s', (id) => {
-    for (const character of [...'ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي،؛؟ـ', ...TASHKEEL]) {
-      const found = pressFor(LAYOUTS[id], character)
-      expect(found, character).not.toBeNull()
-      expect(charactersOf(LAYOUTS[id], found!)).toBe(character)
-    }
-  })
+  it.each(['mac', 'mac-apple', 'windows'] as LayoutId[])(
+    'type every Arabic letter and mark: %s',
+    (id) => {
+      for (const character of [...'ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي،؛؟ـ', ...TASHKEEL]) {
+        const found = pressFor(LAYOUTS[id], character)
+        expect(found, character).not.toBeNull()
+        expect(charactersOf(LAYOUTS[id], found!)).toBe(character)
+      }
+    },
+  )
 
   it('differ where the keyboards do', () => {
     expect(charactersOf(mac, press('KeyV'))).toBe('د')
@@ -52,17 +55,40 @@ describe('the layouts', () => {
     expect(pressFor(windows, '\u0670')).toBeNull()
   })
 
-  it.each(['mac', 'windows'] as LayoutId[])('have a key for everything taught: %s', (id) => {
-    for (const key of keysLearnedBy(LESSONS.length)) {
-      expect(pressFor(LAYOUTS[id], key), key).not.toBeNull()
-    }
-    expect(pressFor(LAYOUTS[id], '٣')).toEqual(press('Digit3'))
-    expect(pressFor(LAYOUTS[id], 'x')).toBeNull()
-  })
+  it.each(['mac', 'mac-apple', 'windows'] as LayoutId[])(
+    'have a key for everything taught: %s',
+    (id) => {
+      for (const key of keysLearnedBy(LESSONS.length)) {
+        expect(pressFor(LAYOUTS[id], key), key).not.toBeNull()
+      }
+      expect(pressFor(LAYOUTS[id], '٣')).toEqual(press('Digit3'))
+      expect(pressFor(LAYOUTS[id], 'x')).toBeNull()
+    },
+  )
 
   it('teach the taṭwīl with Shift and the hyphen on a Mac, and take the other key too', () => {
     expect(pressFor(mac, 'ـ')).toEqual(press('Minus', 'shift'))
     expect(charactersOf(mac, press('Backquote'))).toBe('ـ')
+  })
+
+  it("puts the letters on a Mac where the maintainer's picture has them", () => {
+    const rows = [
+      [
+        'Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0',
+        'ذ١٢٣٤٥٦٧٨٩٠',
+      ],
+      [
+        'KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight',
+        'ضصثقفغعهخحجد',
+      ],
+      ['KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote', 'شسيبلاتنمكط'],
+      ['KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash', 'ئءؤرلاىةوزظ'],
+    ]
+    for (const [codes, letters] of rows) {
+      const typed = codes!.split(' ').map((code) => charactersOf(pc, press(code)))
+      expect(typed.join('')).toBe(letters)
+    }
+    expect([pc.keys, mac.keys, windows.keys]).toEqual(['mac', 'mac', 'windows'])
   })
 
   it('type nothing for other keys', () => {

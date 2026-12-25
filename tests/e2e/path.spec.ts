@@ -16,8 +16,8 @@ test('the path shows fifteen lessons and leads to the next step', async ({ page 
   await expect(page.locator('.practice-page h1')).toContainText('الدرس ٦')
 })
 
-test('on a Mac, ى asks for Shift with the other hand', async ({ page }) => {
-  await openAsLearner(page, before(11))
+test('where Apple has the letters, ى asks for Shift with the other hand', async ({ page }) => {
+  await openAsLearner(page, before(11), 'mac-apple')
   await openPart(page, 11, 0)
   // «خخخخ خى»: ى is the seventh
   for (let i = 0; i < 6; i++) await pressNext(page)
@@ -61,6 +61,7 @@ test('signs can be typed to the end as the keyboard shows, on both keyboards', a
   // hamza words, phrases, numbers, tashkīl (every lesson is typed in the store's unit tests)
   for (const [layout, lesson, part] of [
     ['mac', 17, 1],
+    ['mac-apple', 17, 1],
     ['windows', 20, 1],
     ['windows', 23, 0],
     ['mac', 25, 1],

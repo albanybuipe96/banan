@@ -17,15 +17,19 @@ export interface KeyPlace {
   finger: Finger
 }
 
-/** What a key types: alone, with Shift, and (on the Mac) with Option. */
+/** What a key types: alone, with Shift, and (in Apple's arrangement) with Option. */
 export interface KeyCharacters {
   base: string
   shift?: string
   option?: string
 }
 
+/** Which keyboard is drawn: a Mac's keys or a PC's. */
+export type KeysId = 'mac' | 'windows'
+
 export interface KeyboardLayout {
   id: LayoutId
+  keys: KeysId
   characters: Readonly<Record<string, KeyCharacters>>
 }
 
