@@ -1,7 +1,7 @@
 /** When a part is mastered, and which parts that opens. */
 import type { Attempt } from '../../../shared/learning'
 import type { TypingResult } from '../typing/results'
-import { partId, type LessonPart, type PartKind } from './lessons'
+import { isOptional, partId, type LessonPart, type PartKind } from './lessons'
 
 export interface MasteryMarks {
   accuracy: number
@@ -18,6 +18,8 @@ export const MASTERY_MARKS: Readonly<Record<PartKind, MasteryMarks>> = {
   essays: { accuracy: 0.97, speed: 30 },
   // nothing is asked of the learner's own texts
   own: { accuracy: 0, speed: 0 },
+  // it has marks of its own (domain/placement/)
+  placement: { accuracy: 0, speed: 0 },
 }
 
 /** The marks must be met this many times, so one lucky try is not enough. */
@@ -38,23 +40,32 @@ export function attemptsOf(all: readonly Attempt[], learnerId: string | null): A
 export const isPass = (kind: PartKind, result: TypingResult): boolean =>
   result.accuracy >= MASTERY_MARKS[kind].accuracy && result.speed >= MASTERY_MARKS[kind].speed
 
-export const passesOf = (part: LessonPart, attempts: Attempts): number =>
+/**
+ * How often a part was passed. The placement test passed all that is before `startsAt`, but for the
+ * tashkīl, which it doesn't ask about.
+ */
+export const passesOf = (part: LessonPart, attempts: Attempts, startsAt = 1): number =>
+  (part.lesson < startsAt && !isOptional(part) ? PASSES_NEEDED : 0) ||
   (attempts[partId(part)] ?? []).filter((result) => isPass(part.kind, result)).length
 
-export const isMastered = (part: LessonPart, attempts: Attempts): boolean =>
-  passesOf(part, attempts) >= PASSES_NEEDED
+export const isMastered = (part: LessonPart, attempts: Attempts, startsAt = 1): boolean =>
+  passesOf(part, attempts, startsAt) >= PASSES_NEEDED
 
 /** The first part not mastered yet: the one to practise now. Null when all are. */
-export const currentPart = (parts: readonly LessonPart[], attempts: Attempts): LessonPart | null =>
-  parts.find((part) => !isMastered(part, attempts)) ?? null
+export const currentPart = (
+  parts: readonly LessonPart[],
+  attempts: Attempts,
+  startsAt = 1,
+): LessonPart | null => parts.find((part) => !isMastered(part, attempts, startsAt)) ?? null
 
 /** A part is open once every part before it is mastered; what is mastered stays open. */
 export function isOpen(
   part: LessonPart,
   parts: readonly LessonPart[],
   attempts: Attempts,
+  startsAt = 1,
 ): boolean {
-  if (isMastered(part, attempts)) return true
-  const current = currentPart(parts, attempts)
+  if (isMastered(part, attempts, startsAt)) return true
+  const current = currentPart(parts, attempts, startsAt)
   return current !== null && partId(current) === partId(part)
 }

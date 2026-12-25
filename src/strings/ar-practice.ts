@@ -17,6 +17,7 @@ export const practice = {
     paragraphs: 'فِقرة',
     essays: 'مقالة',
     own: 'من نصوصي',
+    placement: 'اختبار',
   },
   headings: {
     keys: 'الـمفاتيح الـجديدة',

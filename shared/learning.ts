@@ -75,6 +75,8 @@ export interface Learner {
   keyboard: KeyboardLook
   fonts: Fonts
   sounds: Sounds
+  /** The lesson the placement test put the learner at; 1 without it. What is before is open. */
+  startsAt: number
   /** When the learner was added (ISO date and time). */
   createdAt: string
 }

@@ -19,6 +19,7 @@ import {
 
 import { isFont } from '../fonts'
 import { isLayout } from '../layouts/layouts'
+import { LAST_LESSON } from '../path/lessons'
 import { isKeySound } from '../sounds/key-sounds'
 
 type Fields = Record<string, unknown>
@@ -69,6 +70,12 @@ function withSounds(learner: Learner): Learner {
   }
 }
 
+function withStart(learner: Learner): Learner {
+  const { startsAt }: { startsAt?: unknown } = learner
+  const isLesson = Number.isInteger(startsAt) && Number(startsAt) >= 1
+  return { ...learner, startsAt: isLesson ? Math.min(Number(startsAt), LAST_LESSON) : 1 }
+}
+
 const isAttempt = (value: Fields): boolean =>
   isText(value.part) && isText(value.at) && isCount(value.accuracy) && isCount(value.speed)
 
@@ -96,6 +103,7 @@ export function readSaved(value: unknown): LearningData {
     .map(withKeyboard)
     .map(withFonts)
     .map(withSounds)
+    .map(withStart)
   const isKnown = (id: unknown) => learners.some((learner) => learner.id === id)
   return {
     learners,

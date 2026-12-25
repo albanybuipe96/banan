@@ -43,6 +43,19 @@ Each lesson (`lessons.ts`) has a *keys* part and, from the second, a *words* par
 punctuation and digits). Attempts are saved under a lesson's number, so lessons are never renumbered. A lesson of whole texts has one part. A part is
 mastered when its marks are met twice (`mastery.ts`), which opens the next. What is mastered stays open.
 
+## The placement test (`domain/placement/`)
+
+For one who already types. A line for every few lessons, made of the lessons' own words with every
+new key in it, then two sentences and a page of a paragraph. It is typed without guidance.
+
+- After each step `stoppedAt` says whether it is passed, or which lesson to start from: the first with
+  a key that is missed (one slip is forgiven) or searched for (over 1.5 s), or the step's first lesson
+  when all is right but slower than the path asks. The test ends there.
+- One who passes all starts at the essays (34). The tashkīl isn't asked about.
+- The place is saved as `Learner.startsAt`, and only if the learner accepts it. `passesOf` counts what
+  is before it as mastered. No attempts are made up. A later test can only move it forward.
+- The test's own typing is recorded, under `placement`, for the progress and the weak keys.
+
 ## Drills (`domain/drills/`)
 
 A keys drill starts with the two new keys alone, then mixes in the earlier ones, half the letters

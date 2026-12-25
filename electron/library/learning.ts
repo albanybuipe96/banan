@@ -36,7 +36,7 @@ export function readLearning(db: SqliteConnection): LearningData {
   return {
     learners: db
       .all<LearnerRow>(
-        `SELECT id, name, layout, keyboard, fonts, sounds, created_at AS createdAt
+        `SELECT id, name, layout, keyboard, fonts, sounds, starts_at AS startsAt, created_at AS createdAt
          FROM learners ORDER BY created_at, rowid`,
       )
       .map((row) => ({
@@ -67,10 +67,11 @@ export function writeLearner(db: SqliteConnection, learner: Learner): void {
   db.transaction(() =>
     // not INSERT OR REPLACE: that deletes the old row first, and the learner's work with it
     db.run(
-      `INSERT INTO learners (id, name, layout, keyboard, fonts, sounds, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO learners (id, name, layout, keyboard, fonts, sounds, starts_at, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (id) DO UPDATE SET name = excluded.name, layout = excluded.layout,
-         keyboard = excluded.keyboard, fonts = excluded.fonts, sounds = excluded.sounds`,
+         keyboard = excluded.keyboard, fonts = excluded.fonts, sounds = excluded.sounds,
+         starts_at = excluded.starts_at`,
       [
         learner.id,
         learner.name,
@@ -78,6 +79,7 @@ export function writeLearner(db: SqliteConnection, learner: Learner): void {
         JSON.stringify(learner.keyboard),
         JSON.stringify(learner.fonts),
         JSON.stringify(learner.sounds),
+        learner.startsAt,
         learner.createdAt,
       ],
     ),

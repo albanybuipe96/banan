@@ -10,7 +10,9 @@ import { seededRandom } from '@/domain/drills/random'
 import { textPractice, type Passage } from '@/domain/drills/text-practice'
 import { charactersOf, pressFor } from '@/domain/layouts/layouts'
 import type { KeyPress } from '@/domain/layouts/types'
-import { isText, partId, type LessonPart } from '@/domain/path/lessons'
+import { isText, partId, PLACEMENT_PART, type LessonPart } from '@/domain/path/lessons'
+import { placeFrom, stoppedAt } from '@/domain/placement/placement'
+import { PLACEMENT_STEPS, placementLines } from '@/domain/placement/placement-lines'
 import { eraseLast, hasMistakes, typeOn } from '@/domain/typing/correcting'
 import { keyTotalsOf, resultOf, weakestKeys, type TypingResult } from '@/domain/typing/results'
 import {
@@ -22,6 +24,8 @@ import {
 import { started, STOPPED, stopped, type Stopwatch } from '@/domain/typing/stopwatch'
 
 const WEAK_KEYS_SHOWN = 3
+/** The first lesson of whole texts. */
+const FIRST_TEXT = 26
 export const BACKSPACE: KeyPress = { code: 'Backspace', shift: false, option: false }
 
 interface Practice {
@@ -59,8 +63,17 @@ const isLong = ({ kind }: LessonPart) => kind === 'essays' || kind === 'own'
 
 const keptId = (part: LessonPart) => `${useLearningStore().learnerId} ${partId(part)}`
 
+/** Whether a line is typed as a whole text is: there mistakes stay, and are corrected. */
+function keepsMistakes({ kind }: LessonPart, line: number): boolean {
+  return isText(kind) || (kind === 'placement' && PLACEMENT_STEPS[line]!.from >= FIRST_TEXT)
+}
+
 function linesOf(part: LessonPart, seed: number): Passage[] {
   const progress = useProgressStore()
+  if (part.kind === 'placement') {
+    const lines = placementLines(WORDS_BY_LESSON, TEXTS_BY_LESSON, seededRandom(seed))
+    return lines.map((text) => ({ text, source: '' }))
+  }
   if (part.kind === 'own') {
     const { byId, sittingOf } = useTextsStore()
     const source = byId(part.textId)?.title ?? ''
@@ -110,6 +123,8 @@ export const usePracticeStore = defineStore('practice', {
       (state) =>
       (part: LessonPart): boolean =>
         keptId(part) in state.kept,
+    /** Where the placement test puts the learner, by what was typed so far. */
+    lessonToStart: (state): number => placeFrom(state.sessions),
     weakKeys: (state): string[] => weakestKeys(keyTotalsOf(state.sessions), WEAK_KEYS_SHOWN),
   },
   actions: {
@@ -124,7 +139,7 @@ export const usePracticeStore = defineStore('practice', {
       if (!passages.length) return
       const lines = passages.map(({ text }) => text)
       const sources = passages.map(({ source }) => source)
-      const sessions = [startSession(lines[0]!, isText(part.kind))]
+      const sessions = [startSession(lines[0]!, keepsMistakes(part, 0))]
       const place = useTextsStore().byId(part.textId)?.place ?? 0
       this.replaceWith({ ...nothing(), part, lines, sources, place, sessions })
     },
@@ -154,14 +169,33 @@ export const usePracticeStore = defineStore('practice', {
     },
 
     finishLine(now: number) {
-      if (this.nextLine !== null) {
-        this.sessions = [...this.sessions, startSession(this.nextLine, isText(this.part!.kind))]
+      const count = this.sessions.length
+      const isPlaced =
+        this.part!.kind === 'placement' && stoppedAt(count - 1, this.session!) !== null
+      if (this.nextLine !== null && !isPlaced) {
+        const next = startSession(this.nextLine, keepsMistakes(this.part!, count))
+        this.sessions = [...this.sessions, next]
         return
       }
+      this.finish(now)
+    },
+
+    finish(now: number) {
       this.watch = stopped(this.watch, now)
       this.result = resultOf(this.sessions)
       void useProgressStore().record(this.part!, this.result, keyTotalsOf(this.sessions))
       void useTextsStore().typed(this.part!.textId, this.place)
+    },
+
+    startPlacement(seed?: number) {
+      this.leave()
+      this.start(PLACEMENT_PART, seed)
+    },
+
+    /** The learner knows no more; what was typed is enough to go by. */
+    endPlacement(now = performance.now()) {
+      if (this.sessions[0]?.position) this.finish(now)
+      else this.leave()
     },
 
     /** Nothing to pause before the first key, or after the last. */
@@ -182,7 +216,7 @@ export const usePracticeStore = defineStore('practice', {
     restart() {
       const { part, lines, sources, place } = this
       if (!part) return
-      const sessions = [startSession(lines[0]!, isText(part.kind))]
+      const sessions = [startSession(lines[0]!, keepsMistakes(part, 0))]
       this.replaceWith({ ...nothing(), part, lines, sources, place, sessions })
     },
 

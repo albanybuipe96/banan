@@ -48,3 +48,5 @@
   sittings, and each goes on from the last.
 - «تقدّمك» shows speed and accuracy day by day, and a keyboard coloured by how each key goes, in
   accuracy or in speed, with the same numbers in tables.
+- A placement test for those who already type: a few lines, and the path opens up to where they are. It
+  is offered to a new learner, and is in the account.

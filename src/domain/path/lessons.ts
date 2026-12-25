@@ -41,7 +41,7 @@ export const LESSONS: readonly Lesson[] = [
 ]
 
 /** `review` is practice for weak keys: beside the path, never needed to go on. */
-export type PartKind = 'keys' | 'words' | 'review' | TextTopic | 'own'
+export type PartKind = 'keys' | 'words' | 'review' | TextTopic | 'own' | 'placement'
 
 /** One thing to practise: the keys, or the words, of a lesson (counted from 1). A review belongs
  * to the lesson the learner has reached; the learner's own texts to none (`ownPart`). */
@@ -150,5 +150,10 @@ export const ownPart = (textId: string): LessonPart => ({
 })
 export const EVERY_KEY: readonly string[] = LESSONS.flatMap(({ keys }) => keys)
 
-export const partId = (part: LessonPart): string =>
-  part.kind === 'own' ? `own-${part.textId}` : `${part.lesson}-${part.kind}`
+/** The placement test: it asks for every key. */
+export const PLACEMENT_PART: LessonPart = { lesson: LAST_LESSON, kind: 'placement' }
+
+export function partId({ lesson, kind, textId }: LessonPart): string {
+  if (kind === 'placement') return kind
+  return kind === 'own' ? `own-${textId}` : `${lesson}-${kind}`
+}

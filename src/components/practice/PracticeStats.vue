@@ -10,6 +10,7 @@ const practice = usePracticeStore()
 /** What the text is counted in: lines, sentences or pages. */
 const unit = computed(() => {
   const kind = practice.part?.kind
+  if (kind === 'placement') return t.placement.step
   if (kind === 'sentences') return t.practice.sentence
   return kind && isText(kind) ? t.practice.page : t.practice.line
 })
