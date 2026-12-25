@@ -69,3 +69,5 @@
   explained. It is open from the first day, and lights the keys not learned yet. Each city has its own
   land and a place on the map, and is kept for another day. More cities are to come.
 - Fixed: a thin upright line sometimes showed in the hills of the games and of the valley.
+- Fixed: with the largest text, a long line could run into the bar above it. It is now written a little
+  smaller, on one line.

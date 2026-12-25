@@ -50,8 +50,10 @@
   color: var(--ink-muted);
 }
 .practice-line {
+  /* what the glass is wide inside, over the letters: each is less than 0.43 of the size of the text */
+  --fits: calc((min(1240px, 100vw - 48px) - 112px) / (var(--length) * 0.43));
   font-family: var(--font-letters);
-  font-size: calc(clamp(2.2rem, min(4.4vw, 6.6vh), 5rem) * var(--text-size));
+  font-size: min(calc(clamp(2.2rem, min(4.4vw, 6.6vh), 5rem) * var(--text-size)), var(--fits));
   line-height: 1.8;
   white-space: pre-wrap;
 }
@@ -241,7 +243,7 @@
   }
   /* there is no more room for large letters here */
   .practice-line {
-    font-size: calc(clamp(1.9rem, 6vh, 2.7rem) * min(var(--text-size), 1.06));
+    font-size: min(calc(clamp(1.9rem, 6vh, 2.7rem) * min(var(--text-size), 1.06)), var(--fits));
   }
   .practice-line.passage {
     font-size: calc(clamp(1.15rem, 3.3vh, 1.5rem) * min(var(--text-size), 1.06));

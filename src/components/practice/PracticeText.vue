@@ -12,11 +12,18 @@ const runs = computed(() => textRuns(props.session))
 const hasMarks = computed(() => props.session.characters.some(isMark))
 /** What fits on one line at the size of the drills: there is no room above the keyboard for two. */
 const LONGEST_LARGE = 52
+/** Its letters, without the marks over them: a longer line is written smaller, to stay on one line. */
+const length = computed(() => props.session.characters.filter((one) => !isMark(one)).length)
 const isLong = computed(() => props.session.characters.length > LONGEST_LARGE)
 </script>
 
 <template>
-  <p dir="rtl" class="practice-line" :class="{ vowelled: hasMarks, passage: isLong }">
+  <p
+    dir="rtl"
+    class="practice-line"
+    :class="{ vowelled: hasMarks, passage: isLong }"
+    :style="{ '--length': length }"
+  >
     <span v-for="(run, index) in runs" :key="index" :class="`run-${run.state}`">{{
       run.text
     }}</span>

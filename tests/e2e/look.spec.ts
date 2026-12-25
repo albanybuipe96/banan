@@ -114,6 +114,35 @@ for (const size of [
   })
 }
 
+test('a long line is written smaller, never on two lines', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openAsLearner(page, DONE)
+  await settings(page)
+  await page.getByRole('radio', { name: 'أكبر' }).click()
+  await page.keyboard.press('Escape')
+  for (const [width, height] of [
+    [1440, 820],
+    [1000, 670],
+    [1100, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await openPart(page, 20, 1)
+    const { letters, length, lines } = await page.locator('.practice-line').evaluate((line) => {
+      const letters = line.textContent!.length
+      const length = Number(line.style.getPropertyValue('--length'))
+      // the longest there can be, whatever this practice drew
+      const longest = 'سلام علـى أهل الدار من شيخ صالح، '.repeat(3).slice(0, 52)
+      line.replaceChildren(longest)
+      line.style.setProperty('--length', '52')
+      const { fontSize, lineHeight } = getComputedStyle(line)
+      return { letters, length, lines: line.clientHeight / parseFloat(lineHeight || fontSize) }
+    })
+    expect(length).toBe(letters)
+    expect(Math.round(lines), `${width} × ${height}`).toBe(1)
+    await page.keyboard.press('Escape')
+  }
+})
+
 test('the marks of mastery are said where they are chosen, and in the help', async ({ page }) => {
   await openAsLearner(page)
   await settings(page)
