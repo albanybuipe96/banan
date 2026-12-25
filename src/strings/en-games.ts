@@ -1,3 +1,5 @@
+import type { GameId } from '../../shared/learning'
+import { cityNames } from './en-journey'
 import { countOf } from './en-count'
 import { practice } from './en-practice'
 
@@ -5,15 +7,28 @@ const words = countOf('word', 'words')
 const links = countOf('link', 'links')
 
 export const games = {
-  names: { rain: 'Rain', chain: 'The chain', memory: 'From memory', race: 'The race' },
+  names: {
+    rain: 'Rain',
+    chain: 'The chain',
+    memory: 'From memory',
+    race: 'The race',
+    journey: 'The journey',
+  },
   about: {
     rain: 'Words fall. Type each before it reaches the ground.',
     chain: 'Each word without a slip is a link, and a slip breaks the chain.',
     memory: 'You see the line for a moment, then type it from memory.',
     race: 'Race your own speed. Each time you win, it goes faster.',
+    journey: 'Go from city to city. Every line you type is a part of the road.',
   },
-  score: { rain: words, chain: links, memory: words, race: practice.wordsPerMinute },
-  best: 'Best',
+  score: {
+    rain: words,
+    chain: links,
+    memory: words,
+    race: practice.wordsPerMinute,
+    journey: (city: number) => cityNames[city]!,
+  },
+  best: (id: GameId): string => (id === 'journey' ? 'Furthest city' : 'Best'),
   lives: (left: number) => `${left} of three lives left`,
   wordsFrom:
     'The words are from the lessons you have reached and from your own texts, with more of the letters you often miss.',

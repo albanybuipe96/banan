@@ -30,11 +30,17 @@ export function paintSheet(
   return { image, width, height }
 }
 
-/** Shows a sheet moved to the left by `shift`, beginning again where it ends. */
+/**
+ * Shows a sheet moved to the left by `shift`, beginning again where it ends. Its edges are put on whole
+ * pixels: between two, a thin line would show where one ends and the next begins.
+ */
 export function showTiled(brush: Brush, sheet: Sheet, shift: number, y = 0, across = sheet.width) {
+  const sharpness = brush.getTransform().a
+  const onPixel = (x: number) => Math.round(x * sharpness) / sharpness
   const start = -(((shift % sheet.width) + sheet.width) % sheet.width)
   for (let x = start; x < across; x += sheet.width) {
-    brush.drawImage(sheet.image, x, y, sheet.width + 0.5, sheet.height)
+    const left = onPixel(x)
+    brush.drawImage(sheet.image, left, y, onPixel(x + sheet.width) - left, sheet.height)
   }
 }
 
@@ -87,8 +93,10 @@ export function paintRidge(brush: Brush, size: Size, ridge: Ridge): (x: number) 
   const line = ridgeLine(ridge, size)
   brush.beginPath()
   brush.moveTo(0, size.height)
-  for (let x = 0; x <= size.width; x += 2) brush.lineTo(x, line(x))
-  brush.lineTo(size.width, size.height)
+  // a little past the edge, or its last sliver stays empty and shows where the sheet begins again
+  const end = size.width + 2
+  for (let x = 0; x <= end; x += 2) brush.lineTo(x, line(x))
+  brush.lineTo(end, size.height)
   brush.closePath()
   const top = size.height * (ridge.base - ridge.rise)
   const fill = brush.createLinearGradient(0, top, 0, size.height)

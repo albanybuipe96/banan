@@ -11,7 +11,7 @@ export function fakeBrush() {
           if (typeof one === 'number') expect(Number.isFinite(one), name).toBe(true)
         }
         made.push({ name, args })
-        return { addColorStop: (place: number) => expect(place).toBeLessThanOrEqual(1) }
+        return { a: 1, addColorStop: (place: number) => expect(place).toBeLessThanOrEqual(1) }
       }),
     set: (kept, name: string, value) => {
       kept[name] = value

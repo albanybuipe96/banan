@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { Chain } from '@/domain/games/chain'
 import { wordOf } from '@/domain/games/chain'
+import type { Journey } from '@/domain/games/journey'
 import type { Rain } from '@/domain/games/rain'
 import { pressFor } from '@/domain/layouts/layouts'
 import { paceOf } from '@/domain/learners/games'
@@ -67,6 +68,36 @@ describe('the games', () => {
     game.start('chain', 2)
     expect([game.bestBefore, game.isOver]).toEqual([3, false])
     expect([game.bestOf('chain'), game.bestOf('rain')]).toEqual([3, null])
+  })
+
+  it('keep each city of the journey when it is reached, and go on from there', async () => {
+    await startAt(16)
+    const game = useGameStore()
+    const typeOn = (lines: number) => {
+      for (let i = 0; i < lines; i++) type((game.game as Journey).line)
+    }
+    game.start('journey', 1)
+    expect([game.isResting, game.stage]).toEqual([true, 'resting 0 0'])
+    game.setOff()
+    typeOn(3)
+    expect([game.isResting, game.stage]).toEqual([false, 'road 0 3'])
+    expect(useLearningStore().data.scores).toEqual([])
+    typeOn(1)
+    await Promise.resolve()
+    // left on the road to the next, which was not reached
+    game.setOff()
+    typeOn(2)
+    game.leave()
+    expect(calls.filter((call) => call === 'score')).toHaveLength(1)
+    game.start('journey', 2)
+    expect(game.game).toMatchObject({ phase: 'resting', city: 1 })
+    game.setOff()
+    lose()
+    typeOn(1)
+    lose()
+    await Promise.resolve()
+    expect(game.isOver).toBe(true)
+    expect(calls.filter((call) => call === 'score')).toHaveLength(1)
   })
 
   it('stand still while paused, for the keys too', async () => {

@@ -5,7 +5,7 @@ import { openAsLearner } from './support'
 const before = (lesson: number) =>
   Array.from({ length: lesson - 1 }, (_, i) => [`${i + 1}-keys`, `${i + 1}-words`]).flat()
 
-const NAMES = ['الـمطر', 'السلسلة', 'الـحفظ', 'السباق']
+const NAMES = ['الـمطر', 'السلسلة', 'الـحفظ', 'السباق', 'الرحلة']
 async function play(page: Page, name: string) {
   await page.getByRole('button', { name: 'الألعاب' }).click()
   await page.getByRole('dialog').getByRole('button', { name }).click()
@@ -105,6 +105,24 @@ test('the race: it waits for the first key, and stands still while paused', asyn
   await expect.poll(place).toBeLessThan(paused - 5)
 })
 
+test('the journey: from the city to the road, and on another day from there', async ({ page }) => {
+  await openAsLearner(page, before(16))
+  await play(page, NAMES[4]!)
+  await expect(page.locator('.journey-said h2')).toHaveText('الـمدينة')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.journey-goal')).toHaveText('مكّة')
+  for (let i = 0; i < 4; i++) await type(page, await page.locator('.game-line').innerText())
+  await expect(page.locator('.journey-said h2')).toHaveText('مكّة')
+  await expect(page.locator('.journey-map .reached')).toHaveCount(2)
+  await page.reload()
+  await page.getByRole('button', { name: 'الألعاب' }).click()
+  await expect(page.getByRole('dialog')).toContainText('أبعد مدينة: مكّة')
+  await page.getByRole('dialog').getByRole('button', { name: NAMES[4]! }).click()
+  await expect(page.locator('.journey-said h2')).toHaveText('مكّة')
+  await page.getByRole('button', { name: 'إلـىٰ البصرة' }).click()
+  await expect(page.locator('.game-line')).toBeVisible()
+})
+
 test('every game fits its window', async ({ page }) => {
   await openAsLearner(page, before(16))
   for (const size of [
@@ -131,6 +149,31 @@ test('every game fits its window', async ({ page }) => {
       await page.keyboard.press('Escape')
     }
   }
+})
+
+test('the end of the journey fits a small window, in English too', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 670 })
+  await openAsLearner(page, before(16))
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('banan-v1')!)
+    saved.learners[0].choices.language = 'en'
+    saved.scores = [{ learnerId: 'a', game: 'journey', score: 8, at: '2026-12-25T10:00:00.000Z' }]
+    localStorage.setItem('banan-v1', JSON.stringify(saved))
+  })
+  await page.reload()
+  await page.getByRole('button', { name: 'Games' }).click()
+  await page.getByRole('button', { name: 'The journey' }).click()
+  await page.keyboard.press('Enter')
+  for (let i = 0; i < 4; i++) await type(page, await page.locator('.game-line').innerText())
+  await expect(page.locator('.journey-said h2')).toHaveText('Journey complete')
+  const cutOff = await page.locator('.journey-card').evaluate((card) => {
+    const { top, bottom } = card.querySelector('.journey-said')!.getBoundingClientRect()
+    const outer = card.getBoundingClientRect()
+    return top < outer.top || bottom > outer.bottom
+  })
+  expect(cutOff).toBe(false)
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.journey-said h2')).toHaveText('al-Madīnah')
 })
 
 /** What the scene looks like, made small enough to compare. */

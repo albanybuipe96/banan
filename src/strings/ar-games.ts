@@ -1,4 +1,6 @@
 import { arabicDigits } from '@/domain/arabic-digits'
+import type { GameId } from '../../shared/learning'
+import { cityNames } from './ar-journey'
 import { countOf } from './ar-count'
 import { practice } from './ar-practice'
 
@@ -6,15 +8,22 @@ const words = countOf('كلمة واحدة', 'كلمتان', 'كلمات', 'كل
 const links = countOf('حلقة واحدة', 'حلقتان', 'حلقات', 'حلقة')
 
 export const games = {
-  names: { rain: 'الـمطر', chain: 'السلسلة', memory: 'الـحفظ', race: 'السباق' },
+  names: { rain: 'الـمطر', chain: 'السلسلة', memory: 'الـحفظ', race: 'السباق', journey: 'الرحلة' },
   about: {
     rain: 'تتساقط الكلمات، فاكتب كل واحدة قبل أن تبلغ الأرض.',
     chain: 'كل كلمة بلا خطأ حلقة، والـخطأ يقطع السلسلة.',
     memory: 'ترىٰ السطر لـحظة، ثم تكتبه من حفظك.',
     race: 'سابق سرعتك، وكلما سبقتَها زادت.',
+    journey: 'سر من مدينة إلـىٰ مدينة، وكل سطر تكتبه جزء من الطريق.',
   },
-  score: { rain: words, chain: links, memory: words, race: practice.wordsPerMinute },
-  best: 'أفضل نتيجة',
+  score: {
+    rain: words,
+    chain: links,
+    memory: words,
+    race: practice.wordsPerMinute,
+    journey: (city: number) => cityNames[city]!,
+  },
+  best: (id: GameId): string => (id === 'journey' ? 'أبعد مدينة' : 'أفضل نتيجة'),
   lives: (left: number) => `بقي لك ${arabicDigits(left)} من ثلاث`,
   wordsFrom: 'الكلمات من الدروس التي بلغتَها ومن نصوصك، ويكثر فيها ما تخطئ فيه من الـحروف.',
   tooFewWords: 'تُفتح الألعاب بعد أن تتعلّم مفاتيح الدرس الثالث، ففيها كلمات تكفي للّعب.',

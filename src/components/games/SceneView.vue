@@ -61,7 +61,7 @@ watch(
 )
 /** A still scene changes when something is done, not as time passes. */
 watch(
-  () => isStill && [store.game?.lives, store.game?.score],
+  () => isStill && [store.game?.lives, store.game?.score, store.stage],
   () => {
     if (!isStill || !store.game) return
     scene.move(SETTLED, store.game)

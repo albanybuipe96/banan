@@ -29,7 +29,7 @@ function play(id: GameId) {
             <b>{{ t.games.names[id] }}</b>
             {{ t.games.about[id] }}
             <small v-if="game.bestOf(id) !== null">
-              {{ t.games.best }}: {{ t.games.score[id](game.bestOf(id)!) }}
+              {{ t.games.best(id) }}: {{ t.games.score[id](game.bestOf(id)!) }}
             </small>
           </span>
         </button>

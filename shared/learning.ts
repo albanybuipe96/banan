@@ -169,7 +169,7 @@ export interface OwnText {
   createdAt: string
 }
 
-export type GameId = 'rain' | 'chain' | 'memory' | 'race'
+export type GameId = 'rain' | 'chain' | 'memory' | 'race' | 'journey'
 
 /** A game played to its end. */
 export interface GameScore {

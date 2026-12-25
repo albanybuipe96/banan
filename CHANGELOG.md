@@ -64,3 +64,7 @@
   already open stays open.
 - The interface in English, chosen in the settings: the page turns to run from the left, and what is typed
   stays Arabic. The desktop app's menus follow when it next starts.
+- A fifth game, the journey: every line typed is a part of the road from al-Madīnah to Qurṭubah, through
+  ten cities, each with its own land. The cities reached are kept on a map, and it goes on from there
+  another day.
+- Fixed: a thin upright line sometimes showed in the hills of the games and of the valley.

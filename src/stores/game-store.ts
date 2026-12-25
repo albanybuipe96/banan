@@ -9,6 +9,7 @@ import { WORDS_BY_LESSON } from '@/content/words/words-by-lesson'
 import { seededRandom } from '@/domain/drills/random'
 import { CHAIN, type Chain } from '@/domain/games/chain'
 import { isOver, type GameBase, type GameRules } from '@/domain/games/game'
+import { JOURNEY, setOff, type Journey } from '@/domain/games/journey'
 import { MEMORY, type Memory } from '@/domain/games/memory'
 import { RACE, type Race } from '@/domain/games/race'
 import { letGo, RAIN, type Rain } from '@/domain/games/rain'
@@ -21,15 +22,19 @@ import {
 } from '@/domain/games/words'
 import { charactersOf } from '@/domain/layouts/layouts'
 import type { KeyPress } from '@/domain/layouts/types'
-import { paceOf, withScore } from '@/domain/learners/games'
+import { cityReached, paceOf, withScore } from '@/domain/learners/games'
 import { wordsOf, wordsToType } from '@/domain/own-texts/text-to-type'
 import { keysLearnedBy, topicOf } from '@/domain/path/lessons'
 
-type AnyGame = Rain | Chain | Memory | Race
+type AnyGame = Rain | Chain | Memory | Race | Journey
 /** Each game's rules, given only its own state. */
-const RULES = { rain: RAIN, chain: CHAIN, memory: MEMORY, race: RACE } as unknown as Readonly<
-  Record<GameId, GameRules<AnyGame & GameBase>>
->
+const RULES = {
+  rain: RAIN,
+  chain: CHAIN,
+  memory: MEMORY,
+  race: RACE,
+  journey: JOURNEY,
+} as unknown as Readonly<Record<GameId, GameRules<AnyGame & GameBase>>>
 
 /** Enough for the longest game; then they come round again. */
 const WORDS_READY = 600
@@ -69,6 +74,14 @@ export const useGameStore = defineStore('game', {
   }),
   getters: {
     isOver: (state): boolean => state.game !== null && isOver(state.game),
+    isResting: (state): boolean =>
+      state.id === 'journey' && (state.game as Journey).phase === 'resting',
+    /** The journey's part of the way, for a scene that changes only with the game. */
+    stage: (state): string => {
+      if (state.id !== 'journey') return ''
+      const { phase, city, lines } = state.game as Journey
+      return `${phase} ${city} ${lines}`
+    },
     bestOf(): (id: GameId) => number | null {
       const { data, learnerId } = useLearningStore()
       const scores = data.scores.filter((one) => one.learnerId === learnerId)
@@ -92,7 +105,10 @@ export const useGameStore = defineStore('game', {
       this.bestBefore = this.bestOf(id)
       this.isPaused = false
       this.wrongCode = null
-      this.game = RULES[id].start({ words, line: lineSource(sources, words), pace, random })
+      const from = cityReached(data.scores, learnerId)
+      this.game = RULES[id].start({
+        ...{ words, line: lineSource(sources, words), pace, random, from },
+      })
     },
 
     /** Time passing, in milliseconds. */
@@ -119,8 +135,11 @@ export const useGameStore = defineStore('game', {
 
     change(work: (rules: GameRules<AnyGame & GameBase>, game: AnyGame) => AnyGame) {
       if (!this.id || !this.game || this.isOver) return
+      const { score } = this.game
       this.game = work(RULES[this.id], this.game as AnyGame)
-      if (this.isOver) void this.record()
+      // every city is kept when it is reached: the journey goes on from there another day
+      const isToKeep = this.id === 'journey' ? this.game.score > score : this.isOver
+      if (isToKeep) void this.record()
     },
 
     async record(now = new Date()) {
@@ -131,6 +150,11 @@ export const useGameStore = defineStore('game', {
       const played = { learnerId, game: this.id, score, at: now.toISOString() }
       learning.data = withScore(learning.data, played)
       await learning.save((to) => to.saveScore(plain(played)))
+    },
+
+    /** On from the city to the road. */
+    setOff() {
+      if (this.id === 'journey') this.game = setOff(this.game as Journey)
     },
 
     pause() {

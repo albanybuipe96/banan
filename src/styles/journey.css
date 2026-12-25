@@ -1,0 +1,142 @@
+/* The journey: the road, and the map in each city. The city stands on the left, whatever the language,
+   as the road goes to the left like the line; so the card keeps to the right. */
+.journey-road {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 12px 40px;
+  text-align: center;
+}
+.journey-road .track {
+  width: min(760px, 80%);
+  margin-bottom: 10px;
+}
+.track .journey-goal {
+  inset: auto auto 14px 0;
+  font: 700 1.15rem/1.4 var(--font-title);
+}
+/* water in a long glass, which goes down */
+.water {
+  position: relative;
+  width: min(420px, 70%);
+  height: 12px;
+  overflow: hidden;
+  background: rgb(8 6 14 / 45%);
+  border: 1px solid rgb(255 250 240 / 45%);
+  border-radius: 9px;
+}
+.water span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#a6e2ee, #4fb0cb);
+  transform: scaleX(var(--left));
+  transform-origin: right;
+}
+.water.low span {
+  background: linear-gradient(#ffc9b4, #e8836a);
+}
+
+.journey-stop {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+.journey-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(210px, 1fr);
+  align-items: center;
+  gap: 22px;
+  width: min(780px, 64%);
+  max-height: 100%;
+  padding: 14px 20px 14px 14px;
+  background: rgb(14 22 34 / 64%);
+  border: 1px solid rgb(255 250 240 / 26%);
+  border-radius: 22px;
+  text-shadow: none;
+}
+:dir(rtl) > .journey-said {
+  direction: rtl;
+}
+.journey-said h2 {
+  font: 700 clamp(1.5rem, 4vh, 2.3rem) / 1.4 var(--font-title);
+  color: #ffd27a;
+}
+.journey-said p {
+  line-height: 1.55;
+}
+.journey-said .page-actions {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+}
+.journey-said .enter-hint {
+  color: rgb(255 250 240 / 80%);
+}
+
+.journey-map {
+  display: block;
+  width: 100%;
+  max-height: 44vh;
+  background: #e9dcbb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.map-sea {
+  fill: #8fc0c4;
+  stroke: #5b9298;
+  stroke-width: 1.4;
+}
+.map-island {
+  fill: #e9dcbb;
+  stroke: #5b9298;
+  stroke-width: 1;
+}
+.map-river {
+  fill: none;
+  stroke: #6da6ac;
+  stroke-width: 1.8;
+}
+.map-way {
+  fill: none;
+  stroke: #7d6a4a;
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+.map-gone {
+  fill: none;
+  stroke: #a5651d;
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+}
+.map-city {
+  fill: #fffaf0;
+  stroke: #7d6a4a;
+  stroke-width: 1.8;
+}
+.reached .map-city {
+  fill: #1f5a48;
+  stroke: #fffaf0;
+}
+.map-here {
+  fill: rgb(217 160 58 / 45%);
+  stroke: #a5651d;
+  stroke-width: 1.6;
+}
+.journey-map:dir(ltr) text {
+  font-size: 18px;
+}
+.journey-map text {
+  font: 700 21px var(--font-title);
+  text-anchor: middle;
+  fill: #2c2417;
+  stroke: #f4ead0;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}

@@ -250,6 +250,13 @@
   font-size: 1.6rem;
   font-weight: 600;
 }
+.game-field .page-actions button:not(.primary) {
+  background: var(--sheet);
+  color: var(--ink);
+}
+.game-bar > b:last-of-type:last-child {
+  margin-inline-end: 14px;
+}
 .game-over .page-actions {
   text-shadow: none;
   margin-top: 16px;
