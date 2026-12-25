@@ -46,11 +46,10 @@
   height: 100%;
 }
 .journey-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(210px, 1fr);
+  display: flex;
   align-items: center;
   gap: 22px;
-  width: min(780px, 64%);
+  max-width: 74%;
   max-height: 100%;
   padding: 14px 20px 14px 14px;
   background: rgb(14 22 34 / 64%);
@@ -58,7 +57,7 @@
   border-radius: 22px;
   text-shadow: none;
 }
-:dir(rtl) > .journey-said {
+:dir(rtl) > :is(.journey-said, .journey-words) {
   direction: rtl;
 }
 .journey-said h2 {
@@ -74,14 +73,44 @@
   gap: 8px;
   margin-top: 12px;
 }
-.journey-said .enter-hint {
-  color: rgb(255 250 240 / 80%);
+.journey-said small {
+  color: rgb(255 250 240 / 82%);
+  font-size: 0.95rem;
+}
+.journey-said {
+  flex: 1 1 150px;
+  min-width: 150px;
+  max-width: 230px;
+}
+.journey-words {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: clamp(0.82rem, 2vh, 1rem);
+  line-height: 1.85;
+}
+.journey-words h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgb(255 250 240 / 75%);
+}
+.journey-words b,
+.journey-meaning b {
+  font: 700 1.15em/1.4 var(--font-title);
+  color: #ffd27a;
+}
+.journey-vowels {
+  font: clamp(1rem, 2.7vh, 1.5rem) / 1.8 var(--font-letters);
+  color: rgb(255 250 240 / 97%);
+}
+.journey-meaning {
+  margin-bottom: 8px;
 }
 
 .journey-map {
   display: block;
-  width: 100%;
-  max-height: 44vh;
+  flex: none;
+  height: min(27vh, 290px);
+  aspect-ratio: 418 / 366;
   background: #e9dcbb;
   border-radius: 12px;
   overflow: hidden;
@@ -129,14 +158,14 @@
   stroke-width: 1.6;
 }
 .journey-map:dir(ltr) text {
-  font-size: 18px;
+  font-size: 25px;
 }
 .journey-map text {
-  font: 700 21px var(--font-title);
+  font: 700 31px var(--font-title);
   text-anchor: middle;
   fill: #2c2417;
   stroke: #f4ead0;
-  stroke-width: 5px;
+  stroke-width: 6px;
   stroke-linejoin: round;
   paint-order: stroke;
 }

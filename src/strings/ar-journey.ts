@@ -1,42 +1,36 @@
 /** In the order of `CITIES`. */
 export const cityNames: readonly string[] = [
-  'الـمدينة',
-  'مكّة',
   'البصرة',
+  'صنعاء',
+  'حلوان',
+  'دمياط',
   'الكوفة',
-  'بغداد',
-  'دمشق',
-  'القدس',
-  'الفسطاط',
-  'القيروان',
-  'قرطبة',
+  'الـمراغة',
 ]
 
-/** What each is known by, in the same order. */
-const cityLines: readonly string[] = [
-  'دار الـهجرة، ومسجد النبي ﷺ',
-  'أمّ القرىٰ، والبيت الـحرام',
-  'مدينة الـحسن البصري وابن سيرين',
-  'مدينة ابن مسعود رضي الله عنه وأصحابه',
-  'مدينة السلام، ومدينة الإمام أحمد',
-  'مدينة ابن عساكر صاحب التاريخ',
-  'بيت الـمقدس، والـمسجد الأقصىٰ',
-  'أولىٰ مدن الإسلام بمصر، ومدينة الليث بن سعد',
-  'مدينة سُحنون صاحب الـمدوّنة',
-  'مدينة بَقيّ بن مَخلَد وابن عبد البرّ',
+/** The maqāmah of each, and what it tells; the first is the author's own city, where the road begins. */
+const cityLines: readonly (readonly [title: string, about: string])[] = [
+  ['مقامات الـحريري', 'من مدينته البصرة، مع الـحارث بن همّام.'],
+  ['الـمقامة الصنعانية', 'واعظ يبكي الناس بسجعه.'],
+  ['الـمقامة الـحُلوانية', 'طلب الأدب، وامتـحان الشعراء.'],
+  ['الـمقامة الدمياطية', 'سفر بالليل، وحديث في حقّ الصاحب.'],
+  ['الـمقامة الكوفية', 'سمر، وضيف يطرق الباب.'],
+  ['الـمقامة الـمراغية', 'رسالة كلمة منها بلا نقط، وكلمة منقوطة.'],
 ]
 
 export const journey = {
   map: 'خريطة الرحلة',
-  about: (city: number) => cityLines[city]!,
+  title: (city: number) => cityLines[city]![0],
+  about: (city: number) => cityLines[city]![1],
+  words: 'من ألفاظها',
   setOff: (next: number) => `إلـىٰ ${cityNames[next]}`,
   to: (next: number) => cityNames[next]!,
   water: 'الـماء',
   begins: 'اكتب السطر لتبدأ الـمسير',
   stopped: 'نفد الـماء',
-  stoppedHint: (city: number) => `مدينتك ${cityNames[city]} محفوظة لك، ومنها تكمل الرحلة.`,
+  stoppedHint: (city: number) => `بلغتَ ${cityNames[city]}، ومنها تكمل الرحلة.`,
   goOn: 'أكمل الرحلة',
-  finished: 'تمّت الرحلة',
-  finishedHint: 'من الـمدينة إلـىٰ قرطبة، سطرًا بعد سطر.',
+  finished: 'بلغتَ آخر الطريق',
+  finishedHint: 'ومدن أخرىٰ من الـمقامات آتية بإذن الله.',
   anew: 'رحلة جديدة',
 }

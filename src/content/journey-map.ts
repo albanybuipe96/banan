@@ -4,12 +4,12 @@
  */
 type Place = readonly [east: number, north: number]
 
-const WEST = -12
-const NORTH = 45
+const WEST = 22
+const NORTH = 41.5
 /** Pixels for a degree: fewer from east to west, as so far north the degrees are narrower. */
-const ACROSS = 8.6
-const DOWN = 10
-export const MAP_SIZE = { width: 585, height: 300 }
+const ACROSS = 11
+const DOWN = 12.8
+export const MAP_SIZE = { width: 418, height: 366 }
 
 export const onMap = (east: number, north: number): { x: number; y: number } => ({
   x: (east - WEST) * ACROSS,
@@ -17,11 +17,6 @@ export const onMap = (east: number, north: number): { x: number; y: number } => 
 })
 
 const SEAS: readonly (readonly Place[])[] = [
-  // the ocean in the west
-  // prettier-ignore
-  [[-14, 48], [-1.5, 46], [-1.2, 44], [-2, 43.4], [-8, 43.7], [-9.2, 43], [-8.8, 41], [-9.4, 38.7],
-    [-8.9, 37], [-6.4, 36.8], [-5.6, 36], [-5.9, 35.7], [-6.8, 34], [-9.2, 32.5], [-9.8, 31],
-    [-9.6, 30], [-11, 28.5], [-14, 27]],
   // the Mediterranean, along its north and back along its south
   // prettier-ignore
   [[-5.7, 36], [-4.4, 36.7], [-2.2, 36.8], [-0.7, 37.6], [0, 38.7], [-0.3, 39.5], [0.8, 40.8],
@@ -60,12 +55,6 @@ const SEAS: readonly (readonly Place[])[] = [
 ]
 
 const ISLANDS: readonly (readonly Place[])[] = [
-  // prettier-ignore
-  [[12.5, 38], [15.5, 38.2], [15.1, 36.7], [12.5, 37.5]],
-  // prettier-ignore
-  [[8.3, 41], [9.6, 41], [9.6, 39.2], [8.5, 39]],
-  // prettier-ignore
-  [[8.7, 42.5], [9.4, 43], [9.4, 41.6], [8.8, 41.6]],
   // prettier-ignore
   [[23.6, 35.5], [26.3, 35.2], [24.8, 34.9]],
   // prettier-ignore

@@ -1,15 +1,8 @@
-/** The cities of the journey, in the order they are reached: from al-Madīnah east, then west to Qurṭubah. */
-export type CityId =
-  | 'madinah'
-  | 'makkah'
-  | 'basrah'
-  | 'kufah'
-  | 'baghdad'
-  | 'dimashq'
-  | 'quds'
-  | 'fustat'
-  | 'qayrawan'
-  | 'qurtubah'
+/**
+ * The cities of the journey, in the order of al-Ḥarīrī's maqāmāt named after them, beginning from his own
+ * city. More are added at the end, as the book goes on: a saved score is a place in this list.
+ */
+export type CityId = 'basrah' | 'sanaa' | 'hulwan' | 'dimyat' | 'kufah' | 'maraghah'
 
 export interface City {
   id: CityId
@@ -21,16 +14,12 @@ export interface City {
 }
 
 export const CITIES: readonly City[] = [
-  { id: 'madinah', east: 39.6, north: 24.5, name: [-44, 2] },
-  { id: 'makkah', east: 39.8, north: 21.4, name: [-38, 14] },
-  { id: 'basrah', east: 47.8, north: 30.5, name: [14, 29] },
-  { id: 'kufah', east: 44.4, north: 32, name: [-38, 21] },
-  { id: 'baghdad', east: 44.4, north: 33.3, name: [14, -15] },
-  { id: 'dimashq', east: 36.3, north: 33.5, name: [-10, -15] },
-  { id: 'quds', east: 35.2, north: 31.8, name: [-41, -1] },
-  { id: 'fustat', east: 31.2, north: 30, name: [-36, 24] },
-  { id: 'qayrawan', east: 10.1, north: 35.7, name: [6, 28] },
-  { id: 'qurtubah', east: -4.8, north: 37.9, name: [0, -15] },
+  { id: 'basrah', east: 47.8, north: 30.5, name: [24, 40] },
+  { id: 'sanaa', east: 44.2, north: 15.4, name: [0, -24] },
+  { id: 'hulwan', east: 45.9, north: 34.5, name: [56, 4] },
+  { id: 'dimyat', east: 31.8, north: 31.4, name: [4, -22] },
+  { id: 'kufah', east: 44.4, north: 32, name: [-58, 12] },
+  { id: 'maraghah', east: 46.2, north: 37.4, name: [0, -22] },
 ]
 
 export const LAST_CITY = CITIES.length - 1

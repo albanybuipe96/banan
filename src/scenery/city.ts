@@ -79,22 +79,24 @@ const DRAW: Readonly<Record<Landmark['kind'], Draw>> = {
     brush.fillStyle = lit(brush, x, wide, look.dome, look.domeShade)
     domeOn(brush, x, -size * 0.87, wide * 0.5)
   },
-  /** Three towers, one on another, each smaller. */
-  stepped(brush, { x, size }, { look }) {
-    let foot = 0
-    for (const [wide, tall] of [
-      [0.38, 0.52],
-      [0.27, 0.2],
-      [0.17, 0.14],
-    ] as const) {
-      brush.fillStyle = lit(brush, x, size * wide, look.wall, look.shade)
-      block(brush, x, foot, size * wide, size * tall)
-      foot -= size * tall
-      teeth(brush, x, foot, size * wide, size * 0.035)
+  /** A tall house of many floors, with white bands and white around its windows. */
+  tower(brush, { x, size }, { look }) {
+    const wide = 0.22
+    brush.fillStyle = lit(brush, x, wide, look.wall, look.shade)
+    block(brush, x, 0, wide, size)
+    teeth(brush, x, -size, wide, 0.02)
+    for (let floor = 0.26; floor < size - 0.06; floor += 0.13) {
+      brush.fillStyle = look.dome
+      block(brush, x, -floor + 0.035, wide, 0.009)
+      for (const side of [-0.055, 0.055]) {
+        brush.fillStyle = look.dome
+        pointedArch(brush, x + side, -floor, 0.056, 0.082)
+        brush.fill()
+        brush.fillStyle = look.window
+        pointedArch(brush, x + side, -floor, 0.03, 0.058)
+        brush.fill()
+      }
     }
-    domeOn(brush, x, foot, size * 0.13)
-    brush.fillStyle = look.window
-    for (const at of [0.16, 0.34, 0.58]) block(brush, x, -size * at, size * 0.03, size * 0.07)
   },
   /** A long hall of arches under a sloping roof. */
   hall(brush, { x, size, colour }, { look }) {

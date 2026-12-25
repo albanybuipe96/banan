@@ -19,7 +19,7 @@ export const games = {
     chain: 'Each word without a slip is a link, and a slip breaks the chain.',
     memory: 'You see the line for a moment, then type it from memory.',
     race: 'Race your own speed. Each time you win, it goes faster.',
-    journey: 'Go from city to city. Every line you type is a part of the road.',
+    journey: 'Travel the cities of al-Ḥarīrī’s maqāmāt. Every line of them is a part of the road.',
   },
   score: {
     rain: words,

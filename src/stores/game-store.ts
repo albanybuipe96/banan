@@ -4,15 +4,18 @@ import type { GameId } from '../../shared/learning'
 import { plain, useLearningStore } from './learning-store'
 import { useProgressStore } from './progress-store'
 import { useTextsStore } from './texts-store'
+import { MAQAMAT } from '@/content/maqamat'
 import { TEXTS_BY_LESSON } from '@/content/texts/texts-by-lesson'
 import { WORDS_BY_LESSON } from '@/content/words/words-by-lesson'
 import { seededRandom } from '@/domain/drills/random'
 import { CHAIN, type Chain } from '@/domain/games/chain'
+import { CITIES } from '@/domain/games/cities'
 import { isOver, type GameBase, type GameRules } from '@/domain/games/game'
 import { JOURNEY, setOff, type Journey } from '@/domain/games/journey'
 import { MEMORY, type Memory } from '@/domain/games/memory'
 import { RACE, type Race } from '@/domain/games/race'
 import { letGo, RAIN, type Rain } from '@/domain/games/rain'
+import { roadLines } from '@/domain/games/road-lines'
 import {
   countWords,
   FEWEST_WORDS,
@@ -61,6 +64,15 @@ function wordSources(random: () => number): WordSources {
   }
 }
 
+/** On the road to a city, the maqāmah named after it. */
+const roadFrom = (city: number) => {
+  const texts = MAQAMAT[CITIES[city + 1]!.id] ?? []
+  return roadLines(
+    texts.map(({ text }) => text),
+    keysLearnedBy(lessonKnown()),
+  )
+}
+
 export const useGameStore = defineStore('game', {
   state: () => ({
     id: null as GameId | null,
@@ -107,7 +119,7 @@ export const useGameStore = defineStore('game', {
       this.wrongCode = null
       const from = cityReached(data.scores, learnerId)
       this.game = RULES[id].start({
-        ...{ words, line: lineSource(sources, words), pace, random, from },
+        ...{ words, line: lineSource(sources, words), pace, random, from, road: roadFrom },
       })
     },
 

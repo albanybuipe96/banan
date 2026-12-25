@@ -14,6 +14,7 @@ export interface RoadLand {
   /** How high and how sharp the mountains are. */
   height: number
   hasSnow: boolean
+  isCrescent: boolean
   /** A river between the mountains and the road. */
   water: Slope | null
   trees: 'palm' | 'cypress' | 'olive'
@@ -28,34 +29,13 @@ const land = (
   rest: Partial<RoadLand> & Pick<RoadLand, 'trees' | 'leaves'>,
 ): RoadLand => ({
   ...{ hour, far, middle, near, front },
-  ...{ height: 1, hasSnow: false, water: null, count: 6 },
+  ...{ height: 1, hasSnow: false, isCrescent: false, water: null, count: 6 },
   ...rest,
 })
 const waterAt = (hour: HourId) => ({ water: HOURS[hour].water })
 
 export const ROAD_LANDS: Readonly<Record<CityId, RoadLand>> = {
-  // black stone and palm groves
-  madinah: land(
-    'dawn',
-    [
-      ['#8d86a4', '#d9bcc0'],
-      ['#6f6480', '#c0a3a2'],
-      ['#b78f74', '#8a6a5c'],
-      ['#6d5148', '#3b2b30'],
-    ],
-    { trees: 'palm', count: 13, leaves: '#3f5a48', height: 0.9 },
-  ),
-  // bare mountains close on every side
-  makkah: land(
-    'dusk',
-    [
-      ['#74466e', '#c9777a'],
-      ['#55325c', '#93566a'],
-      ['#5a3450', '#3d2342'],
-      ['#331c38', '#170d20'],
-    ],
-    { trees: 'palm', count: 2, leaves: '#2a1732', height: 1.9 },
-  ),
+  // palms by the water
   basrah: land(
     'day',
     [
@@ -66,17 +46,41 @@ export const ROAD_LANDS: Readonly<Record<CityId, RoadLand>> = {
     ],
     { trees: 'palm', count: 15, leaves: '#285f44', height: 0.3, ...waterAt('day') },
   ),
-  kufah: land(
+  // high among bare mountains
+  sanaa: land(
+    'dawn',
+    [
+      ['#93839c', '#dcbcb8'],
+      ['#7d6a78', '#c8a598'],
+      ['#a98a68', '#7f6a50'],
+      ['#5f4f42', '#352a2a'],
+    ],
+    { trees: 'cypress', count: 7, leaves: '#4a5a40', height: 1.8 },
+  ),
+  // where the plain ends and the mountains begin
+  hulwan: land(
     'dusk',
     [
-      ['#80528a', '#d98a80'],
-      ['#6a4670', '#b8707a'],
-      ['#4d3254', '#362444'],
-      ['#291a38', '#120c1e'],
+      ['#74466e', '#c9777a'],
+      ['#55325c', '#93566a'],
+      ['#5a3450', '#3d2342'],
+      ['#331c38', '#170d20'],
     ],
-    { trees: 'palm', count: 9, leaves: '#1f1430', height: 0.3, ...waterAt('dusk') },
+    { trees: 'olive', count: 10, leaves: '#2a1732', height: 1.5 },
   ),
-  baghdad: land(
+  // the Nile meets the sea
+  dimyat: land(
+    'day',
+    [
+      ['#a9c8cc', '#d9e8dc'],
+      ['#9cc0a4', '#cfdcb4'],
+      ['#8fb070', '#6a9458'],
+      ['#4a7f58', '#22503e'],
+    ],
+    { trees: 'palm', count: 12, leaves: '#2e6a48', height: 0.2, ...waterAt('day') },
+  ),
+  // the night of the maqāmah: its moon like an amulet of silver
+  kufah: land(
     'night',
     [
       ['#2c4a72', '#4b7391'],
@@ -84,10 +88,17 @@ export const ROAD_LANDS: Readonly<Record<CityId, RoadLand>> = {
       ['#12304a', '#0c2238'],
       ['#0a1c2e', '#040c16'],
     ],
-    { trees: 'palm', count: 9, leaves: '#071624', height: 0.35, ...waterAt('night') },
+    {
+      trees: 'palm',
+      count: 9,
+      leaves: '#071624',
+      height: 0.35,
+      isCrescent: true,
+      ...waterAt('night'),
+    },
   ),
-  // a mountain over the orchards
-  dimashq: land(
+  // snow over the orchards
+  maraghah: land(
     'dawn',
     [
       ['#8c93b4', '#d7c2c8'],
@@ -96,45 +107,5 @@ export const ROAD_LANDS: Readonly<Record<CityId, RoadLand>> = {
       ['#2f6450', '#173b34'],
     ],
     { trees: 'cypress', count: 12, leaves: '#24543f', height: 1.7, hasSnow: true },
-  ),
-  quds: land(
-    'day',
-    [
-      ['#8fb0b8', '#cfdccb'],
-      ['#9db083', '#cbd0a0'],
-      ['#a9ab72', '#8a9560'],
-      ['#6b8250', '#37532f'],
-    ],
-    { trees: 'olive', count: 13, leaves: '#5c7a4a', height: 0.8 },
-  ),
-  fustat: land(
-    'dusk',
-    [
-      ['#99628a', '#e79a80'],
-      ['#7c4e6c', '#cc7f74'],
-      ['#54385a', '#3a2848'],
-      ['#2b1c3a', '#130c20'],
-    ],
-    { trees: 'palm', count: 12, leaves: '#201534', height: 0.35, ...waterAt('dusk') },
-  ),
-  qayrawan: land(
-    'day',
-    [
-      ['#b9c0b4', '#e2dcc0'],
-      ['#cdbb8a', '#e2d2a0'],
-      ['#d3b678', '#b8975c'],
-      ['#a07f4a', '#66502f'],
-    ],
-    { trees: 'olive', count: 5, leaves: '#6f7d48', height: 0.4 },
-  ),
-  qurtubah: land(
-    'dusk',
-    [
-      ['#6a5088', '#d68484'],
-      ['#4c4470', '#a0687e'],
-      ['#37405c', '#262f4a'],
-      ['#1d2440', '#0b0f20'],
-    ],
-    { trees: 'cypress', count: 12, leaves: '#151b34', height: 1.1, ...waterAt('dusk') },
   ),
 }

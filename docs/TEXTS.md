@@ -33,6 +33,26 @@ over.
 من نفس، «وأنظرو» ← وأنظر، «حجر» (the mouse's) ← جحر، «وبع ذلك» ← وبعد ذلك. تهذيب الأسماء: «يتميا» ←
 يتيما. صيد الخاطر: «ما يدون له أجره» ← ما يدوم. To be checked against a printed copy.
 
+## The maqāmāt in the journey
+
+`src/content/maqamat.ts`: thirty lines of al-Ḥarīrī (d. 516), six from each of five maqāmāt. Taken from
+مقامات الحريري (Shamela 26585), and every line looked up there again afterwards; the words' meanings are
+shortened from al-Sharīshī's شرح مقامات الحريري (Shamela 760), volume 1.
+
+| Maqāmah | Lines from page | Meanings from page |
+|---|---|---|
+| الصنعانية | 18, 19, 20 | 38, 39, 41, 45, 46 |
+| الحلوانية | 24, 27, 31 | 56, 57, 74 |
+| الدمياطية | 39, 40, 41, 46 | 111, 114, 115, 128 |
+| الكوفية | 47, 48, 49 | 134, 136, 137, 139 |
+| المراغية | 57, 59, 60, 61, 62 | 157, 160, 162, 165, 167 |
+
+- Words that only join a line to the one before are left off at its beginning («لمّا اقتعدت» ← اقتعدت).
+- «وأسكنتَ الدارَ بانيَها» follows al-Sharīshī; the other copy has «ثانيَها», a slip. Its «دُمياط» is written
+  دِمياط, and «الى» إلى.
+- The meanings of اللجين and الأديم go a little beyond the commentary, which explains the picture and not
+  the word alone. The English is ours. All await the maintainer's review.
+
 ## The learner's own texts
 
 «نصوصي» in the bar: any text the learner pastes. It is saved as it was pasted, and what is typed is

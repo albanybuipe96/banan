@@ -7,6 +7,7 @@ import { CITIES } from '@/domain/games/cities'
 import { wayGone, type Journey } from '@/domain/games/journey'
 import { paintCity } from './city'
 import { CITY_PLANS } from './city-plans'
+import { smoothNoise } from './noise'
 import {
   fillDown,
   glow,
@@ -68,7 +69,7 @@ const TREES = {
     paintOlive(brush, x, y, tall * 0.62, colour),
 }
 
-function paintSky(brush: Brush, size: Size, { hour }: RoadLand) {
+function paintSky(brush: Brush, size: Size, { hour, isCrescent }: RoadLand) {
   const { sky, stars, disc } = HOURS[hour]
   fillDown(brush, size, sky)
   paintStars(brush, { width: size.width, height: size.height * 0.5 }, stars, 71)
@@ -78,7 +79,16 @@ function paintSky(brush: Brush, size: Size, { hour }: RoadLand) {
   glow(brush, x, y, radius * 9, disc.light, 'rgb(255 255 255 / 0%)')
   brush.fillStyle = disc.colour
   brush.beginPath()
-  brush.arc(x, y, radius, 0, Math.PI * 2)
+  if (isCrescent) {
+    brush.arc(x, y, radius, -Math.PI * 0.62, Math.PI * 0.62)
+    // back along a flatter curve, which leaves a crescent
+    brush.quadraticCurveTo(
+      x + radius * 0.72,
+      y,
+      x + radius * Math.cos(Math.PI * 0.62),
+      y - radius * Math.sin(Math.PI * 0.62),
+    )
+  } else brush.arc(x, y, radius, 0, Math.PI * 2)
   brush.fill()
 }
 
@@ -94,11 +104,11 @@ function paintMountains(brush: Brush, size: Size, land: RoadLand) {
   if (!land.hasSnow) return
   brush.save()
   brush.globalCompositeOperation = 'source-atop'
-  const random = seededRandom(5)
+  const edge = smoothNoise(5, 40, 2)
   const level = size.height * (0.47 - rise * 0.75)
   brush.fillStyle = 'rgb(255 250 250 / 82%)'
   for (let x = 0; x < size.width; x += 3) {
-    const deep = level - line(x) + (random() - 0.5) * size.height * 0.012
+    const deep = level - line(x) + (edge(x / size.width) - 0.5) * size.height * 0.05
     if (deep > 0) brush.fillRect(x, line(x), 3.5, deep * 0.8)
   }
   brush.restore()
@@ -204,7 +214,7 @@ export class Road implements Scene<Journey> {
       this.way = wayGone(game)
     }
     const way = towards(this.way, wayGone(game), ms, 500)
-    const characters = 4 * Math.max(game.line.length, 30)
+    const characters = 6 * Math.max(game.line.length, 30)
     this.road += Math.max(way - this.way, 0) * characters * STRIDE
     this.way = way
     this.fade = Math.max(this.fade - ms, 0)

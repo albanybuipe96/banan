@@ -1,41 +1,35 @@
 /** In the order of `CITIES`. */
 export const cityNames: readonly string[] = [
-  'al-Madīnah',
-  'Makkah',
   'al-Baṣrah',
+  'Ṣanʿāʾ',
+  'Ḥulwān',
+  'Dimyāṭ',
   'al-Kūfah',
-  'Baghdad',
-  'Damascus',
-  'al-Quds',
-  'al-Fusṭāṭ',
-  'al-Qayrawān',
-  'Qurṭubah',
+  'al-Marāghah',
 ]
 
-const cityLines: readonly string[] = [
-  'The home of the Hijrah, and the mosque of the Prophet ﷺ',
-  'Umm al-Qurā, and the Sacred House',
-  'City of al-Ḥasan al-Baṣrī and Ibn Sīrīn',
-  'City of Ibn Masʿūd, may Allah be pleased with him, and his companions',
-  'The City of Peace, and the city of Imām Aḥmad',
-  'City of Ibn ʿAsākir, author of the History',
-  'Bayt al-Maqdis, and al-Masjid al-Aqṣā',
-  'The first Muslim city in Egypt, and the city of al-Layth ibn Saʿd',
-  'City of Saḥnūn, author of the Mudawwanah',
-  'City of Baqī ibn Makhlad and Ibn ʿAbd al-Barr',
+const cityLines: readonly (readonly [title: string, about: string])[] = [
+  ['Maqāmāt al-Ḥarīrī', 'From al-Baṣrah, his city, with al-Ḥārith ibn Hammām.'],
+  ['The Maqāmah of Ṣanʿāʾ', 'A preacher moves the people to tears.'],
+  ['The Maqāmah of Ḥulwān', 'The search for adab, and poets put to the test.'],
+  ['The Maqāmah of Dimyāṭ', 'Travel by night, and what a friend is owed.'],
+  ['The Maqāmah of al-Kūfah', 'Talk in the night, and a guest at the door.'],
+  ['The Maqāmah of al-Marāghah', 'A letter: one word without dots, the next all dotted.'],
 ]
 
 export const journey = {
   map: 'Map of the journey',
-  about: (city: number) => cityLines[city]!,
+  title: (city: number) => cityLines[city]![0],
+  about: (city: number) => cityLines[city]![1],
+  words: 'Some of its words',
   setOff: (next: number) => `On to ${cityNames[next]}`,
   to: (next: number) => cityNames[next]!,
   water: 'Water',
   begins: 'Type the line to set off',
   stopped: 'The water has run out',
-  stoppedHint: (city: number) => `${cityNames[city]} is kept for you, and you go on from there.`,
+  stoppedHint: (city: number) => `You reached ${cityNames[city]}, and go on from there.`,
   goOn: 'Go on',
-  finished: 'Journey complete',
-  finishedHint: 'From al-Madīnah to Qurṭubah, line by line.',
+  finished: 'Road’s end',
+  finishedHint: 'More cities are to come, in shāʾ Allāh.',
   anew: 'A new journey',
 }

@@ -9,7 +9,7 @@ goes on from day to day and has an end:
 | السلسلة (`chain`) | types words without a slip, and in time | a slip, or time running out | the longest chain |
 | الـحفظ (`memory`) | types a line that was seen for a moment | a second wrong key in a line | words remembered |
 | السباق (`race`) | races a line against a pace | the other arriving first | the fastest speed beaten |
-| الرحلة (`journey`) | types lines along a road from city to city | the water running out | the city reached |
+| الرحلة (`journey`) | types al-Ḥarīrī's maqāmāt along a road from city to city | the water running out | the city reached |
 
 ## How they are made
 
@@ -29,15 +29,23 @@ minutes, which a test checks.
 
 ## The journey
 
-- **The way** (`domain/games/cities.ts`): al-Madīnah, Makkah, al-Baṣrah, al-Kūfah, Baghdad, Damascus,
-  al-Quds, al-Fusṭāṭ, al-Qayrawān, Qurṭubah. Never change their order: a saved score is a place in it.
-- **A road** is four lines; they are longer, and the water less, the further one is. The water is for one
-  line and runs from the first key on. A slip spills some. Without water a life is lost, but not the
-  place in the line; a city gives a life back.
+Built around the maqāmāt of al-Ḥarīrī (the maintainer's idea), whose places and words it follows.
+
+- **The way** (`domain/games/cities.ts`): al-Baṣrah, the author's city, then in the book's order Ṣanʿāʾ,
+  Ḥulwān, Dimyāṭ, al-Kūfah and al-Marāghah. **More are added at the end**, as the book goes on (next:
+  البرقعيدية، المعرية، الإسكندرية). Never change their order: a saved score is a place in it.
+- **A road** is six lines of the maqāmah of the city ahead (`content/maqamat.ts`), typed bare, with
+  their vowels underneath and one word explained; in the city, all six words are gathered. A learner who
+  doesn't know every letter in them yet types words of the lessons instead (`road-lines.ts`).
+- **The water** is for one line and runs from the first key on, a little less in each city. A slip
+  spills some. Without water a life is lost, but not the place in the line; a city gives a life back.
 - **A city** is kept as a score the moment it is reached (`game-store.ts`), so nothing is lost by
-  leaving. The next journey begins from the last one (`cityReached`), and from al-Madīnah after the end.
+  leaving. The next journey begins from the last one (`cityReached`), and from al-Baṣrah after the end;
+  when cities are added, one who had reached the end goes on to them.
 - **The map** (`content/journey-map.ts`) is drawn from degrees east and north, without borders.
-- What each city is known by is in `strings/ar-journey.ts`, for the maintainer to correct.
+
+**To add a city:** its place in `CITIES`, its lines in `MAQAMAT`, its names in `strings/*-journey.ts`, its
+look in `city-plans.ts` and its land in `road-lands.ts`; TypeScript and the tests ask for each.
 
 ## The words
 

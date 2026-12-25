@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { MAQAMAT } from '@/content/maqamat'
 import { MAP_SIZE, onMap, RIVER_PATH, SEA_PATH } from '@/content/journey-map'
 import { seededRandom } from '@/domain/drills/random'
 import { CITIES, LAST_CITY } from '@/domain/games/cities'
 import { isOver, type GameSetup } from '@/domain/games/game'
 import { JOURNEY, LINES_TO_A_CITY, setOff, wayGone, type Journey } from '@/domain/games/journey'
+import { roadLines } from '@/domain/games/road-lines'
 import { cityReached } from '@/domain/learners/games'
 import { ar } from '@/strings/ar'
 import { en } from '@/strings/en'
@@ -38,7 +40,7 @@ describe('the journey', () => {
       going = typeLine(going)
       ways.push(wayGone(going))
     }
-    expect(ways).toEqual([0, 0.25, 0.5, 0.75, 1])
+    expect(ways).toEqual([0, 1, 2, 3, 4, 5, 6].map((line) => line / LINES_TO_A_CITY))
     expect(going).toMatchObject({ phase: 'resting', city: 1, score: 1 })
     expect(isOver(going)).toBe(false)
   })
@@ -72,6 +74,14 @@ describe('the journey', () => {
     expect(setOff(end)).toEqual(end)
   })
 
+  it('has the lines of the maqāmah ahead, where there are any', () => {
+    const road = (city: number) => (city === 0 ? [{ typed: 'تين', index: 3 }] : [])
+    const going = setOff(JOURNEY.start(setup({ road })))
+    expect(going).toMatchObject({ line: 'تين', saying: 3 })
+    expect(typeLine(going)).toMatchObject({ line: 'باب باب باب باب', saying: null })
+    expect(setOff(JOURNEY.start(setup({ road, from: 1 }))).saying).toBeNull()
+  })
+
   it('can be finished at one’s usual pace, and not at a third of it', () => {
     const play = (pace: number) => {
       let going = JOURNEY.start(setup())
@@ -95,6 +105,45 @@ describe('the journey', () => {
     expect(cityReached([score(1), score(2), score(5, 'b')], 'a')).toBe(2)
     expect(cityReached([score(LAST_CITY)], 'a')).toBe(0)
     expect(cityReached([score(LAST_CITY), score(1)], 'a')).toBe(1)
+  })
+})
+
+describe('the maqāmāt', () => {
+  const EVERY_LETTER = [...'ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي']
+  const texts = (id: keyof typeof MAQAMAT) => MAQAMAT[id]!.map(({ text }) => text)
+
+  it('give each city but the first its road, one word of every line explained', () => {
+    for (const { id } of CITIES.slice(1)) {
+      const lines = MAQAMAT[id]!
+      expect(lines, id).toHaveLength(LINES_TO_A_CITY)
+      for (const { word, meaning } of lines) {
+        expect(word && meaning.ar && meaning.en, id).toBeTruthy()
+        expect(meaning.en).not.toMatch(/[\u0621-\u064a]/)
+      }
+    }
+  })
+
+  it('are typed bare, letters and single spaces, and short enough for a line', () => {
+    for (const { id } of CITIES.slice(1)) {
+      for (const { typed } of roadLines(texts(id), EVERY_LETTER)) {
+        expect(typed).toMatch(/^[\u0621-\u063a\u0641-\u064a]+( [\u0621-\u063a\u0641-\u064a]+)*$/)
+        expect(typed.length).toBeLessThanOrEqual(60)
+      }
+    }
+  })
+
+  it('wait until every letter in them is learned', () => {
+    expect(roadLines(texts('kufah'), EVERY_LETTER)).toHaveLength(LINES_TO_A_CITY)
+    const withoutOne = EVERY_LETTER.filter((letter) => letter !== 'ض')
+    expect(roadLines(texts('kufah'), withoutOne)).toEqual([])
+  })
+
+  it('end with words without dots and words all dotted, in turn', () => {
+    const words = roadLines(texts('maraghah'), EVERY_LETTER).at(-1)!.typed.split(' ')
+    const dotted = (word: string) => [...word].map((one) => 'بتثجخذزشضظغفقني'.includes(one))
+    for (const [index, word] of words.entries()) {
+      expect(new Set(dotted(word)), word).toEqual(new Set([index % 2 === 1]))
+    }
   })
 })
 

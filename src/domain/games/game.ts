@@ -11,6 +11,13 @@ export const GAMES: readonly GameId[] = ['rain', 'chain', 'memory', 'race', 'jou
 
 export const LIVES = 3
 
+export interface RoadLine {
+  /** As it is typed: letters and spaces. */
+  typed: string
+  /** Its place among the lines of its road. */
+  index: number
+}
+
 export interface GameSetup {
   /** Words in the order they come, enough for any game; they get longer. */
   words: readonly string[]
@@ -21,6 +28,8 @@ export interface GameSetup {
   random: () => number
   /** The city that the journey goes on from. */
   from?: number
+  /** What is typed on the road from a city to the next; empty where its letters aren't all learned. */
+  road?: (city: number) => readonly RoadLine[]
 }
 
 export interface GameBase {
