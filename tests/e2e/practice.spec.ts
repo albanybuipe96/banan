@@ -80,7 +80,13 @@ test('colouring letters does not break their joins', async ({ page }) => {
 test('the hand reaches for the key, and the key goes down with the real one', async ({ page }) => {
   await openPart(page, 1, 0)
   await expect(page.locator('.active-finger')).toHaveAttribute('data-finger', 'left index')
-  await expect(page.locator('.hand .nail')).toHaveCount(10)
+  // both pictures are really there, and the letters are seen through them
+  const widths = await page
+    .locator('.hand')
+    .evaluateAll((hands) => hands.map((hand) => (hand as HTMLImageElement).naturalWidth))
+  expect(widths).toEqual([936, 936])
+  const opacity = await page.locator('.hands').evaluate((hands) => getComputedStyle(hands).opacity)
+  expect(Number(opacity)).toBeLessThan(0.35)
   await page.keyboard.down('KeyF')
   await expect(page.locator('[data-code="KeyF"]')).toHaveClass(/pressed/)
   await page.keyboard.up('KeyF')

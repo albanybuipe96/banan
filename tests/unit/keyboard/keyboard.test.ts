@@ -1,9 +1,9 @@
+import { readdirSync } from 'node:fs'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
-import { fingerPath, handPath, jointsOf, tendonPaths } from '@/domain/keyboard/hand-shape'
-import { handsFor } from '@/domain/keyboard/hands'
+import { handsFor, pictureName } from '@/domain/keyboard/hands'
 import { KEY_CENTRES, KEY_ROWS, latinOf, ROW_WIDTH } from '@/domain/keyboard/key-rows'
 import { KEY_PLACES } from '@/domain/layouts/key-places'
 import { LAYOUTS } from '@/domain/layouts/layouts'
@@ -30,80 +30,28 @@ describe.each(both)('the whole keyboard: %s', (id) => {
 })
 
 describe('the hands', () => {
-  const activeOf = (next: KeyPress | null) =>
-    handsFor('mac', next)
-      .filter((pose) => pose.isActive)
-      .map((pose) => `${pose.hand} ${pose.finger}`)
+  const both = (next: KeyPress | null) =>
+    handsFor(next).map((pose) => `${pictureName(pose)} ${pose.finger}`)
 
   it('rest on the home row, and use one finger, or two with Shift', () => {
-    expect(activeOf(null)).toEqual([])
-    expect(activeOf(press('KeyH'))).toEqual(['right index'])
-    expect(activeOf(press('KeyD', true))).toEqual(['left middle', 'right little'])
-    expect(activeOf(press('KeyM', true))).toEqual(['left little', 'right index'])
-    expect(activeOf(press('Space'))).toEqual(['right thumb'])
+    expect(both(null)).toEqual(['left-rest null', 'right-rest null'])
+    expect(both(press('KeyH'))).toEqual(['left-rest null', 'right-KeyH index'])
+    expect(both(press('KeyD', true))).toEqual(['left-KeyD middle', 'right-ShiftRight little'])
+    expect(both(press('KeyM', true))).toEqual(['left-ShiftLeft little', 'right-KeyM index'])
+    expect(both(press('Space'))).toEqual(['left-rest null', 'right-Space thumb'])
   })
 
-  it.each(both)('put the fingertip on the key to press, for every key: %s', (id) => {
-    for (const { code, hand, finger } of KEY_PLACES.filter((place) => place.finger !== 'thumb')) {
-      const pose = handsFor(id, press(code)).find(
-        (one) => one.hand === hand && one.finger === finger,
-      )!
-      const key = KEY_CENTRES[id].get(code)!
-      expect(pose.tip.x, code).toBeCloseTo(key.x)
-      expect(Math.abs(pose.tip.y - key.y), code).toBeLessThan(0.5)
-      expect(pose.isActive, code).toBe(true)
-    }
+  it('have a picture for every press, and no picture that is never shown', () => {
+    const presses = KEY_PLACES.flatMap(({ code }) => [press(code), press(code, true)])
+    const needed = new Set([null, ...presses].flatMap((next) => handsFor(next).map(pictureName)))
+    const files = readdirSync('src/assets/hands').map((file) => file.replace('.webp', ''))
+    expect(files.sort()).toEqual([...needed].sort())
   })
 
-  it('have their joints in order, narrower towards the tip, and turned with the finger', () => {
-    for (const pose of handsFor('mac', press('KeyD', true))) {
-      const { tip, end, middle, knuckle } = jointsOf(pose)
-      const heights = [tip, end, middle, knuckle].map((joint) => joint.y)
-      expect(heights).toEqual([...heights].sort((a, b) => a - b))
-      expect(tip.size).toBeLessThan(middle.size)
-      expect(middle.size).toBeLessThan(knuckle.size)
-      expect(tip).toMatchObject(pose.tip)
-    }
-    const little = handsFor('mac', press('KeyD', true)).find(
-      (pose) => pose.hand === 'right' && pose.finger === 'little',
-    )!
-    expect(jointsOf(little).middle.turn).toBeGreaterThan(30)
-  })
-
-  it.each(both)('move with a far reach, so that no finger stretches: %s', (id) => {
-    const lengths = (next: KeyPress | null) =>
-      handsFor(id, next).map(({ tip, knuckle }) => Math.hypot(tip.x - knuckle.x, tip.y - knuckle.y))
-    const rest = lengths(null)
-    for (const { code } of KEY_PLACES) {
-      for (const shift of [false, true]) {
-        lengths(press(code, shift)).forEach((length, i) => {
-          expect(length / rest[i]!, code).toBeLessThan(1.45)
-          expect(length / rest[i]!, code).toBeGreaterThan(0.6)
-        })
-      }
-    }
-  })
-
-  it('are each one line, the right hand the mirror of the left', () => {
-    const numbers = (path: string) => path.match(/-?[\d.]+/g)!.map(Number)
-    const poses = handsFor('mac', null)
-    const [left, right] = [handPath(poses.slice(0, 5)), handPath(poses.slice(5))]
-    expect(left.match(/M/g)).toHaveLength(1)
-    const mirrored = numbers(right).map((value, i) => (i % 2 ? value : 1350 - value))
-    numbers(left).forEach((value, i) => expect(value).toBeCloseTo(mirrored[i]!, 0))
-  })
-
-  it('can be drawn for every press', () => {
-    for (const { code } of KEY_PLACES) {
-      for (const shift of [false, true]) {
-        const poses = handsFor('windows', press(code, shift))
-        const paths = [poses.slice(0, 5), poses.slice(5)].flatMap((hand) => [
-          handPath(hand),
-          ...tendonPaths(hand),
-          ...hand.map(fingerPath),
-        ])
-        expect(paths.join(''), code).not.toMatch(/NaN|Infinity/)
-      }
+  it('fit both keyboards: each key they reach is in the same place on each', () => {
+    for (const code of [...KEY_PLACES.map((place) => place.code), 'ShiftLeft', 'ShiftRight']) {
+      if (code === 'Space') continue
+      expect(KEY_CENTRES.windows.get(code), code).toEqual(KEY_CENTRES.mac.get(code))
     }
   })
 })

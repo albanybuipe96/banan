@@ -65,5 +65,6 @@ isnaadinstitute.org).
 | Folders, the two halves, the desktop app | `docs/ARCHITECTURE.md` |
 | Layouts, typing sessions, accuracy, speed, mastery, drills | `docs/TYPING.md` |
 | The practice screen, and replacing its keyboard | `docs/PRACTICE.md` |
+| The typing hands and rendering their pictures | `docs/HANDS.md` |
 | Learners and saving: SQLite, the browser, safety copies | `docs/SAVING.md` |
 | The look, the bar and the side panel | `docs/INTERFACE.md` |
