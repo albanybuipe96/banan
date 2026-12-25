@@ -1,0 +1,114 @@
+/* What is made of glass, and what sits on it. */
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+.glass-page,
+.chapter,
+.keyboard {
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+}
+.glass-page {
+  width: min(1080px, 100% - 48px);
+  padding: 18px 48px;
+  text-align: center;
+}
+
+/* a page's own buttons, in a row */
+.page-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.page-actions button,
+.next-step button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 26px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: 99px;
+  font-weight: 500;
+}
+.page-actions button:hover,
+.next-step button:hover {
+  background: #fff;
+}
+.page-actions .primary,
+.next-step .primary {
+  background: var(--green);
+  border-color: transparent;
+  color: var(--on-green);
+  box-shadow: 0 10px 24px -10px rgb(18 61 48 / 70%);
+}
+.page-actions .primary:hover,
+.next-step .primary:hover {
+  background: var(--green-soft);
+}
+.page-actions .danger {
+  color: var(--slip);
+}
+.page-actions .danger:hover {
+  background: var(--slip-wash);
+}
+.page-actions button:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* forward is to the left here */
+.primary .app-icon {
+  transform: scaleX(-1);
+}
+
+/* how much of the path is mastered */
+progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  appearance: none;
+  background: rgb(18 61 48 / 12%);
+  border: 0;
+  border-radius: 99px;
+}
+progress::-webkit-progress-bar {
+  background: none;
+}
+progress::-webkit-progress-value {
+  background: var(--gold);
+  border-radius: 99px;
+}
+progress::-moz-progress-bar {
+  background: var(--gold);
+  border-radius: 99px;
+}
+
+/* For those who ask their computer for less transparency, and browsers without blur: frosted
+   glass becomes plain paper. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: #f7faf7;
+    --glass-strong: #fff;
+    --glass-tile: #fff;
+    --glass-blur: none;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --glass: rgb(247 250 247 / 92%);
+    --glass-strong: #fff;
+  }
+}

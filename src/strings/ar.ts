@@ -4,12 +4,14 @@
  */
 import { common } from './ar-common'
 import { learners } from './ar-learners'
+import { panels } from './ar-panels'
 import { path } from './ar-path'
 import { practice, result } from './ar-practice'
 
 export const t = {
   common,
   learners,
+  panels,
   path,
   practice,
   result,

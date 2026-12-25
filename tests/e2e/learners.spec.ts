@@ -31,6 +31,7 @@ test('mastering a part opens the next one only', async ({ page }) => {
 test('several learners share the computer; removing one asks first', async ({ page }) => {
   await openAsLearner(page, ['1-keys'])
   await page.getByRole('button', { name: 'سعاد' }).click()
+  await page.getByRole('button', { name: 'تغيير الـمتعلّم' }).click()
   await page.getByRole('button', { name: 'متعلّم جديد' }).click()
   await page.getByLabel('الاسم').fill('Yusuf')
   await page.keyboard.press('Enter')

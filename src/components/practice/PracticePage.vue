@@ -5,7 +5,6 @@ import FingerTip from './FingerTip.vue'
 import PracticeStats from './PracticeStats.vue'
 import PracticeText from './PracticeText.vue'
 import StageRibbon from './StageRibbon.vue'
-import StarMark from '@/components/common/StarMark.vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
 import { keysLearnedBy, textKind, topicOf, type LessonPart } from '@/domain/path/lessons'
@@ -43,12 +42,8 @@ useTypingKeys((press, now) => {
 <template>
   <main class="practice-page">
     <StageRibbon :current="stage" />
-    <section class="framed-page">
-      <div class="ornament-line">
-        <StarMark :size="24" />
-        <h1>{{ heading }}</h1>
-        <StarMark :size="24" />
-      </div>
+    <section class="glass-page">
+      <h1>{{ heading }}</h1>
       <PracticeText
         v-if="practice.session"
         :session="practice.session"

@@ -5,6 +5,8 @@ import type { KeyPress } from '@/domain/layouts/types'
 /** @param onPress returns whether the key was used; if so, the browser leaves it alone. */
 export function useTypingKeys(onPress: (press: KeyPress, now: number) => boolean): void {
   const listen = (event: KeyboardEvent) => {
+    // an open panel has the keyboard to itself
+    if (document.querySelector('dialog[open]')) return
     // shortcuts (⌘Q, Ctrl+R …) belong to the computer
     if (event.ctrlKey || event.metaKey) return
     const press = { code: event.code, shift: event.shiftKey, option: event.altKey }

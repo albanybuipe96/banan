@@ -1,40 +1,99 @@
+/* The bar: dark green glass, in place while the page scrolls under it. */
 .app-header {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 74px;
-  padding: 8px 36px;
-  background: var(--green);
+  gap: 12px;
+  width: min(1180px, 100% - 48px);
+  min-height: 60px;
+  margin: 12px auto 0;
+  padding: 6px 20px 6px 8px;
+  background: rgb(18 61 48 / 80%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 99px;
+  box-shadow: 0 16px 40px -16px rgb(18 61 48 / 60%);
   color: var(--on-green);
-  border-bottom: 3px solid var(--gold);
+  backdrop-filter: blur(20px) saturate(1.5);
 }
 .app-name {
-  font-size: 2.05rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font: 700 1.8rem/1.2 var(--font-letters);
 }
 .app-name-latin {
-  font: 600 1.3rem var(--font-latin-display);
+  font: 600 1.1rem var(--font-latin-display);
   letter-spacing: 0.12em;
-  color: #e2c98f;
+  color: #ecd6a2;
 }
+
 .app-header-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-inline-start: auto;
 }
-.header-button {
-  padding: 2px 16px;
+.header-group {
+  display: flex;
+  gap: 2px;
+  padding-inline-end: 8px;
+  border-inline-end: 1px solid rgb(255 255 255 / 20%);
+}
+.app-header button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
   background: none;
-  border: 1px solid rgb(184 149 74 / 55%);
-  border-radius: var(--radius);
-  color: var(--on-green);
+  border: 0;
+  border-radius: 99px;
 }
-.header-button:hover {
-  background: var(--green-soft);
+.app-header button:hover,
+.app-header button[aria-expanded='true'] {
+  background: rgb(255 255 255 / 16%);
 }
+.header-icon {
+  position: relative;
+  width: 44px;
+}
+.app-header .header-back {
+  padding: 0 18px;
+  background: rgb(255 255 255 / 12%);
+}
+.app-header .header-account {
+  max-width: 220px;
+  padding: 0 14px;
+}
+.header-account bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* an icon's name, under it, while it is pointed at or focused */
+.header-hint {
+  position: absolute;
+  top: calc(100% + 10px);
+  padding: 2px 12px;
+  background: var(--green);
+  border-radius: 99px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.header-icon:hover .header-hint,
+.header-icon:focus-visible .header-hint {
+  opacity: 1;
+}
+
 .not-saved {
-  padding: 8px 36px;
+  width: min(1180px, 100% - 48px);
+  margin: 12px auto 0;
+  padding: 8px 24px;
   background: var(--slip-wash);
-  border-bottom: 1px solid var(--slip);
+  border: 1px solid var(--slip);
+  border-radius: var(--radius-tile);
   color: var(--slip);
   text-align: center;
 }

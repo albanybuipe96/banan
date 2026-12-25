@@ -1,7 +1,6 @@
 <script setup lang="ts">
 // The end of a practice: how it went, what to watch, and what to do now.
 import { computed } from 'vue'
-import StarMark from '@/components/common/StarMark.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
 import { shownAlone } from '@/domain/arabic-marks'
 import type { LessonPart } from '@/domain/path/lessons'
@@ -60,12 +59,8 @@ useTypingKeys((press) => {
 
 <template>
   <main class="result-page">
-    <section class="framed-page">
-      <div class="ornament-line">
-        <StarMark :size="28" />
-        <h1>{{ title }}</h1>
-        <StarMark :size="28" />
-      </div>
+    <section class="glass-page">
+      <h1>{{ title }}</h1>
       <p class="result-advice">{{ advice }}</p>
       <dl class="practice-stats">
         <div>

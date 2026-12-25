@@ -17,3 +17,6 @@
   tashkīl as an optional branch.
 - Signs are called by their names under the keyboard.
 - The practice page fits its window at any size, keyboard and all.
+- A new look: frosted glass over large coloured stars, with a bar that stays in place.
+- Icons in the bar open a side panel: progress, texts, games, certificates, help, settings and the
+  learner. The parts still to come say so.

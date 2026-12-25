@@ -3,9 +3,6 @@
 .keyboard {
   --key: clamp(38px, min(5vw, 7vh), 70px);
   padding: 18px 24px;
-  background: var(--ivory-deep);
-  border: 1px solid var(--gold);
-  border-radius: 12px;
 }
 .key-row {
   display: flex;
@@ -39,12 +36,12 @@
   width: var(--key);
   height: calc(var(--key) * 0.88);
   padding-bottom: 6px;
-  background: var(--paper);
-  border: 1px solid #cbbfa5;
-  border-bottom: 4px solid var(--finger, #cbbfa5);
-  border-radius: 7px;
-  font-size: calc(var(--key) * 0.44);
-  line-height: 1;
+  background: rgb(255 255 255 / 82%);
+  border: 1px solid #fff;
+  border-bottom: 4px solid var(--finger, #b9c8c0);
+  border-radius: 11px;
+  box-shadow: 0 3px 8px -3px rgb(18 61 48 / 30%);
+  font: calc(var(--key) * 0.46) / 1 var(--font-letters);
 }
 .row-space .key {
   width: 400px;
@@ -53,7 +50,7 @@
 .shift {
   flex: 1;
   color: var(--ink-muted);
-  font: 500 0.95rem var(--font-latin);
+  font: 500 0.85rem var(--font-text);
   opacity: 0.6;
 }
 .shift-left {
@@ -79,8 +76,9 @@
   --finger: #1e5543;
 }
 .key.faded {
-  --finger: #cbbfa5;
-  opacity: 0.42;
+  --finger: #b9c8c0;
+  box-shadow: none;
+  opacity: 0.45;
 }
 .key.bump::after {
   content: '';
@@ -92,9 +90,11 @@
 }
 .key.next {
   background: var(--green);
-  border-color: var(--gold);
+  border-color: var(--green);
   color: var(--on-green);
-  box-shadow: 0 0 0 3px var(--gold);
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 10px 22px -6px rgb(18 61 48 / 60%);
 }
 .key.wrong {
   background: var(--slip-wash);
