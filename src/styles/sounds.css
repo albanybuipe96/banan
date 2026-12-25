@@ -81,7 +81,7 @@
   color: var(--ink-muted);
 }
 .track-remove:hover {
-  background: rgb(18 61 48 / 9%);
+  background: color-mix(in srgb, var(--shade) 9%, transparent);
   color: var(--slip);
 }
 .add-music {
@@ -97,7 +97,7 @@
   border-radius: var(--radius-tile);
 }
 .add-music:enabled:hover {
-  background: #fff;
+  background: var(--sheet);
 }
 .music-problem {
   margin-top: 10px;

@@ -43,6 +43,12 @@ Each lesson (`lessons.ts`) has a *keys* part and, from the second, a *words* par
 punctuation and digits). Attempts are saved under a lesson's number, so lessons are never renumbered. A lesson of whole texts has one part. A part is
 mastered when its marks are met twice (`mastery.ts`), which opens the next. What is mastered stays open.
 
+**Gentler or stricter marks** (`marksFor` in `mastery.ts`) are the learner's choice: gentle asks for five
+points less accuracy and 0.6 of the speed, strict for two points more and one and a half times the
+speed. Attempts are always judged by the marks chosen now, so when they are changed the place reached is
+saved in `Learner.startsAt`: nothing that was open closes. The placement test and the weak keys always
+go by the usual marks.
+
 ## The placement test (`domain/placement/`)
 
 For one who already types. A line for every few lessons, made of the lessons' own words with every

@@ -17,7 +17,7 @@
   display: inline-flex;
   gap: 4px;
   padding: 4px;
-  background: rgb(18 61 48 / 7%);
+  background: color-mix(in srgb, var(--shade) 7%, transparent);
   border-radius: 99px;
 }
 .choice-row button {
@@ -28,11 +28,11 @@
   font-size: 0.95rem;
 }
 .choice-row button:hover {
-  background: rgb(255 255 255 / 60%);
+  background: color-mix(in srgb, var(--sheet) 60%, transparent);
 }
 .choice-row button[aria-checked='true'] {
-  background: #fff;
-  box-shadow: 0 1px 3px rgb(18 61 48 / 22%);
+  background: var(--sheet);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow) 22%, transparent);
   font-weight: 600;
   color: var(--green);
 }
@@ -99,7 +99,7 @@
   padding-inline-start: 10%;
 }
 .chart-grid {
-  stroke: rgb(18 61 48 / 12%);
+  stroke: color-mix(in srgb, var(--shade) 12%, transparent);
 }
 .chart-tick {
   font: 12px var(--font-key-names);
@@ -119,7 +119,7 @@
   vertical-align: middle;
 }
 .chart-pointer {
-  stroke: rgb(18 61 48 / 35%);
+  stroke: color-mix(in srgb, var(--shade) 35%, transparent);
 }
 .chart-line {
   fill: none;
@@ -141,7 +141,7 @@
   width: fit-content;
   margin: 10px auto 8px;
   box-shadow:
-    inset 0 -2px 3px rgb(18 61 48 / 14%),
+    inset 0 -2px 3px color-mix(in srgb, var(--shadow) 14%, transparent),
     0 1px 0 #b7c2bc;
 }
 .key-map .keyboard .key.known::after {
@@ -196,7 +196,7 @@
 .key-levels i {
   width: 18px;
   height: 18px;
-  border: 1px solid rgb(18 61 48 / 25%);
+  border: 1px solid color-mix(in srgb, var(--shade) 25%, transparent);
   border-radius: 5px;
 }
 .key-levels i.level-0 {

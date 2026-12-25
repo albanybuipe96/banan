@@ -96,7 +96,7 @@ describe('the browser storage', () => {
     }))
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners: [before, ...others] }))
     const { learners } = await new BrowserStorage().load()
-    expect(learners.map((one) => one.startsAt)).toEqual([startsAt, 16, 35, 1, 1, 1])
+    expect(learners.map((one) => one.startsAt)).toEqual([startsAt, 16, 36, 1, 1, 1])
   })
 
   it('gives the stars where no other background, or an unknown one, was saved', async () => {
@@ -105,6 +105,19 @@ describe('the browser storage', () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners: [before, ...others] }))
     const { learners } = await new BrowserStorage().load()
     expect(learners.map((one) => one.background)).toEqual([background, 'night', 'stars'])
+  })
+
+  it('keeps each choice it knows, and gives the usual one for the others', async () => {
+    const { choices, ...before } = learner('l0')
+    const odd = { theme: 'night', textSize: 'huge', marks: 7, more: true }
+    const learners = [before, { ...learner('l1'), choices: odd }, { ...learner('l2'), choices: 5 }]
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners }))
+    const saved = await new BrowserStorage().load()
+    expect(saved.learners.map((one) => one.choices)).toEqual([
+      choices,
+      { ...choices, theme: 'night' },
+      choices,
+    ])
   })
 
   it('gives the usual sounds where none, or an unknown one, was saved', async () => {

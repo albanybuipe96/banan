@@ -8,6 +8,7 @@ import { WORDS_BY_LESSON } from '@/content/words/words-by-lesson'
 import { buildDrill } from '@/domain/drills/build-drill'
 import { seededRandom } from '@/domain/drills/random'
 import { textPractice, type Passage } from '@/domain/drills/text-practice'
+import { pageLengthFor } from '@/domain/text-size'
 import { charactersOf, pressFor } from '@/domain/layouts/layouts'
 import type { KeyPress } from '@/domain/layouts/types'
 import { isText, partId, PLACEMENT_PART, type LessonPart } from '@/domain/path/lessons'
@@ -68,6 +69,8 @@ function keepsMistakes({ kind }: LessonPart, line: number): boolean {
   return isText(kind) || (kind === 'placement' && PLACEMENT_STEPS[line]!.from >= FIRST_TEXT)
 }
 
+const pageLength = () => pageLengthFor(useLearningStore().choices.textSize)
+
 function linesOf(part: LessonPart, seed: number): Passage[] {
   const progress = useProgressStore()
   if (part.kind === 'placement') {
@@ -81,7 +84,7 @@ function linesOf(part: LessonPart, seed: number): Passage[] {
   }
   if (isText(part.kind)) {
     const done = progress.attempts[partId(part)]?.length ?? 0
-    return textPractice(part.kind, TEXTS_BY_LESSON[part.lesson]!, done)
+    return textPractice(part.kind, TEXTS_BY_LESSON[part.lesson]!, done, pageLength())
   }
   const material = { words: WORDS_BY_LESSON, weakKeys: progress.weakKeys }
   return buildDrill(part, material, seededRandom(seed)).map((text) => ({ text, source: '' }))

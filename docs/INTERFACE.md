@@ -85,5 +85,19 @@ speed and accuracy of each day, and the learner's keyboard with every key colour
 
 The sounds have a panel of their own: `docs/SOUNDS.md`.
 
-**Themes** are only a name in the settings so far (they take in the night look). They will be other
-values for the variables in `styles/base.css` and other colours for the backdrop's stars.
+## The learner's choices
+
+Theme, size of text and marks of mastery are kept together (`Learner.choices`, `CHOICES` in
+`shared/learning.ts`). To add one of this kind: its values there, and its place in `SettingsPanel.vue`.
+
+- **Themes** (`styles/themes.css`) change only the colours, by the variables of `base.css`:
+  `--green` is the theme's own colour whatever it is, `--shade` what faint fills are made of,
+  `--shadow` what shadows are made of, `--sheet` what things are written on. At night the last three
+  part ways. **Never write a colour in a stylesheet** where one of these will do, or the night theme
+  breaks there. The stars have their colours in `scenery/star-colours.ts`.
+- **The keyboard keeps its own colours** in every theme (the top of `keyboard.css`), and so do the scenes
+  of the games.
+- `tests/e2e/look.spec.ts` measures that what is written stands out enough (4.5 to 1) in every theme.
+- **The size of the texts** (`domain/text-size.ts`) is only for what is typed. Large letters make shorter
+  pages, so that everything still fits; in a very low window they grow less.
+- **The marks** are in `docs/TYPING.md`.

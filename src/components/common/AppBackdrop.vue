@@ -55,6 +55,14 @@ watch(hour, (now, last) => {
     show()
   }
 })
+watch(
+  () => learning.choices.theme,
+  (theme) => {
+    stars.wear(theme)
+    if (isStill) show()
+  },
+  { immediate: true },
+)
 watchEffect(() => {
   document.documentElement.dataset.light = hour.value && isDim(hour.value) ? 'dim' : 'bright'
 })

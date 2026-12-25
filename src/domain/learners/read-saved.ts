@@ -4,7 +4,9 @@
  */
 import {
   BACKGROUNDS,
+  CHOICES,
   DEFAULT_BACKGROUND,
+  DEFAULT_CHOICES,
   DEFAULT_FONTS,
   DEFAULT_KEYBOARD_LOOK,
   DEFAULT_SOUNDS,
@@ -77,13 +79,23 @@ function withSounds(learner: Learner): Learner {
 function withStart(learner: Learner): Learner {
   const { startsAt }: { startsAt?: unknown } = learner
   const isLesson = Number.isInteger(startsAt) && Number(startsAt) >= 1
-  return { ...learner, startsAt: isLesson ? Math.min(Number(startsAt), LAST_LESSON) : 1 }
+  return { ...learner, startsAt: isLesson ? Math.min(Number(startsAt), LAST_LESSON + 1) : 1 }
 }
 
 const withBackground = (learner: Learner): Learner => ({
   ...learner,
   background: BACKGROUNDS.includes(learner.background) ? learner.background : DEFAULT_BACKGROUND,
 })
+
+/** Each choice that this version knows; the usual one for the others. */
+function withChoices(learner: Learner): Learner {
+  const saved: Partial<Record<string, unknown>> = { ...learner.choices }
+  const known = Object.entries(CHOICES).filter(([name, all]) =>
+    (all as readonly unknown[]).includes(saved[name]),
+  )
+  const choices = Object.fromEntries(known.map(([name]) => [name, saved[name]]))
+  return { ...learner, choices: { ...DEFAULT_CHOICES, ...choices } }
+}
 
 const isAttempt = (value: Fields): boolean =>
   isText(value.part) && isText(value.at) && isCount(value.accuracy) && isCount(value.speed)
@@ -117,6 +129,7 @@ export function readSaved(value: unknown): LearningData {
     .map(withSounds)
     .map(withStart)
     .map(withBackground)
+    .map(withChoices)
   const isKnown = (id: unknown) => learners.some((learner) => learner.id === id)
   return {
     learners,

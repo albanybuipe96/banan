@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The learner's keyboard, each key coloured by how it goes, and the numbers of the one pointed at.
 import { computed, ref } from 'vue'
-import ChoiceRow from './ChoiceRow.vue'
+import ChoiceRow from '@/components/common/ChoiceRow.vue'
 import KeyCap from '@/components/keyboard/KeyCap.vue'
 import { shownAlone } from '@/domain/arabic-marks'
 import { KEY_ROWS } from '@/domain/keyboard/key-rows'

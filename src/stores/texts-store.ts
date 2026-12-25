@@ -13,6 +13,7 @@ import {
   wordsToType,
   type CanType,
 } from '@/domain/own-texts/text-to-type'
+import { pageLengthFor } from '@/domain/text-size'
 import { ownPart } from '@/domain/path/lessons'
 
 /** A book's chapter and more. Browsers keep only a few million characters for everything. */
@@ -38,7 +39,9 @@ export const useTextsStore = defineStore('texts', {
     sittingOf(): (id: string | undefined) => Sitting | null {
       return (id) => {
         const own = this.byId(id)
-        return own && sittingFrom(wordsToType(own.text, own.withMarks, this.canType), own.place)
+        if (!own) return null
+        const words = wordsToType(own.text, own.withMarks, this.canType)
+        return sittingFrom(words, own.place, pageLengthFor(useLearningStore().choices.textSize))
       }
     },
     isFinished: () => (text: OwnText) => text.place >= wordsOf(text.text).length,

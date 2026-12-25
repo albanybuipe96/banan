@@ -1,13 +1,12 @@
 <script setup lang="ts">
 // How far the learner has come: the path, speed and accuracy day by day, and every key.
 import { computed, ref } from 'vue'
-import ChoiceRow from '@/components/progress/ChoiceRow.vue'
+import ChoiceRow from '@/components/common/ChoiceRow.vue'
 import DayChart from '@/components/progress/DayChart.vue'
 import KeyMap from '@/components/progress/KeyMap.vue'
 import ProgressTables from '@/components/progress/ProgressTables.vue'
 import { shownAlone } from '@/domain/arabic-marks'
 import { localDay } from '@/domain/dates'
-import { MASTERY_MARKS } from '@/domain/path/mastery'
 import { practiceDays } from '@/domain/progress/by-day'
 import { accuracyTicks, span, speedTicks } from '@/domain/progress/chart'
 import { totalsSince } from '@/domain/progress/key-state'
@@ -41,7 +40,10 @@ const speeds = computed(() =>
 const valuesOf = (points: { value: number }[]) => points.map(({ value }) => value)
 /** Both charts have the same days across. */
 const across = computed(() => span(accuracies.value, today))
-const mastery = { value: MASTERY_MARKS.keys.accuracy, name: t.progress.masteryMark }
+const mastery = computed(() => ({
+  value: progress.terms.marks.keys.accuracy,
+  name: t.progress.masteryMark,
+}))
 
 function practiseWeakKeys() {
   practice.leave()

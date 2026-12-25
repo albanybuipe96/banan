@@ -6,7 +6,7 @@ import { useTypingKeys } from '@/composables/use-typing-keys'
 import { withArabicDigits } from '@/domain/arabic-digits'
 import { shownAlone } from '@/domain/arabic-marks'
 import type { LessonPart } from '@/domain/path/lessons'
-import { isPass, MASTERY_MARKS } from '@/domain/path/mastery'
+import { isPass } from '@/domain/path/mastery'
 import type { TypingResult } from '@/domain/typing/results'
 import { clockFace } from '@/domain/typing/stopwatch'
 import { usePracticeStore } from '@/stores/practice-store'
@@ -19,8 +19,8 @@ const props = defineProps<{ part: LessonPart; result: TypingResult }>()
 const practice = usePracticeStore()
 const progress = useProgressStore()
 
-const marks = computed(() => MASTERY_MARKS[props.part.kind])
-const passed = computed(() => isPass(props.part.kind, props.result))
+const marks = computed(() => progress.terms.marks[props.part.kind])
+const passed = computed(() => isPass(props.part.kind, props.result, progress.terms.marks))
 const texts = useTextsStore()
 /** Of a text of one's own, what is typed after this; null once it was typed to its end. */
 const restOfText = computed(() => {

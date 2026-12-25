@@ -23,6 +23,7 @@ export async function openAsLearner(
         fonts: { texts: 'amiri', interface: 'own' },
         sounds: { keys: 'soft', keysVolume: 70, music: true, musicVolume: 50 },
         background: 'stars',
+        choices: { theme: 'green', textSize: 'usual', marks: 'usual' },
         startsAt: 1,
         createdAt: at,
       },

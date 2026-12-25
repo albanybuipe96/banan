@@ -1,6 +1,6 @@
 /** How far the learner is: which parts are mastered and open, and which comes next. */
 import { defineStore } from 'pinia'
-import type { KeyTotals } from '../../shared/learning'
+import type { KeyTotals, Learner, MarksLevel } from '../../shared/learning'
 import { useLearningStore } from './learning-store'
 import { localDay } from '@/domain/dates'
 import { weakKeysOf } from '@/domain/drills/weak-keys'
@@ -14,12 +14,24 @@ import {
   TASHKEEL_PARTS,
   type LessonPart,
 } from '@/domain/path/lessons'
-import { attemptsOf, currentPart, isMastered, isOpen, passesOf } from '@/domain/path/mastery'
-import type { Attempts } from '@/domain/path/mastery'
+import {
+  attemptsOf,
+  currentPart,
+  isMastered,
+  isOpen,
+  marksFor,
+  passesOf,
+} from '@/domain/path/mastery'
+import type { Attempts, Terms } from '@/domain/path/mastery'
 import type { TypingResult } from '@/domain/typing/results'
 
 /** The path a part belongs to: the main one, or the tashkīl branch. */
 const pathOf = (part: LessonPart) => (isOptional(part) ? TASHKEEL_PARTS : LESSON_PARTS)
+
+const termsOf = (learner: Learner | null | undefined): Terms => ({
+  startsAt: learner?.startsAt ?? 1,
+  marks: marksFor(learner?.choices.marks ?? 'usual'),
+})
 
 export const useProgressStore = defineStore('progress', {
   getters: {
@@ -29,24 +41,27 @@ export const useProgressStore = defineStore('progress', {
       return attemptsOf(learning.data.attempts, learning.learnerId)
     },
     startsAt: (): number => useLearningStore().learner?.startsAt ?? 1,
+    /** What this learner's attempts are judged by. */
+    terms(): Terms {
+      return termsOf(useLearningStore().learner)
+    },
     hasPractised(): boolean {
       return Object.keys(this.attempts).length > 0
     },
     current(): LessonPart | null {
-      return currentPart(this.parts, this.attempts, this.startsAt)
+      return currentPart(this.parts, this.attempts, this.terms)
     },
     isMastered(): (part: LessonPart) => boolean {
-      return (part) => isMastered(part, this.attempts, this.startsAt)
+      return (part) => isMastered(part, this.attempts, this.terms)
     },
     isOpen(): (part: LessonPart) => boolean {
       // the branch waits for every key of the main path
-      const isBranchOpen = currentPart(KEY_PARTS, this.attempts, this.startsAt) === null
+      const isBranchOpen = currentPart(KEY_PARTS, this.attempts, this.terms) === null
       return (part) =>
-        (!isOptional(part) || isBranchOpen) &&
-        isOpen(part, pathOf(part), this.attempts, this.startsAt)
+        (!isOptional(part) || isBranchOpen) && isOpen(part, pathOf(part), this.attempts, this.terms)
     },
     passes(): (part: LessonPart) => number {
-      return (part) => passesOf(part, this.attempts, this.startsAt)
+      return (part) => passesOf(part, this.attempts, this.terms)
     },
     /** The letters to take care of, worst first; none when all goes well. */
     weakKeys(): string[] {
@@ -72,12 +87,21 @@ export const useProgressStore = defineStore('progress', {
       return (learnerId) => {
         const { data, learners } = useLearningStore()
         const attempts = attemptsOf(data.attempts, learnerId)
-        const startsAt = learners.find(({ id }) => id === learnerId)?.startsAt
-        return this.parts.filter((part) => isMastered(part, attempts, startsAt)).length
+        const terms = termsOf(learners.find(({ id }) => id === learnerId))
+        return this.parts.filter((part) => isMastered(part, attempts, terms)).length
       }
     },
   },
   actions: {
+    /** Other marks, for what is to come: what was already reached stays open. */
+    async setMarks(marks: MarksLevel) {
+      const { learner, choices, changeLearner } = useLearningStore()
+      if (!learner) return
+      const reached = this.current?.lesson ?? LAST_LESSON + 1
+      const startsAt = Math.max(learner.startsAt, reached)
+      await changeLearner(learner.id, { choices: { ...choices, marks }, startsAt })
+    },
+
     /** Takes the place the test found. A place once reached is never lost by a worse day. */
     async startFrom(lesson: number) {
       const { learner, changeLearner } = useLearningStore()

@@ -30,7 +30,7 @@
   margin: 14px 0;
   padding: 4px;
   list-style: none;
-  background: rgb(255 255 255 / 42%);
+  background: color-mix(in srgb, var(--sheet) 42%, transparent);
   border-radius: 99px;
   font-size: 0.95rem;
   color: var(--ink-muted);
@@ -40,7 +40,7 @@
   border-radius: 99px;
 }
 .stage-ribbon [aria-current] {
-  background: #fff;
+  background: var(--sheet);
   font-weight: 600;
   color: var(--green);
 }
@@ -51,7 +51,7 @@
 }
 .practice-line {
   font-family: var(--font-letters);
-  font-size: clamp(2.2rem, min(4.4vw, 6.6vh), 5rem);
+  font-size: calc(clamp(2.2rem, min(4.4vw, 6.6vh), 5rem) * var(--text-size));
   line-height: 1.8;
   white-space: pre-wrap;
 }
@@ -64,7 +64,7 @@
   width: fit-content;
   max-width: 62ch;
   margin-inline: auto;
-  font-size: clamp(1.3rem, min(2.1vw, 3.6vh), 2.5rem);
+  font-size: calc(clamp(1.3rem, min(2.1vw, 3.6vh), 2.5rem) * var(--text-size));
   line-height: 1.85;
   text-align: start;
 }
@@ -77,7 +77,7 @@
 /* it stays until it is corrected; a space shows it too */
 .run-mistake {
   color: var(--slip);
-  background: rgb(176 40 40 / 16%);
+  background: color-mix(in srgb, var(--slip) 18%, transparent);
   border-radius: 4px;
 }
 .run-next {
@@ -86,18 +86,18 @@
   border-radius: 8px;
 }
 .run-waiting {
-  color: #44534b;
+  color: var(--ink-muted);
 }
 .practice-next-line {
   min-height: 1.8em;
   font: 1.5rem/1.8 var(--font-letters);
-  color: #52615a;
+  color: var(--ink-muted);
 }
 
 .practice-source {
   min-height: 1.8em;
   font: 0.98rem/1.8 var(--font-text);
-  color: #52615a;
+  color: var(--ink-muted);
 }
 
 .practice-stats {
@@ -134,7 +134,7 @@
   width: 30px;
   height: 30px;
   padding: 0;
-  background: rgb(18 61 48 / 9%);
+  background: color-mix(in srgb, var(--shade) 9%, transparent);
   border: 0;
   border-radius: 50%;
   color: var(--green);
@@ -175,7 +175,7 @@
   position: relative;
   z-index: 1;
   padding: 2px 26px;
-  background: rgb(255 255 255 / 55%);
+  background: color-mix(in srgb, var(--sheet) 55%, transparent);
   border-radius: 99px;
 }
 .finger-tip {
@@ -239,11 +239,12 @@
   .practice-page .glass-pane {
     padding-block: 8px 4px;
   }
+  /* there is no more room for large letters here */
   .practice-line {
-    font-size: clamp(1.9rem, 6vh, 2.7rem);
+    font-size: calc(clamp(1.9rem, 6vh, 2.7rem) * min(var(--text-size), 1.06));
   }
   .practice-line.passage {
-    font-size: clamp(1.15rem, 3.3vh, 1.5rem);
+    font-size: calc(clamp(1.15rem, 3.3vh, 1.5rem) * min(var(--text-size), 1.06));
     line-height: 1.75;
   }
   .practice-next-line {
