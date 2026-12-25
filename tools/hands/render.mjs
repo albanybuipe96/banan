@@ -1,5 +1,6 @@
 // Renders the pictures of the typing hands into src/assets/hands: one for each key, for each
-// Shift, and for each hand at rest. Run `node tools/hands/render.mjs` after changing hand.c; it
+// Shift, for Backspace, and for each hand at rest. Run `node tools/hands/render.mjs` after changing
+// hand.c (or `node tools/hands/render.mjs right-KeyJ` for one picture); it
 // needs gcc and Python with Pillow. The app itself needs neither: the pictures are committed.
 import { execFileSync, spawn } from 'node:child_process'
 import { mkdtempSync, mkdirSync, rmSync } from 'node:fs'
@@ -22,13 +23,17 @@ const vite = await createServer({
   server: { middlewareMode: true },
   optimizeDeps: { noDiscovery: true },
 })
-const { KEY_PLACES } = await vite.ssrLoadModule('/src/domain/layouts/key-places.ts')
+const { BACKSPACE_PLACE, KEY_PLACES } = await vite.ssrLoadModule(
+  '/src/domain/layouts/key-places.ts',
+)
 const { KEY_CENTRES } = await vite.ssrLoadModule('/src/domain/keyboard/key-rows.ts')
 const { PICTURE } = await vite.ssrLoadModule('/src/domain/keyboard/hands.ts')
 await vite.close()
 
 const line = (hand, at, finger) => {
-  const { x, y } = KEY_CENTRES.mac.get(at) ?? { x: 0, y: 0 }
+  const { x: middle, y } = KEY_CENTRES.mac.get(at) ?? { x: 0, y: 0 }
+  // a wide key: the little finger meets its near side
+  const x = at === 'Backspace' ? middle - 0.45 : middle
   const number = finger ? FINGERS.indexOf(finger) : -1
   return `${join(work, `${hand}-${at}.pam`)} ${hand === 'left' ? 0 : 1} ${number} ${x} ${y}`
 }
@@ -37,8 +42,8 @@ const lines = [
   line('right', 'rest'),
   line('left', 'ShiftLeft', 'little'),
   line('right', 'ShiftRight', 'little'),
-  ...KEY_PLACES.map(({ hand, code, finger }) => line(hand, code, finger)),
-]
+  ...[...KEY_PLACES, BACKSPACE_PLACE].map(({ hand, code, finger }) => line(hand, code, finger)),
+].filter((one) => !process.argv[2] || one.includes(`/${process.argv[2]}.pam `))
 
 const program = join(work, 'hand')
 const source = join(import.meta.dirname, 'hand.c')

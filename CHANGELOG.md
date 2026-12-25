@@ -27,3 +27,6 @@
   real ones. Very see-through, lifelike hands, modelled in three dimensions, reach for the next key.
   The hands and the Latin letters can be hidden in the settings.
 - A slider in the settings makes the hands fainter still, until they are barely there.
+- Sentences, paragraphs and essays (lessons 26 to 35), with their sources in sight. Here mistakes
+  stay, and are corrected with Backspace. An essay left in the middle can be gone on with.
+- The path has two pages: the letters and signs, and the texts.

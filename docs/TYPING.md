@@ -23,10 +23,22 @@ vowel) may be typed in either order.
 - **Speed** is in words of five characters a minute, from the first press. A wait longer than five
   seconds counts as five: resting isn't slow typing.
 
+## Whole texts (`domain/typing/correcting.ts`)
+
+From sentences on, typing is as in real life. A mistake stays, in red, and the learner goes back to it
+with Backspace. Ten characters after it the keys stop answering, so that nobody has to erase a whole
+page, and a page ends only when nothing in it is wrong. A corrected mistake still counts against
+accuracy; the right letters erased on the way back don't count twice, but their time does.
+
+`drills/text-practice.ts` chooses what is typed: five sentences, or one passage cut into pages of about
+three lines, at a pause where there is one. Texts come in turn, so that all are met before any comes
+back. Each page starts its own clock, so one can rest between pages. An essay left in the middle is
+kept for its learner while the app is open.
+
 ## Lessons and mastery (`domain/path/`)
 
 Each lesson (`lessons.ts`) has a *keys* part and, from the second, a *words* part (*phrases*, for
-punctuation and digits). Attempts are saved under a lesson's number, so lessons are never renumbered. A part is
+punctuation and digits). Attempts are saved under a lesson's number, so lessons are never renumbered. A lesson of whole texts has one part. A part is
 mastered when its marks are met twice (`mastery.ts`), which opens the next. What is mastered stays open.
 
 ## Drills (`domain/drills/`)
@@ -49,7 +61,7 @@ Stage 3 teaches hamza's forms like any letters (إ only begins a group, ء only 
 taṭwīl, punctuation and digits. A sign alone means little, so each is drilled where it belongs:
 punctuation after a word, the taṭwīl after the article, digits in numbers.
 
-The tashkīl (lessons 24 and 25) is a branch: it opens once the main path so far is mastered, and
+The tashkīl (lessons 24 and 25) is a branch: it opens once every key of the main path is mastered, and
 nothing waits for it. A weak sign's own practice is made of the phrases that use it.
 
 The dagger alif (هٰذا، علـىٰ) is not taught: the standard Windows layout has no key for it. The words

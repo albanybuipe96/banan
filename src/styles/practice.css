@@ -40,11 +40,26 @@
 .practice-next-line.vowelled {
   line-height: 2.1;
 }
+/* a page of a longer text, all in sight above the keyboard */
+.practice-line.passage {
+  width: fit-content;
+  max-width: 62ch;
+  margin-inline: auto;
+  font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+  line-height: 1.85;
+  text-align: start;
+}
 .run-typed {
   color: var(--green-soft);
 }
 .run-slip {
   color: var(--slip);
+}
+/* it stays until it is corrected; a space shows it too */
+.run-mistake {
+  color: var(--slip);
+  background: rgb(176 40 40 / 16%);
+  border-radius: 4px;
 }
 .run-next {
   color: var(--gold-text);
@@ -57,6 +72,12 @@
 .practice-next-line {
   min-height: 1.8em;
   font: 1.5rem/1.8 var(--font-letters);
+  color: #64736b;
+}
+
+.practice-source {
+  min-height: 1.8em;
+  font: 0.98rem/1.8 var(--font-text);
   color: #64736b;
 }
 
@@ -96,6 +117,10 @@
 .finger-tip {
   margin-top: 12px;
   color: var(--ink-muted);
+}
+.finger-tip.wrong {
+  font-weight: 600;
+  color: var(--slip);
 }
 .finger-tip b {
   font: 700 1.6rem/1 var(--font-letters);
@@ -149,6 +174,10 @@
   }
   .practice-line {
     font-size: clamp(1.9rem, 6vh, 2.7rem);
+  }
+  .practice-line.passage {
+    font-size: clamp(1.15rem, 3.3vh, 1.5rem);
+    line-height: 1.75;
   }
   .practice-next-line {
     font-size: 1.25rem;

@@ -2,12 +2,15 @@
 import { defineStore } from 'pinia'
 import { useLearningStore } from './learning-store'
 import { useProgressStore } from './progress-store'
+import { TEXTS_BY_LESSON } from '@/content/texts/texts-by-lesson'
 import { WORDS_BY_LESSON } from '@/content/words/words-by-lesson'
 import { buildDrill } from '@/domain/drills/build-drill'
 import { seededRandom } from '@/domain/drills/random'
+import { textPractice, type Passage } from '@/domain/drills/text-practice'
 import { charactersOf, pressFor } from '@/domain/layouts/layouts'
 import type { KeyPress } from '@/domain/layouts/types'
-import type { LessonPart } from '@/domain/path/lessons'
+import { isText, partId, type LessonPart } from '@/domain/path/lessons'
+import { eraseLast, hasMistakes, typeOn } from '@/domain/typing/correcting'
 import { keyTotalsOf, resultOf, weakestKeys, type TypingResult } from '@/domain/typing/results'
 import {
   isFinished,
@@ -17,11 +20,14 @@ import {
 } from '@/domain/typing/session'
 
 const WEAK_KEYS_SHOWN = 3
+export const BACKSPACE: KeyPress = { code: 'Backspace', shift: false, option: false }
 
-interface PracticeState {
+interface Practice {
   /** What is being practised; null on the lessons page. */
   part: LessonPart | null
   lines: string[]
+  /** Where each line comes from; empty for drills. */
+  sources: string[]
   /** One session a line, the last one under way. */
   sessions: TypingSession[]
   /** The key just pressed by mistake, until the next press. */
@@ -30,34 +36,75 @@ interface PracticeState {
   result: TypingResult | null
 }
 
-const nothing = (): PracticeState => ({
+const nothing = (): Practice => ({
   part: null,
   lines: [],
+  sources: [],
   sessions: [],
   wrongCode: null,
   result: null,
 })
 
+const keptId = (part: LessonPart) => `${useLearningStore().learnerId} ${partId(part)}`
+
+function linesOf(part: LessonPart, seed: number): Passage[] {
+  const progress = useProgressStore()
+  if (isText(part.kind)) {
+    const done = progress.attempts[partId(part)]?.length ?? 0
+    return textPractice(part.kind, TEXTS_BY_LESSON[part.lesson]!, done)
+  }
+  const material = { words: WORDS_BY_LESSON, weakKeys: progress.weakKeys }
+  return buildDrill(part, material, seededRandom(seed)).map((text) => ({ text, source: '' }))
+}
+
+const typeAs = (session: TypingSession, typed: string, now: number): TypingSession =>
+  (session.mistakes ? typeOn : typeCharacters)(session, typed, now)
+
 export const usePracticeStore = defineStore('practice', {
-  state: nothing,
+  state: () => ({
+    ...nothing(),
+    /**
+     * Essays left before their end, by learner and part, to go on with. They are kept while the app
+     * is open.
+     */
+    kept: {} as Record<string, Practice>,
+  }),
   getters: {
     session: (state): TypingSession | null => state.sessions.at(-1) ?? null,
     nextLine: (state): string | null => state.lines[state.sessions.length] ?? null,
     nextCharacter(): string | null {
       return this.session?.characters[this.session.position] ?? null
     },
+    /** Whether there is a mistake to go back to. */
+    isWrong(): boolean {
+      return this.session !== null && hasMistakes(this.session)
+    },
+    source: (state): string => state.sources[state.sessions.length - 1] ?? '',
     nextPress(): KeyPress | null {
+      if (this.isWrong) return BACKSPACE
       if (this.nextCharacter === null) return null
       return pressFor(useLearningStore().layout, this.nextCharacter)
     },
     resultSoFar: (state): TypingResult => resultOf(state.sessions),
+    isKept:
+      (state) =>
+      (part: LessonPart): boolean =>
+        keptId(part) in state.kept,
     weakKeys: (state): string[] => weakestKeys(keyTotalsOf(state.sessions), WEAK_KEYS_SHOWN),
   },
   actions: {
     start(part: LessonPart, seed: number = Date.now()) {
-      const material = { words: WORDS_BY_LESSON, weakKeys: useProgressStore().weakKeys }
-      const lines = buildDrill(part, material, seededRandom(seed))
-      this.replaceWith({ ...nothing(), part, lines, sessions: [startSession(lines[0]!)] })
+      const kept = this.kept[keptId(part)]
+      if (kept) {
+        delete this.kept[keptId(part)]
+        this.replaceWith(kept)
+        return
+      }
+      const passages = linesOf(part, seed)
+      const lines = passages.map(({ text }) => text)
+      const sources = passages.map(({ source }) => source)
+      const sessions = [startSession(lines[0]!, isText(part.kind))]
+      this.replaceWith({ ...nothing(), part, lines, sources, sessions })
     },
 
     /** Practice for the weak keys, if there are any. */
@@ -69,10 +116,12 @@ export const usePracticeStore = defineStore('practice', {
 
     /** Returns whether the key means anything to practice (so the browser needn't act on it). */
     press(press: KeyPress, now: number): boolean {
-      const typed = charactersOf(useLearningStore().layout, press)
       const session = this.session
-      if (typed === null || !session || this.result) return false
-      const after = typeCharacters(session, typed, now)
+      if (!session || this.result) return false
+      const typed = charactersOf(useLearningStore().layout, press)
+      const isErasing = press.code === 'Backspace' && session.mistakes !== null
+      if (typed === null && !isErasing) return false
+      const after = isErasing ? eraseLast(session, now) : typeAs(session, typed!, now)
       this.wrongCode = after.wrongPresses > session.wrongPresses ? press.code : null
       this.sessions = [...this.sessions.slice(0, -1), after]
       if (isFinished(after)) this.finishLine()
@@ -81,7 +130,7 @@ export const usePracticeStore = defineStore('practice', {
 
     finishLine() {
       if (this.nextLine !== null) {
-        this.sessions = [...this.sessions, startSession(this.nextLine)]
+        this.sessions = [...this.sessions, startSession(this.nextLine, isText(this.part!.kind))]
         return
       }
       this.result = resultOf(this.sessions)
@@ -92,11 +141,20 @@ export const usePracticeStore = defineStore('practice', {
      * Never `$patch` with an object here: it writes the new part's fields into the old part, which
      * is the path's own, and so changes the path.
      */
-    replaceWith(state: PracticeState) {
+    replaceWith(state: Practice) {
       this.$patch((current) => void Object.assign(current, state))
     },
 
+    /** Back to the path. An essay takes a while, so one left before its end is kept. */
     leave() {
+      const { part, lines, sources, sessions, result } = this
+      const isBegun = sessions.some((session) => session.position > 0)
+      if (part?.kind === 'essays' && !result && isBegun) {
+        // the time away isn't typing
+        const rested = sessions.map((session) => ({ ...session, lastPressAt: null }))
+        const kept = { ...nothing(), part, lines, sources, sessions: rested }
+        this.kept[keptId(part)] = kept
+      }
       this.replaceWith(nothing())
     },
   },

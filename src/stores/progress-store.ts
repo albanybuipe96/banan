@@ -6,6 +6,7 @@ import { localDay } from '@/domain/dates'
 import { weakKeysOf } from '@/domain/drills/weak-keys'
 import {
   isOptional,
+  KEY_PARTS,
   keysLearnedBy,
   LAST_LESSON,
   LESSON_PARTS,
@@ -34,9 +35,10 @@ export const useProgressStore = defineStore('progress', {
       return (part) => isMastered(part, this.attempts)
     },
     isOpen(): (part: LessonPart) => boolean {
-      // the branch waits for the whole of the main path
+      // the branch waits for every key of the main path
+      const isBranchOpen = currentPart(KEY_PARTS, this.attempts) === null
       return (part) =>
-        (!isOptional(part) || this.current === null) && isOpen(part, pathOf(part), this.attempts)
+        (!isOptional(part) || isBranchOpen) && isOpen(part, pathOf(part), this.attempts)
     },
     passes(): (part: LessonPart) => number {
       return (part) => passesOf(part, this.attempts)

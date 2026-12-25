@@ -5,7 +5,7 @@ import { nextTick } from 'vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
 import { handsFor, handsOpacity, pictureName } from '@/domain/keyboard/hands'
 import { KEY_CENTRES, KEY_ROWS, latinOf, ROW_WIDTH } from '@/domain/keyboard/key-rows'
-import { KEY_PLACES } from '@/domain/layouts/key-places'
+import { BACKSPACE_PLACE, KEY_PLACES } from '@/domain/layouts/key-places'
 import { LAYOUTS } from '@/domain/layouts/layouts'
 import type { KeyPress, LayoutId } from '@/domain/layouts/types'
 
@@ -49,14 +49,22 @@ describe('the hands', () => {
   })
 
   it('have a picture for every press, and no picture that is never shown', () => {
-    const presses = KEY_PLACES.flatMap(({ code }) => [press(code), press(code, true)])
+    const presses = [
+      press(BACKSPACE_PLACE.code),
+      ...KEY_PLACES.flatMap(({ code }) => [press(code), press(code, true)]),
+    ]
     const needed = new Set([null, ...presses].flatMap((next) => handsFor(next).map(pictureName)))
     const files = readdirSync('src/assets/hands').map((file) => file.replace('.webp', ''))
     expect(files.sort()).toEqual([...needed].sort())
   })
 
   it('fit both keyboards: each key they reach is in the same place on each', () => {
-    for (const code of [...KEY_PLACES.map((place) => place.code), 'ShiftLeft', 'ShiftRight']) {
+    for (const code of [
+      ...KEY_PLACES.map((place) => place.code),
+      'Backspace',
+      'ShiftLeft',
+      'ShiftRight',
+    ]) {
       if (code === 'Space') continue
       expect(KEY_CENTRES.windows.get(code), code).toEqual(KEY_CENTRES.mac.get(code))
     }

@@ -2,7 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { LESSON_PARTS, partId, TASHKEEL_PARTS, type LessonPart } from '@/domain/path/lessons'
 import { useLearningStore } from '@/stores/learning-store'
-import { usePracticeStore } from '@/stores/practice-store'
+import { BACKSPACE, usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
 import { fakeStorage } from '../../helpers/learning'
 
@@ -68,7 +68,8 @@ describe('a practice', () => {
     }
     expect(progress.isMastered(WORDS)).toBe(true)
     expect(progress.after(WORDS)).toEqual({ lesson: 3, kind: 'keys' })
-    expect(progress.after({ lesson: 23, kind: 'words' })).toBeNull()
+    expect(progress.after({ lesson: 23, kind: 'words' })).toEqual({ lesson: 26, kind: 'sentences' })
+    expect(progress.after({ lesson: 35, kind: 'essays' })).toBeNull()
     expect(progress.after({ lesson: 24, kind: 'words' })).toEqual({ lesson: 25, kind: 'keys' })
   })
 
@@ -102,6 +103,67 @@ describe('a practice', () => {
       }
     },
   )
+
+  it('lets a mistake stay in a text, asks for Backspace, and ends only when all is right', () => {
+    const practice = usePracticeStore()
+    practice.start({ lesson: 26, kind: 'sentences' })
+    expect(practice.lines).toHaveLength(5)
+    practice.press(WRONG, 0)
+    expect([practice.session!.position, practice.isWrong]).toEqual([1, true])
+    expect(practice.nextPress).toEqual(BACKSPACE)
+    practice.press(BACKSPACE, 300)
+    expect([practice.session!.position, practice.isWrong]).toEqual([0, false])
+    typeToTheEnd(300)
+    const characters = practice.lines.join('').length
+    expect(practice.result!.accuracy).toBeCloseTo(characters / (characters + 1))
+  })
+
+  it('leaves Backspace alone where the text waits', () => {
+    const practice = usePracticeStore()
+    practice.start(KEYS, 1)
+    practice.press(practice.nextPress!, 0)
+    expect(practice.press(BACKSPACE, 300)).toBe(false)
+    expect(practice.session!.position).toBe(1)
+  })
+
+  it('brings the texts of a lesson in turn', () => {
+    const practice = usePracticeStore()
+    const part: LessonPart = { lesson: 31, kind: 'paragraphs' }
+    const texts = Array.from({ length: 5 }, () => {
+      practice.start(part)
+      const text = practice.lines.join(' ')
+      typeToTheEnd(100)
+      return text
+    })
+    expect(new Set(texts.slice(0, 4)).size).toBe(4)
+    expect(texts[4]).toBe(texts[0])
+  })
+
+  it('keeps an essay left before its end, for its own learner', async () => {
+    const practice = usePracticeStore()
+    const learning = useLearningStore()
+    const essay: LessonPart = { lesson: 34, kind: 'essays' }
+    practice.start(essay)
+    practice.leave()
+    expect(practice.isKept(essay)).toBe(false)
+    practice.start(essay)
+    for (let now = 0; now < 250 * 100; now += 100) practice.press(practice.nextPress!, now)
+    const { length } = practice.sessions
+    const { position, time } = practice.session!
+    practice.leave()
+    expect([practice.part, practice.isKept(essay)]).toEqual([null, true])
+    const first = learning.learnerId!
+    await learning.addLearner('خالد', 'mac')
+    expect(practice.isKept(essay)).toBe(false)
+    await learning.choose(first)
+    practice.start(essay)
+    expect([practice.sessions.length, practice.session!.position]).toEqual([length, position])
+    // the hour away is not typing
+    practice.press(practice.nextPress!, 3_600_000)
+    expect(practice.session!.time).toBe(time)
+    typeToTheEnd(100)
+    expect(practice.isKept(essay)).toBe(false)
+  })
 
   it('leaves the path as it is when one part follows another', () => {
     const practice = usePracticeStore()

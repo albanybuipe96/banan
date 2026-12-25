@@ -10,8 +10,10 @@ export function useTypingKeys(onPress: (press: KeyPress, now: number) => boolean
     // shortcuts (⌘Q, Ctrl+R …) belong to the computer
     if (event.ctrlKey || event.metaKey) return
     const press = { code: event.code, shift: event.shiftKey, option: event.altKey }
-    // a key held down repeats by itself: not typing, but Space must still not scroll the page
-    if (event.repeat || onPress(press, event.timeStamp)) event.preventDefault()
+    // a key held down repeats by itself: not typing, but Space must still not scroll the page.
+    // Backspace held down goes on erasing, as everywhere
+    if ((event.repeat && event.code !== 'Backspace') || onPress(press, event.timeStamp))
+      event.preventDefault()
   }
   onMounted(() => window.addEventListener('keydown', listen))
   onUnmounted(() => window.removeEventListener('keydown', listen))

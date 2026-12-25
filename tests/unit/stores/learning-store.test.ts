@@ -1,7 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { nothingSaved } from '../../../shared/learning'
-import { LESSON_PARTS, partId } from '@/domain/path/lessons'
+import { KEY_PARTS, partId } from '@/domain/path/lessons'
 import { useLearningStore } from '@/stores/learning-store'
 import { useProgressStore } from '@/stores/progress-store'
 import { fakeStorage, learner, practice } from '../../helpers/learning'
@@ -61,7 +61,7 @@ describe('the learners', () => {
     expect([progress.masteredBy('a'), progress.masteredBy('b')]).toEqual([1, 0])
   })
 
-  it('may learn the tashkīl once the whole path is mastered, not before', async () => {
+  it('may learn the tashkīl once every key is mastered, without waiting for the texts', async () => {
     const store = useLearningStore()
     const progress = useProgressStore()
     await store.start(fakeStorage({ ...nothingSaved(), learners: [learner('a')] }).storage)
@@ -69,11 +69,11 @@ describe('the learners', () => {
       await store.recordPractice(practice('a', part))
       await store.recordPractice(practice('a', part))
     }
-    const parts = LESSON_PARTS.map(partId)
+    const parts = KEY_PARTS.map(partId)
     for (const part of parts.slice(0, -1)) await twice(part)
     expect(progress.isOpen({ lesson: 24, kind: 'keys' })).toBe(false)
     await twice(parts.at(-1)!)
-    expect(progress.current).toBeNull()
+    expect(progress.current).toEqual({ lesson: 26, kind: 'sentences' })
     expect(progress.isOpen({ lesson: 24, kind: 'keys' })).toBe(true)
     expect(progress.isOpen({ lesson: 24, kind: 'words' })).toBe(false)
   })

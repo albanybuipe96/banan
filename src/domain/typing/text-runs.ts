@@ -6,7 +6,7 @@
 import { isMark } from '../arabic-marks'
 import type { TypingSession } from './session'
 
-export type RunState = 'typed' | 'slip' | 'next' | 'waiting'
+export type RunState = 'typed' | 'slip' | 'mistake' | 'next' | 'waiting'
 
 export interface TextRun {
   state: RunState
@@ -15,7 +15,8 @@ export interface TextRun {
 
 /** The state of a letter and its marks, from `start` up to `end`. */
 function stateOf(session: TypingSession, start: number, end: number): RunState {
-  const { position, slips } = session
+  const { position, slips, mistakes } = session
+  if (mistakes?.has(start)) return 'mistake'
   if (position < start) return 'waiting'
   if (position < end) return 'next'
   for (let index = start; index < end; index++) if (slips.has(index)) return 'slip'

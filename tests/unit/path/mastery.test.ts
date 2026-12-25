@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   CHAPTERS,
+  keysLearnedBy,
+  PATH_PAGES,
   LESSON_PARTS,
   LESSONS,
   lettersLearnedBy,
@@ -41,7 +43,8 @@ describe('the lessons', () => {
 
   it('leave the tashkīl out of the path, as a branch', () => {
     expect(TASHKEEL_PARTS.map(partId)).toEqual(['24-keys', '24-words', '25-keys', '25-words'])
-    expect(LESSON_PARTS.at(-1)).toEqual({ lesson: 23, kind: 'words' })
+    expect(LESSON_PARTS.some(({ lesson }) => lesson === 24 || lesson === 25)).toBe(false)
+    expect(keysLearnedBy(30)).toEqual(keysLearnedBy(23))
   })
 
   it('call the texts of punctuation and digits phrases', () => {
@@ -50,8 +53,17 @@ describe('the lessons', () => {
     expect(textKind({ lesson: 20, kind: 'keys' })).toBe('keys')
   })
 
-  it('are all in the chapters', () => {
+  it('end with whole texts, one part each', () => {
+    expect(LESSON_PARTS.slice(-10).map(partId)).toEqual([
+      ...[26, 27, 28, 29, 30].map((lesson) => `${lesson}-sentences`),
+      ...[31, 32, 33].map((lesson) => `${lesson}-paragraphs`),
+      ...[34, 35].map((lesson) => `${lesson}-essays`),
+    ])
+  })
+
+  it('are all in the chapters, and the chapters on the pages', () => {
     expect(Object.values(CHAPTERS).flat()).toEqual(LESSONS.map((_, index) => index + 1))
+    expect(Object.values(PATH_PAGES).flat()).toEqual(Object.keys(CHAPTERS))
   })
 
   it('add words from the second lesson', () => {

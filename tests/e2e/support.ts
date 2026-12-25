@@ -65,11 +65,19 @@ export async function typeToTheEnd(page: Page): Promise<void> {
   }
 }
 
-/** Opens a part of a lesson: its keys (0) or its words (1). */
-export const openPart = (page: Page, lesson: number, part: number) =>
-  page
+const FIRST_TEXT_LESSON = 26
+
+/** Opens a part of a lesson: its keys (0) or its words (1); a lesson of whole texts has one part. */
+export async function openPart(page: Page, lesson: number, part: number): Promise<void> {
+  const isText = lesson >= FIRST_TEXT_LESSON
+  await page
+    .locator('.path-pages button')
+    .nth(isText ? 1 : 0)
+    .click()
+  await page
     .locator('.lesson-card')
-    .nth(lesson - 1)
+    .nth(lesson - (isText ? FIRST_TEXT_LESSON : 1))
     .locator('.lesson-part')
     .nth(part)
     .click()
+}
