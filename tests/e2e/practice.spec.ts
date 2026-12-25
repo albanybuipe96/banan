@@ -16,8 +16,8 @@ test('two good tries master the first lesson and lead to the next', async ({ pag
 
   await page.keyboard.press('Enter')
   await typeToTheEnd(page)
-  await expect(page.locator('.result-page h1')).toHaveText('أتقنتَ هٰذا الـجزء')
-  await page.keyboard.press('Enter')
+  await expect(page.locator('.result-page h1')).toHaveText('أتقنتَ الدرس!')
+  await page.getByRole('button', { name: 'الدرس التالي' }).click()
   await expect(page.locator('.practice-page h1')).toContainText('الدرس ٢')
 
   await page.keyboard.press('Escape')

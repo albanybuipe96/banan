@@ -71,3 +71,5 @@
 - Fixed: a thin upright line sometimes showed in the hills of the games and of the valley.
 - Fixed: with the largest text, a long line could run into the bar above it. It is now written a little
   smaller, on one line.
+- A finished lesson is rewarded with a game before the next: mostly its new keys, with those mastered
+  before. It can be skipped, and waits on the path until the learner goes on.

@@ -111,7 +111,8 @@ for (const size of [
 ]) {
   test(`the whole path fits one screen: ${size.width} × ${size.height}`, async ({ page }) => {
     await page.setViewportSize(size)
-    await openAsLearner(page, before(16), 'mac', ['ش', 'ق', 'ظ', 'ص'])
+    // in the middle of a lesson, when no reward takes the room of the keys that need care
+    await openAsLearner(page, [...before(16), '16-keys'], 'mac', ['ش', 'ق', 'ظ', 'ص'])
     await expect(page.locator('.review')).toBeVisible()
     const problems = await page.evaluate(() => {
       const { scrollHeight, clientHeight, scrollWidth, clientWidth } = document.documentElement

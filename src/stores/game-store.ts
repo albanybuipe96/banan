@@ -2,19 +2,21 @@
 import { defineStore } from 'pinia'
 import type { GameId } from '../../shared/learning'
 import { plain, useLearningStore } from './learning-store'
+import { usePracticeStore } from './practice-store'
 import { useProgressStore } from './progress-store'
 import { useTextsStore } from './texts-store'
 import { MAQAMAT } from '@/content/maqamat'
 import { TEXTS_BY_LESSON } from '@/content/texts/texts-by-lesson'
 import { WORDS_BY_LESSON } from '@/content/words/words-by-lesson'
-import { seededRandom } from '@/domain/drills/random'
+import { seededRandom, type Random } from '@/domain/drills/random'
 import { CHAIN, type Chain } from '@/domain/games/chain'
 import { CITIES } from '@/domain/games/cities'
-import { isOver, type GameBase, type GameRules } from '@/domain/games/game'
+import { isOver, type GameBase, type GameRules, type GameSetup } from '@/domain/games/game'
 import { JOURNEY, setOff, type Journey } from '@/domain/games/journey'
 import { MEMORY, type Memory } from '@/domain/games/memory'
 import { RACE, type Race } from '@/domain/games/race'
 import { letGo, RAIN, type Rain } from '@/domain/games/rain'
+import { rewardGame, rewardWaiting, rewardWords } from '@/domain/games/reward'
 import { roadLines } from '@/domain/games/road-lines'
 import {
   countWords,
@@ -27,7 +29,7 @@ import { charactersOf, pressFor } from '@/domain/layouts/layouts'
 import type { KeyPress } from '@/domain/layouts/types'
 import { cityReached, paceOf, withScore } from '@/domain/learners/games'
 import { wordsOf, wordsToType } from '@/domain/own-texts/text-to-type'
-import { keysLearnedBy, topicOf } from '@/domain/path/lessons'
+import { keysLearnedBy, topicOf, type LessonPart } from '@/domain/path/lessons'
 
 type AnyGame = Rain | Chain | Memory | Race | Journey
 /** Each game's rules, given only its own state. */
@@ -73,11 +75,31 @@ const roadFrom = (city: number) => {
   )
 }
 
+type Words = Pick<GameSetup, 'words' | 'line'>
+
+/** Of a game chosen from the panel: everything learned, and the learner's own texts. */
+function wordsForAll(random: Random): Words {
+  const sources = wordSources(random)
+  const words = wordOrder(sources, WORDS_READY)
+  return { words, line: lineSource(sources, words) }
+}
+
+/** Of a lesson's reward: its new keys, with what was mastered before. */
+function wordsOfReward({ lesson }: LessonPart, random: Random): Words {
+  const texts = (TEXTS_BY_LESSON[lesson] ?? []).map(({ text }) => wordsOf(text))
+  const words = rewardWords(lesson, { words: WORDS_BY_LESSON, texts }, WORDS_READY, random)
+  const learned = keysLearnedBy(lesson)
+  const line = lineSource({ lessons: [], own: [], texts, learned, weak: [], random }, words)
+  return { words, line }
+}
+
 export const useGameStore = defineStore('game', {
   state: () => ({
     id: null as GameId | null,
     // replaced whole at every tick, so there is nothing inside it to watch
     game: null as Readonly<AnyGame> | null,
+    /** The part whose lesson this game is the reward of; null for a game chosen from the panel. */
+    reward: null as LessonPart | null,
     isPaused: false,
     /** The key just pressed by mistake, until the next press. */
     wrongCode: null as string | null,
@@ -116,14 +138,36 @@ export const useGameStore = defineStore('game', {
     canPlay(): (id: GameId) => boolean {
       return (id) => id === 'journey' || this.hasWords
     },
-    learned: (): string[] => keysLearnedBy(lessonKnown()),
+    learned: (state): string[] => keysLearnedBy(state.reward?.lesson ?? lessonKnown()),
+    /** The part that finished a lesson whose reward hasn't been played yet. */
+    rewardWaiting: (): LessonPart | null => {
+      const { data, learnerId } = useLearningStore()
+      return rewardWaiting(data.attempts, data.scores, learnerId, useProgressStore().terms)
+    },
+    /** After a reward, the next part of the path. */
+    partAfter: (state): LessonPart | null => state.reward && useProgressStore().after(state.reward),
   },
   actions: {
-    start(id: GameId, seed: number = Date.now()) {
+    start(id: GameId, seed?: number) {
+      this.reward = null
+      this.begin(id, seed)
+    },
+
+    startReward(part: LessonPart, seed?: number) {
+      usePracticeStore().leave()
+      this.reward = part
+      this.begin(rewardGame(part.lesson), seed)
+    },
+
+    /** The same game once more. */
+    again() {
+      if (this.id) this.begin(this.id)
+    },
+
+    begin(id: GameId, seed: number = Date.now()) {
       const { data, learnerId } = useLearningStore()
       const random = seededRandom(seed)
-      const sources = wordSources(random)
-      const words = wordOrder(sources, WORDS_READY)
+      const words = this.reward ? wordsOfReward(this.reward, random) : wordsForAll(random)
       const pace = paceOf(data.attempts, learnerId)
       this.id = id
       this.bestBefore = this.bestOf(id)
@@ -131,7 +175,7 @@ export const useGameStore = defineStore('game', {
       this.wrongCode = null
       const from = cityReached(data.scores, learnerId)
       this.game = RULES[id].start({
-        ...{ words, line: lineSource(sources, words), pace, random, from, road: roadFrom },
+        ...{ ...words, pace, random, from, road: roadFrom },
       })
     },
 
@@ -187,8 +231,16 @@ export const useGameStore = defineStore('game', {
     resume() {
       this.isPaused = false
     },
+    /** At its end: on to the next part after a reward, or the same game again. */
+    goOn() {
+      const next = this.partAfter
+      if (!next) return this.again()
+      this.leave()
+      usePracticeStore().start(next)
+    },
     leave() {
       this.id = null
+      this.reward = null
       this.game = null
       this.isPaused = false
     },

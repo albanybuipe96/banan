@@ -20,7 +20,12 @@ const isBest = computed(() => game.game!.score > (game.bestBefore ?? 0))
       {{ t.games.best(id) }}: {{ t.games.score[id](game.bestBefore) }}
     </p>
     <div class="page-actions">
-      <button type="button" class="primary" @click="game.start(id)">{{ t.games.again }}</button>
+      <button v-if="game.partAfter" type="button" class="primary" @click="game.goOn()">
+        {{ t.result.nextLesson }}
+      </button>
+      <button type="button" :class="{ primary: !game.partAfter }" @click="game.again()">
+        {{ t.games.again }}
+      </button>
       <button type="button" @click="game.leave()">{{ t.practice.back }}</button>
     </div>
     <p class="enter-hint">{{ t.result.enterHint }}</p>

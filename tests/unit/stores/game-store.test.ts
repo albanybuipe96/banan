@@ -8,6 +8,7 @@ import { pressFor } from '@/domain/layouts/layouts'
 import { paceOf } from '@/domain/learners/games'
 import { useGameStore } from '@/stores/game-store'
 import { useLearningStore } from '@/stores/learning-store'
+import { usePracticeStore } from '@/stores/practice-store'
 import { useTextsStore } from '@/stores/texts-store'
 import { fakeStorage, practice } from '../../helpers/learning'
 
@@ -115,6 +116,47 @@ describe('the games', () => {
     expect((game.game as Journey).time).toBeLessThan(time)
     game.start('chain', 1)
     expect(game.guide).toBeNull()
+  })
+
+  it('reward a finished lesson with its keys, then lead to the next', async () => {
+    const [learning, game] = [useLearningStore(), useGameStore()]
+    const finished = (part: string) => learning.recordPractice(practice(learning.learnerId!, part))
+    for (const part of ['1-keys', '1-keys', '2-keys', '2-keys', '2-words', '2-words']) {
+      expect(game.rewardWaiting?.lesson === 2, part).toBe(false)
+      await finished(part)
+    }
+    game.startReward(game.rewardWaiting!, 1)
+    expect(game.id).toBe('chain')
+    expect(new Set(game.game!.setup.words.join(''))).toEqual(new Set('بتال'))
+    expect(game.learned.join('')).toBe('بتال')
+    lose()
+    type('ش')
+    expect(game.isOver).toBe(false)
+    while (!game.isOver) type('ش')
+    await Promise.resolve()
+    expect(game.rewardWaiting).toBeNull()
+    game.again()
+    expect([game.reward?.lesson, game.isOver]).toEqual([2, false])
+    game.goOn()
+    expect([game.id, game.reward]).toEqual([null, null])
+    expect(usePracticeStore().part).toEqual({ lesson: 3, kind: 'keys' })
+  })
+
+  it('show the vowels as learned in the reward of their lesson', async () => {
+    await startAt(26)
+    useGameStore().startReward({ lesson: 24, kind: 'words' }, 1)
+    expect(useGameStore().learned).toContain('\u064e')
+  })
+
+  it('from the panel have every key learned, and begin again when they end', async () => {
+    await startAt(16)
+    const game = useGameStore()
+    game.startReward({ lesson: 2, kind: 'words' }, 1)
+    game.start('chain', 1)
+    expect(game.reward).toBeNull()
+    expect(game.learned.length).toBeGreaterThan(20)
+    game.goOn()
+    expect(game.id).toBe('chain')
   })
 
   it('stand still while paused, for the keys too', async () => {
