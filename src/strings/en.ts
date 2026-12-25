@@ -2,6 +2,7 @@
 import type { ar } from './ar'
 import { common } from './en-common'
 import { games } from './en-games'
+import { journey } from './en-journey'
 import { learners } from './en-learners'
 import { panels } from './en-panels'
 import { path } from './en-path'
@@ -14,6 +15,7 @@ import { texts } from './en-texts'
 export const en: typeof ar = {
   common,
   games,
+  journey,
   learners,
   panels,
   path,

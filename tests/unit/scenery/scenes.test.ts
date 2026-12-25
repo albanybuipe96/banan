@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { seededRandom } from '@/domain/drills/random'
 import { CHAIN } from '@/domain/games/chain'
+import { CITIES } from '@/domain/games/cities'
 import type { GameBase, GameSetup } from '@/domain/games/game'
+import { JOURNEY, setOff } from '@/domain/games/journey'
 import { MEMORY } from '@/domain/games/memory'
 import { RACE } from '@/domain/games/race'
 import { RAIN } from '@/domain/games/rain'
@@ -25,6 +27,7 @@ const games = {
   chain: { ...CHAIN.start(setup), links: 23 },
   memory: { ...MEMORY.start(setup), remembered: 5 },
   race: { ...RACE.start(setup), typed: 4, won: 1 },
+  journey: { ...setOff(JOURNEY.start(setup)), typed: 4 },
 }
 
 describe('the scenes', () => {
@@ -45,6 +48,26 @@ describe('the scenes', () => {
       expect(names.filter((name) => name === 'save')).toHaveLength(
         names.filter((name) => name === 'restore').length,
       )
+    }
+  })
+
+  it('show every city of the journey, small from far away and large when it is reached', () => {
+    for (const city of CITIES.keys()) {
+      const scene = SCENES.journey()
+      scene.fit(SIZE, 1)
+      /** The city is the only thing whose size changes. */
+      const heights = () => {
+        const { brush, made } = fakeBrush()
+        scene.show(brush)
+        const sizes = made.filter(({ name }) => name === 'drawImage').map(({ args }) => args[4])
+        return Math.min(...(sizes as number[]))
+      }
+      const rest = JOURNEY.start({ ...setup, from: Math.max(city - 1, 0) })
+      const arrived = Object.assign({ ...rest }, { city })
+      scene.move(50, setOff(rest))
+      const far = heights()
+      for (let ms = 0; ms < 5000; ms += 50) scene.move(50, arrived)
+      expect(heights()).toBeGreaterThan(far * 3)
     }
   })
 

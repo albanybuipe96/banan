@@ -1,5 +1,6 @@
 /** What the games know of a learner: the scores, and the pace to begin from. */
 import type { Attempt, GameScore, LearningData } from '../../../shared/learning'
+import { LAST_CITY } from '../games/cities'
 import { CHARACTERS_IN_A_WORD } from '../typing/results'
 import { isInWords } from './summary'
 
@@ -7,6 +8,12 @@ export const withScore = (data: LearningData, score: GameScore): LearningData =>
   ...data,
   scores: [...data.scores, score],
 })
+
+/** The city to set off from: the last one reached, and the first again after the whole journey. */
+export function cityReached(all: readonly GameScore[], learnerId: string | null): number {
+  const last = all.filter((one) => one.game === 'journey' && one.learnerId === learnerId).at(-1)
+  return last && last.score < LAST_CITY ? last.score : 0
+}
 
 /** In characters a second. */
 const USUAL_PACE = 1

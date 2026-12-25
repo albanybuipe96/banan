@@ -1,6 +1,7 @@
 /** Every word of the interface in Arabic. The English set (en.ts) has the same keys. */
 import { common } from './ar-common'
 import { games } from './ar-games'
+import { journey } from './ar-journey'
 import { learners } from './ar-learners'
 import { panels } from './ar-panels'
 import { path } from './ar-path'
@@ -13,6 +14,7 @@ import { texts } from './ar-texts'
 export const ar = {
   common,
   games,
+  journey,
   learners,
   panels,
   path,

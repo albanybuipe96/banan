@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { Chain } from '@/domain/games/chain'
 import { wordOf } from '@/domain/games/chain'
+import type { Journey } from '@/domain/games/journey'
 import type { Rain } from '@/domain/games/rain'
 import { pressFor } from '@/domain/layouts/layouts'
 import { paceOf } from '@/domain/learners/games'
@@ -67,6 +68,47 @@ describe('the games', () => {
     game.start('chain', 2)
     expect([game.bestBefore, game.isOver]).toEqual([3, false])
     expect([game.bestOf('chain'), game.bestOf('rain')]).toEqual([3, null])
+  })
+
+  it('keep each city of the journey when it is reached, and go on from there', async () => {
+    await startAt(16)
+    const game = useGameStore()
+    const typeOn = (lines: number) => {
+      for (let i = 0; i < lines; i++) type((game.game as Journey).line)
+    }
+    game.start('journey', 1)
+    expect([game.isResting, game.stage]).toEqual([true, 'resting 0 0'])
+    game.setOff()
+    // lesson 16 lacks some of the letters of the maqāmah, so words of the lessons stand in
+    expect((game.game as Journey).saying).toBeNull()
+    typeOn(5)
+    expect([game.isResting, game.stage]).toEqual([false, 'road 0 5'])
+    expect(useLearningStore().data.scores).toEqual([])
+    typeOn(1)
+    await Promise.resolve()
+    // left on the road to the next, which was not reached
+    game.setOff()
+    typeOn(2)
+    game.leave()
+    expect(calls.filter((call) => call === 'score')).toHaveLength(1)
+    game.start('journey', 2)
+    expect(game.game).toMatchObject({ phase: 'resting', city: 1 })
+    game.setOff()
+    lose()
+    typeOn(1)
+    lose()
+    await Promise.resolve()
+    expect(game.isOver).toBe(true)
+    expect(calls.filter((call) => call === 'score')).toHaveLength(1)
+  })
+
+  it('take the journey along the maqāmāt when every letter is learned', async () => {
+    await startAt(26)
+    const game = useGameStore()
+    game.start('journey', 1)
+    game.setOff()
+    expect(game.game).toMatchObject({ saying: 0 })
+    expect((game.game as Journey).line).toBe('اقتعدت غارب الاغتراب وأنأتني المتربة عن الأتراب')
   })
 
   it('stand still while paused, for the keys too', async () => {

@@ -4,6 +4,7 @@ import { computed, onMounted, onUnmounted, watch, type Component } from 'vue'
 import type { GameId } from '../../../shared/learning'
 import ChainField from './ChainField.vue'
 import GameOver from './GameOver.vue'
+import JourneyField from './JourneyField.vue'
 import MemoryField from './MemoryField.vue'
 import RaceField from './RaceField.vue'
 import RainField from './RainField.vue'
@@ -25,6 +26,7 @@ const FIELDS: Record<GameId, Component> = {
   chain: ChainField,
   memory: MemoryField,
   race: RaceField,
+  journey: JourneyField,
 }
 
 const props = defineProps<{ id: GameId }>()
@@ -32,6 +34,12 @@ const store = useGameStore()
 const learning = useLearningStore()
 const panel = usePanelStore()
 const look = computed(() => ({ ...learning.keyboardLook, hands: false }))
+
+/** A journey goes on from the last city, so that the furthest is mostly the one one is in. */
+const isBestShown = computed(
+  () =>
+    store.bestBefore !== null && (props.id !== 'journey' || store.bestBefore > store.game!.score),
+)
 
 const pauseWhenHidden = () => document.hidden && store.pause()
 watch(
@@ -48,6 +56,7 @@ useTypingKeys((press) => {
   if (press.code === 'Escape') store.leave()
   else if (isEnter && store.isOver) store.start(props.id)
   else if (isEnter && store.isPaused) store.resume()
+  else if (isEnter && store.isResting) store.setOff()
   else return store.press(press)
   return true
 })
@@ -67,8 +76,8 @@ useTypingKeys((press) => {
         />
       </span>
       <b class="game-bar-score">{{ t.games.score[id](store.game.score) }}</b>
-      <small v-if="store.bestBefore !== null">
-        {{ t.games.best }}: {{ t.games.score[id](store.bestBefore) }}
+      <small v-if="isBestShown">
+        {{ t.games.best(id) }}: {{ t.games.score[id](store.bestBefore!) }}
       </small>
       <button
         v-if="!store.isOver"
@@ -80,7 +89,7 @@ useTypingKeys((press) => {
       </button>
     </header>
     <div class="game-field" :class="{ paused: store.isPaused }">
-      <GameOver v-if="store.isOver" :id="id" :score="store.game.score" />
+      <GameOver v-if="store.isOver && id !== 'journey'" :id="id" :score="store.game.score" />
       <component :is="FIELDS[id]" v-else :game="store.game" />
       <p v-if="store.isPaused && !panel.open" class="game-paused">{{ t.practice.paused }}</p>
     </div>
