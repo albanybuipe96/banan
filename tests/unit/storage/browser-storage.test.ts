@@ -50,10 +50,13 @@ describe('the browser storage', () => {
 
   it('gives learners from before the choice was there the keyboard as it comes', async () => {
     const { keyboard, ...before } = learner('a')
-    const odd = { ...learner('b'), keyboard: { hands: false, latin: 'yes' } }
+    const odd = { ...learner('b'), keyboard: { hands: false, faintness: 400, latin: 'yes' } }
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners: [before, odd] }))
     const { learners } = await new BrowserStorage().load()
-    expect(learners.map((one) => one.keyboard)).toEqual([keyboard, { hands: false, latin: true }])
+    expect(learners.map((one) => one.keyboard)).toEqual([
+      keyboard,
+      { hands: false, faintness: 0, latin: true },
+    ])
   })
 
   it('answers false when the browser refuses', async () => {

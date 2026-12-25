@@ -19,7 +19,8 @@ them all again. The app and its tests don't need it: the pictures are committed.
 
 ## Changing them
 
-- **How see-through they are** is one number: `opacity` in `styles/hands.css`.
+- **How see-through they are** is the learner's choice, from `most` to `least` in `OPACITY`
+  (`domain/keyboard/hands.ts`): as they come, down to barely there.
 - **The skin's colour** is at the top of `paint` in `hand.c`; **the size of the hand** is `S`.
 - If a key moves or changes finger, render again. A test compares the pictures with the keys the
   hands can reach, but it can't see that a key has moved.

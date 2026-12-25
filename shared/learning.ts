@@ -9,11 +9,17 @@ export type LayoutId = 'mac' | 'windows'
 export interface KeyboardLook {
   /** Hands drawn over the keys, showing the finger to use. */
   hands: boolean
+  /** How much fainter the hands are than they come: 0 as they come, 100 barely there. */
+  faintness: number
   /** The Latin letters printed beside the Arabic ones. */
   latin: boolean
 }
 
-export const DEFAULT_KEYBOARD_LOOK: KeyboardLook = { hands: true, latin: true }
+export const DEFAULT_KEYBOARD_LOOK: KeyboardLook = {
+  hands: true,
+  faintness: 0,
+  latin: true,
+}
 
 export interface Learner {
   id: string

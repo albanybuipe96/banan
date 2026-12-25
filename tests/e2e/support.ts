@@ -19,7 +19,7 @@ export async function openAsLearner(
         id: 'a',
         name: 'سعاد',
         layout,
-        keyboard: { hands: true, latin: true },
+        keyboard: { hands: true, faintness: 0, latin: true },
         createdAt: at,
       },
     ],

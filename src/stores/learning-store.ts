@@ -70,6 +70,11 @@ export const useLearningStore = defineStore('learning', {
       await this.choose(learner.id)
     },
 
+    /** Shows a look while it is being chosen; `changeLearner` keeps it. */
+    tryKeyboardLook(keyboard: KeyboardLook) {
+      if (this.learner) this.data = withLearner(this.data, { ...this.learner, keyboard })
+    },
+
     async changeLearner(id: string, changes: Partial<Omit<Learner, 'id' | 'createdAt'>>) {
       const before = this.learners.find((learner) => learner.id === id)
       if (!before) return

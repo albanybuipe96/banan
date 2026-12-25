@@ -60,7 +60,11 @@ describe('the database', () => {
     }
     expect(page.keyDays[0]).toMatchObject({ character: 'ب', presses: 20, slips: 2, time: 6000 })
     // changing a learner keeps what the learner did
-    const changed = { ...a, name: 'مريم بنت علي', keyboard: { hands: false, latin: true } }
+    const changed = {
+      ...a,
+      name: 'مريم بنت علي',
+      keyboard: { hands: false, faintness: 40, latin: true },
+    }
     writeLearner(db, changed)
     step(withLearner(page, changed))
     writeLastLearner(db, 'a')

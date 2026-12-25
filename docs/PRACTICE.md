@@ -21,7 +21,7 @@ with the real one.
   word on it if it types nothing. Every row is 15 keys wide. The keys are laid out as on American
   keyboards; European ones differ a little (a tall Return, a key beside the left Shift).
 - **`domain/keyboard/hands.ts`** says what each hand does: rests, presses a key, or holds Shift for
-  the other. `HandsView.vue` shows the picture of it, very see-through (`styles/hands.css`), so that
+  the other. `HandsView.vue` shows the picture of it, very see-through (`handsOpacity`), so that
   the letters are read through the hands. How the pictures are made is in [HANDS.md](HANDS.md).
 - **`KeyCap.vue`** is one key: what it types, what it types with Shift above, and its Latin letter.
   What isn't learned yet is written faintly. The key to press shows only what it is to type, above
@@ -29,7 +29,8 @@ with the real one.
 - **`composables/use-pressed-keys.ts`** hears the real keys go down and up.
 - All sizes are in `--u` (`styles/keyboard.css`), a key's width, which follows the window.
 
-The learner can hide the hands and the Latin letters in the settings (`learner.keyboard`). Without
+In the settings the learner can hide the hands, make them fainter still, and hide the Latin letters
+(`learner.keyboard`). Without
 the hands, a line of colour under each learned key tells its finger.
 
 The end-to-end tests find a key by `data-code`, the one to press by `.next`, and Shift by `.held`.
