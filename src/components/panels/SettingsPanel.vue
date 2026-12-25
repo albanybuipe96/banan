@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // The settings: the keyboard now, and those still to come, by name.
 import { computed } from 'vue'
-import type { FontId, Fonts, Learner } from '../../../shared/learning'
+import type { BackgroundId, FontId, Fonts, Learner } from '../../../shared/learning'
+import BackgroundChoice from './BackgroundChoice.vue'
 import FontPicker from './FontPicker.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import LayoutChoice from '@/components/learners/LayoutChoice.vue'
@@ -14,12 +15,18 @@ const COMING = ['themes', 'language', 'textSize', 'marks'] as const
 
 const learning = useLearningStore()
 
-const change = (changes: Partial<Pick<Learner, 'layout' | 'keyboard' | 'fonts'>>) => {
+const change = (
+  changes: Partial<Pick<Learner, 'layout' | 'keyboard' | 'fonts' | 'background'>>,
+) => {
   if (learning.learner) void learning.changeLearner(learning.learner.id, changes)
 }
 const layout = computed<LayoutId>({
   get: () => learning.layout.id,
   set: (id) => change({ layout: id }),
+})
+const background = computed<BackgroundId>({
+  get: () => learning.background,
+  set: (choice) => change({ background: choice }),
 })
 const toggle = (look: 'hands' | 'latin') =>
   change({ keyboard: { ...learning.keyboardLook, [look]: !learning.keyboardLook[look] } })
@@ -78,6 +85,8 @@ const interfaceFont = fontFor('interface')
     >
       {{ t.panels.keyboardLooks.latin }}
     </button>
+    <h3>{{ t.panels.background }}</h3>
+    <BackgroundChoice v-model="background" />
     <h3>{{ t.panels.fonts }}</h3>
     <FontPicker v-model="textsFont" :label="t.panels.fontFor.texts" :fonts="FONTS" />
     <FontPicker

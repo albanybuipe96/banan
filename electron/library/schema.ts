@@ -54,4 +54,8 @@ export const MIGRATIONS: string[] = [
     game TEXT NOT NULL, score INTEGER NOT NULL, at TEXT NOT NULL);
   CREATE INDEX ix_game_scores_learner ON game_scores(learner_id);
   `,
+  // 8: what each learner has behind the app (null means as it comes)
+  `
+  ALTER TABLE learners ADD COLUMN background TEXT;
+  `,
 ]

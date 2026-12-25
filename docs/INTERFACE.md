@@ -6,7 +6,7 @@ What the look is and why is in `docs/PLAN.md`, section 5.
 
 - The colours and the glass itself are variables in `styles/base.css` (`--glass…`). A new look, or
   the night one, begins there.
-- `AppBackdrop.vue` draws the stars that the glass is held up to. Without something behind it, glass
+- `AppBackdrop.vue` shows what the glass is held up to (see below). Without something behind it, glass
   is only a pale box.
 - **The text to type is on real glass** (`components/glass/`). `lens-map.ts` works out how a thick
   pane with a rounded bevel bends light (Snell's law) and gives it as a picture; `use-lens.ts` draws
@@ -28,6 +28,23 @@ What the look is and why is in `docs/PLAN.md`, section 5.
 
 - **Cards have a tallest size** (`--tallest` in `styles/path.css`), so that a tall window leaves room
   below them instead of drawing them out.
+
+## What is behind the app
+
+The learner chooses it in the settings (`Learner.background`): the family's stars, or a valley. Both
+are painted in code (`src/scenery/`) and are a `Backdrop` (`backdrop.ts`): they live by themselves
+(`move`), and answer the typing: `travel` for each character, `shine` for a finished line, `shade` for a
+mistake.
+
+- **The stars** (`stars.ts`) turn, ring within ring, with a light passing through them. Typing turns
+  them faster; a finished line sends a wave of gold through them.
+- **The valley** (`valley.ts`, painted in `valley-lands.ts`) has four lights (`valley-hours.ts`): dawn,
+  day, sunset and night. It follows the clock, or stays at one. Typing carries one through it.
+- At sunset and at night `data-light="dim"` on the page makes the glass whiter
+  (`styles/background.css`), so that what is written on it stays clear.
+- **Typing never waits for it:** `pace.ts` shows it less often where showing it is slow. It rests while a
+  game, which has its own scene, is played.
+- With the computer's setting for little motion it is a picture.
 
 ## Fonts
 

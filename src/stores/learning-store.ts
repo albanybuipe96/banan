@@ -4,10 +4,12 @@
  */
 import { defineStore } from 'pinia'
 import {
+  DEFAULT_BACKGROUND,
   DEFAULT_FONTS,
   DEFAULT_KEYBOARD_LOOK,
   DEFAULT_SOUNDS,
   nothingSaved,
+  type BackgroundId,
   type FinishedPractice,
   type Fonts,
   type KeyboardLook,
@@ -52,6 +54,9 @@ export const useLearningStore = defineStore('learning', {
     sounds(): Sounds {
       return this.learner?.sounds ?? DEFAULT_SOUNDS
     },
+    background(): BackgroundId {
+      return this.learner?.background ?? DEFAULT_BACKGROUND
+    },
     layout(): KeyboardLayout {
       return LAYOUTS[this.learner?.layout ?? 'mac']
     },
@@ -84,6 +89,7 @@ export const useLearningStore = defineStore('learning', {
         keyboard: { ...DEFAULT_KEYBOARD_LOOK },
         fonts: { ...DEFAULT_FONTS },
         sounds: { ...DEFAULT_SOUNDS },
+        background: DEFAULT_BACKGROUND,
         startsAt: 1,
         createdAt: now.toISOString(),
       }

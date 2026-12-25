@@ -22,6 +22,7 @@ export async function openAsLearner(
         keyboard: { hands: true, faintness: 0, latin: true },
         fonts: { texts: 'amiri', interface: 'own' },
         sounds: { keys: 'soft', keysVolume: 70, music: true, musicVolume: 50 },
+        background: 'stars',
         startsAt: 1,
         createdAt: at,
       },

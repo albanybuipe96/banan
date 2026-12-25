@@ -1,0 +1,53 @@
+/* What is behind the app (AppBackdrop.vue), and choosing it (BackgroundChoice.vue). */
+/* over a dim valley the glass is whiter, so that what is written on it stays as clear */
+[data-light='dim'] {
+  --glass: rgb(249 248 251 / 83%);
+  --glass-tile: rgb(255 255 255 / 66%);
+  --glass-strong: rgb(252 251 253 / 94%);
+}
+[data-light='bright'] {
+  --glass: rgb(255 255 255 / 64%);
+}
+[data-light='dim'] .glass-lens .glass-body {
+  background:
+    radial-gradient(
+      ellipse 66% 82% at 50% 50%,
+      rgb(255 255 255 / 80%) 40%,
+      rgb(255 255 255 / 58%) 75%,
+      rgb(255 255 255 / 16%)
+    ),
+    rgb(240 244 250 / 10%);
+}
+/* what lies on the valley itself, without a sheet of glass */
+[data-light] .stage-ribbon,
+[data-light] .practice-bar > *,
+[data-light] .finger-tip {
+  background: rgb(255 255 255 / 84%);
+}
+
+.backgrounds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.backgrounds button {
+  display: grid;
+  gap: 4px;
+  padding: 5px 5px 3px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  font-size: 0.92rem;
+}
+.backgrounds button:hover {
+  border-color: var(--gold);
+}
+.backgrounds button[aria-checked='true'] {
+  background: var(--gold-wash);
+  border-color: var(--gold);
+}
+.backgrounds i {
+  height: 44px;
+  border-radius: 10px;
+}

@@ -67,6 +67,18 @@ export const DEFAULT_SOUNDS: Sounds = {
   musicVolume: 50,
 }
 
+/** What is behind the app: the family's stars, or the valley as the clock goes or at one hour. */
+export type BackgroundId = 'stars' | 'clock' | 'dawn' | 'day' | 'dusk' | 'night'
+export const BACKGROUNDS: readonly BackgroundId[] = [
+  'stars',
+  'clock',
+  'dawn',
+  'day',
+  'dusk',
+  'night',
+]
+export const DEFAULT_BACKGROUND: BackgroundId = 'stars'
+
 export interface Learner {
   id: string
   name: string
@@ -75,6 +87,7 @@ export interface Learner {
   keyboard: KeyboardLook
   fonts: Fonts
   sounds: Sounds
+  background: BackgroundId
   /** The lesson the placement test put the learner at; 1 without it. What is before is open. */
   startsAt: number
   /** When the learner was added (ISO date and time). */
