@@ -2,7 +2,23 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-bottom: 20px;
+  /* all that the bar leaves of the window; the hands come in from below its edge */
+  height: calc(100vh - 72px);
+  overflow: clip;
+}
+/* the glass has the room between, and stands in the middle of it */
+.practice-space {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+.practice-page > .keyboard {
+  flex: none;
+  margin-bottom: calc(var(--u) * 0.55);
 }
 
 .stage-ribbon {
@@ -32,7 +48,7 @@
 }
 .practice-line {
   font-family: var(--font-letters);
-  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-size: clamp(2.2rem, min(4.4vw, 6.6vh), 5rem);
   line-height: 1.8;
   white-space: pre-wrap;
 }
@@ -45,7 +61,7 @@
   width: fit-content;
   max-width: 62ch;
   margin-inline: auto;
-  font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+  font-size: clamp(1.3rem, min(2.1vw, 3.6vh), 2.5rem);
   line-height: 1.85;
   text-align: start;
 }
@@ -67,18 +83,18 @@
   border-radius: 8px;
 }
 .run-waiting {
-  color: #55635c;
+  color: #44534b;
 }
 .practice-next-line {
   min-height: 1.8em;
   font: 1.5rem/1.8 var(--font-letters);
-  color: #64736b;
+  color: #52615a;
 }
 
 .practice-source {
   min-height: 1.8em;
   font: 0.98rem/1.8 var(--font-text);
-  color: #64736b;
+  color: #52615a;
 }
 
 .practice-stats {
@@ -105,7 +121,7 @@
 }
 
 /* straight on the backdrop, so each brings a little glass of its own to be read on */
-.practice-page > .practice-stats,
+.practice-space > .practice-stats,
 .finger-tip {
   /* the hands go on under it */
   position: relative;
@@ -115,7 +131,7 @@
   border-radius: 99px;
 }
 .finger-tip {
-  margin-top: 12px;
+  margin-bottom: 12px;
   color: var(--ink-muted);
 }
 .finger-tip.wrong {
@@ -133,7 +149,7 @@
   flex: 1;
   padding: 30px 0;
 }
-.result-page .glass-page {
+.result-page .glass-pane {
   width: min(760px, 100% - 48px);
   padding-block: 28px;
 }
@@ -163,13 +179,10 @@
 
 /* A short window: everything a little tighter, so that the keyboard never needs scrolling to. */
 @media (max-height: 800px) {
-  .practice-page {
-    padding-bottom: 6px;
-  }
   .stage-ribbon {
     margin: 4px 0 10px;
   }
-  .practice-page .glass-page {
+  .practice-page .glass-pane {
     padding-block: 8px 4px;
   }
   .practice-line {
@@ -189,6 +202,13 @@
     font-size: 1.2rem;
   }
   .finger-tip {
-    margin-top: 4px;
+    margin-bottom: 6px;
+  }
+}
+/* Smaller than the desktop app allows, a phone, or a page zoomed far in: there it scrolls. */
+@media (max-width: 699px), (max-height: 599px) {
+  .practice-page {
+    height: auto;
+    min-height: calc(100vh - 72px);
   }
 }

@@ -8,14 +8,23 @@ What the look is and why is in `docs/PLAN.md`, section 5.
   the night one, begins there.
 - `AppBackdrop.vue` draws the stars that the glass is held up to. Without something behind it, glass
   is only a pale box.
+- **The text to type is on real glass** (`components/glass/`). `lens-map.ts` works out how a thick
+  pane with a rounded bevel bends light (Snell's law) and gives it as a picture; `use-lens.ts` draws
+  it at the pane's size, and `GlassPane.vue` bends what is behind with it, blue a little more than
+  red. `styles/glass-pane.css` adds the light on the glass. It is clear at the rim, where it is
+  seen, and milky in the middle, where it is read through: keep it so. Only Chromium (the desktop
+  app, Chrome, Edge) can do this; elsewhere the pane is frosted. How far it bends is `BEVEL` and
+  `THICKNESS`.
 - **Blur is costly.** Only large sheets have it (`.glass-page`, `.chapter`, the bar, the
   side panel). Tiles on a sheet are lighter, with no `backdrop-filter`.
 - **No page scrolls** in the desktop window, down to its smallest size. The path page shares out the
   height it has (`styles/path.css`): the lessons stand in rows of five, so `CHAPTERS` keeps its
   chapters in fives. Sizes on a lesson's tile follow the tile (`cqh`, `cqw`). In a window smaller
   than the app allows, on a phone or when zoomed far in, it scrolls.
-- The practice page must fit its window without scrolling, down to 1000 × 670: an end-to-end test
-  checks it.
+- The practice page is as tall as its window, down to 1000 × 670. The keyboard lies at the bottom, as
+  on a desk, and the hands come in from below the window's edge; the glass stands in the middle of
+  the room above. What doesn't fit would be cut off, so the end-to-end tests check every part
+  (`practiceOverflow`).
 
 ## Icons
 

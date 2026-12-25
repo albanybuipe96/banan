@@ -1,7 +1,7 @@
 /* The keyboard on the screen: slim white keys on a pale metal body, as wide as the page allows.
    Everything is measured in --u, the width of a letter's key with the gap after it. */
 .keyboard {
-  --u: clamp(40px, min(6vw, 7.6vh), 74px);
+  --u: clamp(40px, min(6vw, 7.6vh), 92px);
   --key-gap: calc(var(--u) * 0.09);
   padding: calc(var(--u) * 0.2);
   background: linear-gradient(#f3f6f4, #dbe2de 55%, #cdd6d1);

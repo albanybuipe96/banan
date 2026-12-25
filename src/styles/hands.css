@@ -5,7 +5,6 @@
   /* clip, not hidden: nothing in it may be scrolled to either */
   overflow: clip;
   pointer-events: none;
-  mask-image: linear-gradient(#000 78%, transparent 99%);
 }
 .hand {
   position: absolute;

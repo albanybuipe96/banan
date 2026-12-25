@@ -30,3 +30,5 @@
 - Sentences, paragraphs and essays (lessons 26 to 35), with their sources in sight. Here mistakes
   stay, and are corrected with Backspace. An essay left in the middle can be gone on with.
 - The path has two pages: the letters and signs, and the texts.
+- The keyboard lies at the bottom of the window, larger where there is room, and the text stands above
+  it on a pane of clear glass that bends what is behind it at its edges.

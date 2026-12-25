@@ -1,10 +1,12 @@
 <script setup lang="ts">
-// Practice: the text in its frame, how it is going, the keyboard and the finger to use.
+// Practice: the text on its glass and how it is going, and at the bottom, as on a desk, the finger to
+// use and the keyboard.
 import { computed } from 'vue'
 import FingerTip from './FingerTip.vue'
 import PracticeStats from './PracticeStats.vue'
 import PracticeText from './PracticeText.vue'
 import StageRibbon from './StageRibbon.vue'
+import GlassPane from '@/components/glass/GlassPane.vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
 import { isText, keysLearnedBy, textKind, topicOf, type LessonPart } from '@/domain/path/lessons'
@@ -44,27 +46,29 @@ useTypingKeys((press, now) => {
 <template>
   <main class="practice-page">
     <StageRibbon :current="stage" />
-    <section class="glass-page">
-      <h1>{{ heading }}</h1>
-      <PracticeText
-        v-if="practice.session"
-        :session="practice.session"
-        :next-line="practice.nextLine"
-        :source="practice.source"
-      />
-    </section>
-    <PracticeStats />
+    <div class="practice-space">
+      <GlassPane>
+        <h1>{{ heading }}</h1>
+        <PracticeText
+          v-if="practice.session"
+          :session="practice.session"
+          :next-line="practice.nextLine"
+          :source="practice.source"
+        />
+      </GlassPane>
+      <PracticeStats />
+    </div>
+    <FingerTip
+      :character="practice.nextCharacter"
+      :is-wrong="practice.isWrong"
+      :press="practice.nextPress"
+    />
     <KeyboardView
       :layout="learning.layout"
       :learned="learned"
       :next="practice.nextPress"
       :wrong-code="practice.wrongCode"
       :look="learning.keyboardLook"
-    />
-    <FingerTip
-      :character="practice.nextCharacter"
-      :is-wrong="practice.isWrong"
-      :press="practice.nextPress"
     />
   </main>
 </template>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openAsLearner, openPart, pressNext, typeToTheEnd } from './support'
+import { openAsLearner, openPart, practiceOverflow, pressNext, typeToTheEnd } from './support'
 
 /** Every part before this lesson. */
 const before = (lesson: number) =>
@@ -97,11 +97,7 @@ test('the practice page fits its window, even with tashkīl and all the keys', a
     { width: 1000, height: 670 },
   ]) {
     await page.setViewportSize(size)
-    const over = await page.evaluate(() => {
-      const { scrollHeight, clientHeight, scrollWidth, clientWidth } = document.documentElement
-      return [scrollHeight - clientHeight, scrollWidth - clientWidth]
-    })
-    expect(over, JSON.stringify(size)).toEqual([0, 0])
+    expect(await practiceOverflow(page), JSON.stringify(size)).toEqual([])
   }
 })
 

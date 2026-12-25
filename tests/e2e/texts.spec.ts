@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openAsLearner, openPart, pressNext, typeToTheEnd } from './support'
+import { openAsLearner, openPart, practiceOverflow, pressNext, typeToTheEnd } from './support'
 
 /** Every part of the main path before a lesson. */
 const before = (lesson: number): string[] =>
@@ -69,7 +69,7 @@ for (const size of [
     for (const lesson of [30, 32, 35]) {
       await openPart(page, lesson, 0)
       await expect(page.locator('.practice-line')).toBeVisible()
-      expect(await whatIsOver(), `${lesson}`).toEqual([0])
+      expect(await practiceOverflow(page), `${lesson}`).toEqual([])
       await page.keyboard.press('Escape')
     }
   })

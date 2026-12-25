@@ -2,6 +2,7 @@
 import './styles/fonts.css'
 import './styles/base.css'
 import './styles/glass.css'
+import './styles/glass-pane.css'
 import './styles/header.css'
 import './styles/panels.css'
 import './styles/learners.css'
