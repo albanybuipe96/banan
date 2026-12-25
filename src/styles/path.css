@@ -169,7 +169,8 @@
 }
 .lesson-card h3 {
   position: absolute;
-  inset: 2px 8px auto auto;
+  top: 2px;
+  inset-inline-start: 8px;
   display: flex;
   align-items: center;
   gap: 3px;
@@ -275,45 +276,4 @@
 }
 .lesson-part:disabled .passes {
   opacity: 0.45;
-}
-
-/* the smallest windows: the dots stand beside the word instead of under it */
-@container (max-height: 84px) {
-  .lesson-part {
-    flex-direction: row;
-    gap: 5px;
-    padding: 0 2px;
-    font-size: 0.75rem;
-  }
-  .lesson-part .passes {
-    flex-direction: column;
-    gap: 2px;
-  }
-}
-
-/* A window smaller than the desktop app allows, a phone, or a page zoomed far in: there the path
-   scrolls, for the letters matter more than fitting. */
-@media (max-width: 899px), (max-height: 599px) {
-  .path-page {
-    display: block;
-    max-height: none;
-  }
-  .path-page .next-step {
-    max-height: none;
-  }
-  .chapters {
-    grid-auto-rows: auto;
-    margin-top: var(--gap);
-  }
-  .lesson-card {
-    min-height: 112px;
-  }
-}
-@media (max-width: 699px) {
-  .chapter {
-    grid-column: 1 / -1;
-  }
-  .lesson-cards {
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  }
 }

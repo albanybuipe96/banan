@@ -82,7 +82,7 @@ describe('the database', () => {
       keyboard: { hands: false, faintness: 40, latin: true },
       fonts: { texts: 'katibeh', interface: 'reem-kufi' },
       background: 'dusk',
-      choices: { theme: 'wine', textSize: 'large', marks: 'strict' },
+      choices: { theme: 'wine', textSize: 'large', marks: 'strict', language: 'en' },
       startsAt: 16,
       sounds: { keys: 'wood', keysVolume: 10, music: false, musicVolume: 20 },
     }

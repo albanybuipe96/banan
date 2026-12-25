@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import AppHeader from '@/components/common/AppHeader.vue'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePanelStore } from '@/stores/panel-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 import { fakeStorage } from '../../helpers/learning'
 
 beforeEach(async () => {

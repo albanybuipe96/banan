@@ -17,7 +17,7 @@ import { useLearningStore } from '@/stores/learning-store'
 import { usePanelStore } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const learning = useLearningStore()
 const progress = useProgressStore()

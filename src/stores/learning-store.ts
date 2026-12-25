@@ -60,7 +60,10 @@ export const useLearningStore = defineStore('learning', {
       return this.learner?.background ?? DEFAULT_BACKGROUND
     },
     choices(): Choices {
-      return this.learner?.choices ?? DEFAULT_CHOICES
+      if (this.learner) return this.learner.choices
+      // the list of learners is in the look and language of the one who was here last
+      const last = this.learners.find(({ id }) => id === this.data.lastLearnerId)
+      return last?.choices ?? DEFAULT_CHOICES
     },
     layout(): KeyboardLayout {
       return LAYOUTS[this.learner?.layout ?? 'mac']
@@ -95,7 +98,7 @@ export const useLearningStore = defineStore('learning', {
         fonts: { ...DEFAULT_FONTS },
         sounds: { ...DEFAULT_SOUNDS },
         background: DEFAULT_BACKGROUND,
-        choices: { ...DEFAULT_CHOICES },
+        choices: { ...DEFAULT_CHOICES, language: this.choices.language },
         startsAt: 1,
         createdAt: now.toISOString(),
       }

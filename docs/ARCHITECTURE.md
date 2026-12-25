@@ -24,7 +24,7 @@ src/
   stores/        Pinia stores: the only place state changes
   storage/       saving: the desktop database or the browser
   composables/   listening to the keyboard
-  strings/       every word of the interface
+  strings/       every word of the interface, in Arabic (ar-*) and English (en-*)
   styles/        one stylesheet per area; the colours and type are in base.css
   assets/        fonts (with their licences) and the star pattern
 tests/           unit/ (Vitest), e2e/ (Playwright)

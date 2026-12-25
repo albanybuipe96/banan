@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { isKeySound, KEY_SOUNDS, pitchOf, renderKeySound } from '@/domain/sounds/key-sounds'
 import { evenGain, gainOf } from '@/domain/sounds/loudness'
 import { trackAfter, trackName } from '@/domain/sounds/tracks'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const RATE = 48_000
 const sounds = Object.keys(KEY_SOUNDS) as (keyof typeof KEY_SOUNDS)[]

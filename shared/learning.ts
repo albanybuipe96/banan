@@ -84,18 +84,28 @@ export type TextSize = 'small' | 'usual' | 'large'
 /** How much mastery asks for. */
 export type MarksLevel = 'gentle' | 'usual' | 'strict'
 
+export type LanguageId = 'ar' | 'en'
+
 /** Smaller choices, kept together. */
 export interface Choices {
   theme: ThemeId
   textSize: TextSize
   marks: MarksLevel
+  /** Of the interface: what is typed is always Arabic. */
+  language: LanguageId
 }
 export const CHOICES: { readonly [Name in keyof Choices]: readonly Choices[Name][] } = {
   theme: ['green', 'lapis', 'wine', 'night'],
   textSize: ['small', 'usual', 'large'],
   marks: ['gentle', 'usual', 'strict'],
+  language: ['ar', 'en'],
 }
-export const DEFAULT_CHOICES: Choices = { theme: 'green', textSize: 'usual', marks: 'usual' }
+export const DEFAULT_CHOICES: Choices = {
+  theme: 'green',
+  textSize: 'usual',
+  marks: 'usual',
+  language: 'ar',
+}
 
 export interface Learner {
   id: string

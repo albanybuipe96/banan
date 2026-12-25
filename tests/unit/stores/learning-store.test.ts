@@ -32,6 +32,20 @@ describe('the learners', () => {
     expect(calls).toEqual(['learner', 'last', 'learner', 'remove'])
   })
 
+  it('are asked for in the language of the last, which a new one gets too', async () => {
+    const store = useLearningStore()
+    const english = learner('b')
+    english.choices.language = 'en'
+    const saved = { ...nothingSaved(), learners: [learner('a'), english], lastLearnerId: 'b' }
+    await store.start(fakeStorage(saved).storage)
+    expect(store.learner).toBeNull()
+    expect(store.choices.language).toBe('en')
+    await store.addLearner('Aisha', 'mac')
+    expect(store.learner?.choices.language).toBe('en')
+    await store.choose('a')
+    expect(store.choices.language).toBe('ar')
+  })
+
   it('are told when saving fails, and when it works again', async () => {
     const store = useLearningStore()
     const { storage, state } = fakeStorage()

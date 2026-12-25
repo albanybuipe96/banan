@@ -5,7 +5,7 @@ import { practiceDays } from '@/domain/progress/by-day'
 import { accuracyTicks, plot, span, speedTicks } from '@/domain/progress/chart'
 import { keyStates, totalsSince } from '@/domain/progress/key-state'
 import { dayBefore, daysBetween, firstDayOf } from '@/domain/progress/periods'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const attempt = (day: string, part: string, accuracy: number, speed: number): Attempt => ({
   learnerId: 'a',
@@ -45,7 +45,15 @@ describe('the days of practice', () => {
 })
 
 describe('a chart', () => {
-  const area = { width: 110, height: 120, right: 10, left: 0, top: 10, bottom: 10 }
+  const area = {
+    isRightToLeft: true,
+    width: 110,
+    height: 120,
+    right: 10,
+    left: 0,
+    top: 10,
+    bottom: 10,
+  }
 
   it('goes from the first practice, on the right, to today, on the left', () => {
     const values = [
@@ -59,6 +67,8 @@ describe('a chart', () => {
       [100, 110],
       [50, 10],
     ])
+    const { points: inEnglish } = plot(values, [0, 10], across, { ...area, isRightToLeft: false })
+    expect(inEnglish.map(({ x }) => x)).toEqual([0, 50])
     // a first day alone is not stretched over the whole chart
     expect(span([{ day: '2026-12-25', value: 1 }], '2026-12-25')[0]).toBe('2026-12-19')
   })

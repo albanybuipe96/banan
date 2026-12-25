@@ -5,7 +5,7 @@ import type { Learner } from '../../../shared/learning'
 import LearnerForm from './LearnerForm.vue'
 import { useLearningStore } from '@/stores/learning-store'
 import { useProgressStore } from '@/stores/progress-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const learning = useLearningStore()
 const progress = useProgressStore()

@@ -8,7 +8,7 @@ import type { KeyboardProps } from './keyboard-props'
 import { usePressedKeys } from '@/composables/use-pressed-keys'
 import { KEY_ROWS } from '@/domain/keyboard/key-rows'
 import { placeOf } from '@/domain/layouts/key-places'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const props = defineProps<KeyboardProps>()
 const pressed = usePressedKeys()

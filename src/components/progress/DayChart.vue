@@ -1,11 +1,24 @@
 <script setup lang="ts">
 // One measure, day by day: a line, its last value above it, and any other day's under the pointer
-// (or the arrow keys). The oldest day is on the right, as the page is read.
+// (or the arrow keys). The oldest day is where the reading begins.
 import { computed, ref } from 'vue'
 import { plot, type DayValue } from '@/domain/progress/chart'
-import { t } from '@/strings/ar'
+import { currentLanguage, t } from '@/strings'
 
-const AREA = { width: 410, height: 150, right: 42, left: 10, top: 10, bottom: 8 }
+const isRightToLeft = computed(() => currentLanguage() === 'ar')
+/** The numbers stand where the reading begins. */
+const area = computed(() => {
+  const [right, left] = isRightToLeft.value ? [42, 10] : [10, 42]
+  return {
+    width: 410,
+    height: 150,
+    right,
+    left,
+    top: 10,
+    bottom: 8,
+    isRightToLeft: isRightToLeft.value,
+  }
+})
 
 const props = defineProps<{
   title: string
@@ -19,7 +32,7 @@ const props = defineProps<{
   empty: string
 }>()
 
-const drawn = computed(() => plot(props.values, props.ticks, props.span, AREA))
+const drawn = computed(() => plot(props.values, props.ticks, props.span, area.value))
 const path = computed(() =>
   drawn.value.points.map(({ x, y }, index) => `${index ? 'L' : 'M'}${x} ${y}`).join(''),
 )
@@ -33,13 +46,14 @@ const shown = computed(() => {
 
 function pointAt(event: PointerEvent) {
   const box = (event.currentTarget as SVGElement).getBoundingClientRect()
-  const x = ((event.clientX - box.left) / box.width) * AREA.width
+  const x = ((event.clientX - box.left) / box.width) * area.value.width
   const distances = drawn.value.points.map((point) => Math.abs(point.x - x))
   chosen.value = distances.indexOf(Math.min(...distances))
 }
 
-/** Left is later here. */
-function step(by: 1 | -1) {
+/** To the left is later in Arabic, and earlier in English. */
+function step(leftwards: 1 | -1) {
+  const by = isRightToLeft.value ? leftwards : -leftwards
   const last = props.values.length - 1
   chosen.value = Math.min(Math.max((chosen.value ?? last) + by, 0), last)
 }
@@ -56,7 +70,7 @@ function step(by: 1 | -1) {
     <p v-if="!values.length" class="chart-empty">{{ empty }}</p>
     <template v-else>
       <svg
-        :viewBox="`0 0 ${AREA.width} ${AREA.height}`"
+        :viewBox="`0 0 ${area.width} ${area.height}`"
         tabindex="0"
         role="img"
         :aria-label="title"
@@ -69,20 +83,20 @@ function step(by: 1 | -1) {
         <g v-for="tick in ticks" :key="tick">
           <line
             class="chart-grid"
-            :x1="AREA.left"
-            :x2="AREA.width - AREA.right"
+            :x1="area.left"
+            :x2="area.width - area.right"
             :y1="drawn.yOf(tick)"
             :y2="drawn.yOf(tick)"
           />
-          <text class="chart-tick" :x="AREA.width - 2" :y="drawn.yOf(tick) + 4">
+          <text class="chart-tick" :x="isRightToLeft ? area.width - 2 : 2" :y="drawn.yOf(tick) + 4">
             {{ format(tick).split(' ')[0] }}
           </text>
         </g>
         <template v-if="mark">
           <line
             class="chart-mark"
-            :x1="AREA.left"
-            :x2="AREA.width - AREA.right"
+            :x1="area.left"
+            :x2="area.width - area.right"
             :y1="drawn.yOf(mark.value)"
             :y2="drawn.yOf(mark.value)"
           />
@@ -93,8 +107,8 @@ function step(by: 1 | -1) {
           class="chart-pointer"
           :x1="shown.x"
           :x2="shown.x"
-          :y1="AREA.top"
-          :y2="AREA.height - AREA.bottom"
+          :y1="area.top"
+          :y2="area.height - area.bottom"
         />
         <path class="chart-line" :d="path" />
         <circle

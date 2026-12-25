@@ -67,8 +67,10 @@
   cursor: default;
 }
 
-/* forward is to the left here */
-.primary .app-icon {
+/* the arrows are drawn as they point in English: forward is to the left in Arabic, and back to
+   the right */
+:dir(rtl) > .primary .app-icon,
+.header-back:dir(ltr) .app-icon {
   transform: scaleX(-1);
 }
 

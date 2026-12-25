@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A part of the app that isn't built yet: what it will do, said plainly.
 import type { PanelId } from '@/stores/panel-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 defineProps<{ id: Extract<PanelId, keyof typeof t.panels.coming> }>()
 </script>

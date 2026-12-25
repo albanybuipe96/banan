@@ -2,7 +2,7 @@
 // The theme, each choice in its own colours.
 import { CHOICES, type ThemeId } from '../../../shared/learning'
 import { STAR_LOOKS } from '@/scenery/star-colours'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const chosen = defineModel<ThemeId>({ required: true })
 

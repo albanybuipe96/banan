@@ -5,10 +5,11 @@ import initSqlJs from 'sql.js'
 // electron-vite copies the WebAssembly file next to the built main.js and gives its path
 import sqlWasmPath from 'sql.js/dist/sql-wasm.wasm?asset'
 import { handleLearningRequests } from './learning-ipc'
+import { readLearning } from './library/learning'
 import { openDatabaseFile, type DatabaseFile } from './library/database-file'
 import { createMainWindow } from './main-window'
 import { buildMenuTemplate } from './menu'
-import { APP_NAME, mainStrings } from './strings'
+import { APP_NAME, mainStrings, speak } from './strings'
 
 let databaseFile: DatabaseFile | null = null
 
@@ -21,9 +22,11 @@ async function openDatabase(): Promise<void> {
   if (databaseFile.unreadableFileMovedTo) {
     dialog.showErrorBox(
       APP_NAME,
-      mainStrings.databaseUnreadable(databaseFile.unreadableFileMovedTo),
+      mainStrings().databaseUnreadable(databaseFile.unreadableFileMovedTo),
     )
   }
+  const { learners, lastLearnerId } = readLearning(databaseFile.connection)
+  speak(learners.find(({ id }) => id === lastLearnerId)?.choices.language ?? 'ar')
   handleLearningRequests(ipcMain, databaseFile.connection)
 }
 
@@ -40,8 +43,8 @@ function showAbout(): void {
   void dialog.showMessageBox({
     type: 'info',
     title: APP_NAME,
-    message: mainStrings.aboutTitle,
-    detail: mainStrings.aboutDetail(app.getVersion(), databaseFile?.path ?? ''),
+    message: mainStrings().aboutTitle,
+    detail: mainStrings().aboutDetail(app.getVersion(), databaseFile?.path ?? ''),
   })
 }
 
@@ -57,7 +60,7 @@ async function start(): Promise<void> {
   try {
     await openDatabase()
   } catch (error) {
-    dialog.showErrorBox(APP_NAME, mainStrings.databaseFailed(String((error as Error)?.message)))
+    dialog.showErrorBox(APP_NAME, mainStrings().databaseFailed(String((error as Error)?.message)))
     app.quit()
     return
   }

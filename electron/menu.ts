@@ -9,15 +9,16 @@ export interface MenuActions {
   about(): void
 }
 
-const m = mainStrings.menu
+const words = () => mainStrings().menu
 const separator: MenuItemConstructorOptions = { type: 'separator' }
 
 const aboutItem = (actions: MenuActions): MenuItemConstructorOptions => ({
-  label: m.about,
+  label: words().about,
   click: () => actions.about(),
 })
 
 function appMenu(actions: MenuActions): MenuItemConstructorOptions {
+  const m = words()
   return {
     label: APP_NAME,
     submenu: [
@@ -35,7 +36,7 @@ function appMenu(actions: MenuActions): MenuItemConstructorOptions {
 }
 
 /** Also the menu under the right button (context-menu.ts). */
-export const editItems: MenuItemConstructorOptions[] = [
+export const editItems = (m = words()): MenuItemConstructorOptions[] => [
   { role: 'undo', label: m.undo },
   { role: 'redo', label: m.redo },
   separator,
@@ -46,9 +47,12 @@ export const editItems: MenuItemConstructorOptions[] = [
   { role: 'selectAll', label: m.selectAll },
 ]
 
-const editMenu: MenuItemConstructorOptions = { label: m.edit, submenu: editItems }
+const editMenu = (m = words()): MenuItemConstructorOptions => ({
+  label: m.edit,
+  submenu: editItems(m),
+})
 
-const viewMenu: MenuItemConstructorOptions = {
+const viewMenu = (m = words()): MenuItemConstructorOptions => ({
   label: m.view,
   submenu: [
     { role: 'resetZoom', label: m.actualSize },
@@ -59,9 +63,9 @@ const viewMenu: MenuItemConstructorOptions = {
     separator,
     { role: 'toggleDevTools', label: m.developerTools },
   ],
-}
+})
 
-const windowMenu = (isMac: boolean): MenuItemConstructorOptions => ({
+const windowMenu = (isMac: boolean, m = words()): MenuItemConstructorOptions => ({
   label: m.window,
   submenu: [
     { role: 'minimize', label: m.minimize },
@@ -75,9 +79,9 @@ export function buildMenuTemplate(
 ): MenuItemConstructorOptions[] {
   return [
     ...(isMac ? [appMenu(actions)] : []),
-    editMenu,
-    viewMenu,
+    editMenu(),
+    viewMenu(),
     windowMenu(isMac),
-    ...(isMac ? [] : [{ label: m.help, submenu: [aboutItem(actions)] }]),
+    ...(isMac ? [] : [{ label: words().help, submenu: [aboutItem(actions)] }]),
   ]
 }
