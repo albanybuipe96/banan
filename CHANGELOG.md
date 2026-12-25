@@ -20,3 +20,6 @@
 - A new look: frosted glass over large coloured stars, with a bar that stays in place.
 - Icons in the bar open a side panel: progress, texts, games, certificates, help, settings and the
   learner. The parts still to come say so.
+- The whole path fits one screen, with what to do next beside the lessons.
+- The whole lesson card answers the mouse, and a click on it starts the part to do next.
+- Themes are named in the settings, for later.

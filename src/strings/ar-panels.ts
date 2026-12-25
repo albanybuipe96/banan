@@ -30,8 +30,8 @@ export const panels = {
   lastAccuracy: 'آخر دقّة',
 
   comingSettings: {
+    themes: 'السِّمات',
     language: 'لغة الواجهة',
-    night: 'الـمظهر الليلي',
     textSize: 'حجم النص',
     sound: 'الأصوات',
     marks: 'درجات الإتقان',

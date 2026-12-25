@@ -153,7 +153,8 @@ own, stand still behind the page like a window, and panels of frosted glass move
 | The bar | Stays in place while the page scrolls. Its icons open a side panel |
 | Practice text | Large. Green for typed, red where there was a slip, gold for the next letter |
 | Keyboard | Keys not yet learned are faded; a thin colour under each key shows its finger |
-| Motion | Only the side panel sliding in, and none when the computer asks for reduced motion |
+| One screen | The whole path is seen at once: what to do next in a column, and the lessons beside it. No page scrolls in the desktop window |
+| Motion | Only the side panel sliding in and a lesson's card rising a little under the mouse, and none when the computer asks for reduced motion |
 | Less transparency | When the computer asks for it, the glass becomes plain paper |
 
 **The icons in the bar:** progress, my texts, games, certificates; help, settings; and the learner.

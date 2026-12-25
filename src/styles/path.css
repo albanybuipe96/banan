@@ -1,126 +1,213 @@
+/* The whole path on one screen: the page takes what the window leaves under the bar (which is 72px
+   with its margin), and everything in it shares that out. Sizes follow the tiles, not the text. */
 .path-page {
+  --gap: clamp(8px, 1.5vh, 14px);
   display: grid;
-  gap: 22px;
-  width: min(1180px, 100% - 48px);
-  margin: 22px auto 40px;
+  grid-template-columns: clamp(220px, 21vw, 320px) minmax(0, 1fr);
+  gap: var(--gap);
+  width: var(--page);
+  height: calc(100vh - 72px - 2 * var(--gap));
+  margin: var(--gap) auto;
 }
 
-/* what to do now: words at the start, the letters large at the end */
+/* what to do now, in a column of its own */
 .path-page .next-step {
-  position: relative;
   display: flex;
-  align-items: center;
-  gap: 48px;
-  width: 100%;
-  min-height: 236px;
-  padding: 26px 44px 40px;
+  flex-direction: column;
+  gap: clamp(8px, 2vh, 22px);
+  width: auto;
+  min-height: 0;
+  padding: clamp(10px, 2.4vh, 26px) 20px;
   overflow: hidden;
-  text-align: start;
 }
 .next-step h2 {
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   font-weight: 400;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
-.next-step p {
-  margin-bottom: 14px;
-  font: 700 2.3rem/1.5 var(--font-letters);
+.next-letters {
+  display: flex;
+  justify-content: center;
+  gap: 0.35em;
+  font: clamp(3rem, 15vh, 8rem) / 1.35 var(--font-letters);
   color: var(--green);
 }
-.next-step .review {
-  padding-inline-start: 44px;
-  border-inline-start: 1px solid var(--glass-line);
-}
-.next-step .weak-keys b:first-child {
-  margin-inline-start: 0;
-}
-.next-step .next-letters {
-  display: flex;
-  gap: 0.35em;
-  margin: 0 auto;
-  margin-inline-end: 0;
-  font-size: clamp(3.6rem, 9vw, 7.6rem);
-  font-weight: 400;
-  line-height: 1.35;
-}
 /* five digits, or marks: more to show in the same room */
-.next-step .next-letters:has(:nth-child(3)) {
-  font-size: clamp(2.6rem, 5vw, 4.4rem);
+.next-letters:has(:nth-child(3)) {
+  font-size: clamp(2.2rem, 7vh, 3.6rem);
 }
-.next-step progress {
-  position: absolute;
-  inset: auto 44px 18px;
-  width: auto;
+.next-name {
+  margin-bottom: 10px;
+  font: 700 clamp(1.4rem, 3.4vh, 1.9rem) / 1.5 var(--font-letters);
+  color: var(--green);
+}
+.next-progress p {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+.next-step .weak-keys {
+  margin-bottom: 4px;
+}
+.next-step .weak-keys b {
+  margin: 0 7px;
+  line-height: 1.3;
+}
+.next-step .coming {
+  margin-top: auto;
+}
+.coming ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.coming li {
+  padding: 1px 14px;
+  background: rgb(255 255 255 / 40%);
+  border-radius: 99px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
 }
 
-/* a chapter is one sheet of glass; its lessons are lighter tiles on it */
+/* five places a row; a chapter is one sheet of glass as wide as its lessons */
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--gap);
+  min-height: 0;
+}
 .chapter {
-  padding: 18px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  grid-column: span var(--lessons);
+  min-height: 0;
+  padding: 4px 10px 10px;
+  border-radius: 22px;
 }
 .chapter > header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  padding: 0 6px 12px;
+  gap: 10px;
+  padding: 0 8px 2px;
+  font-size: 0.88rem;
+  white-space: nowrap;
   color: var(--ink-muted);
 }
 .chapter h2 {
-  font-size: 1.65rem;
+  overflow: hidden;
+  font-size: clamp(1rem, 2.5vh, 1.3rem);
   line-height: 1.5;
+  text-overflow: ellipsis;
   color: var(--green);
 }
 .lesson-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 14px;
+  flex: 1;
+  grid-template-columns: repeat(var(--lessons), minmax(0, 1fr));
+  gap: 10px;
+  min-height: 0;
 }
+
+/* lighter tiles on the glass */
 .lesson-card {
-  display: flex;
-  flex-direction: column;
-  padding: 12px 12px 12px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  min-height: 0;
+  container-type: size;
   background: var(--glass-tile);
   border: 1px solid var(--glass-edge);
-  border-radius: var(--radius-tile);
+  border-radius: 14px;
   text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    box-shadow 0.18s,
+    translate 0.18s;
 }
 .lesson-card.locked {
   background: rgb(255 255 255 / 30%);
+  cursor: default;
+}
+.lesson-card:hover {
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 14px 26px -12px rgb(18 61 48 / 45%);
+  translate: 0 -2px;
+}
+.lesson-card.locked:hover {
+  background: rgb(255 255 255 / 58%);
+  box-shadow: 0 0 0 1px var(--glass-edge);
+  translate: none;
 }
 .lesson-card h3 {
-  font-size: 0.95rem;
+  position: absolute;
+  inset: 2px 8px auto auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.8rem;
   font-weight: 400;
   color: var(--ink-muted);
 }
+/* the letters have half the tile, at its full height; the buttons are stacked in the other half */
 .lesson-keys {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 24px;
-  padding-bottom: 12px;
-  font: 2.9rem/1.45 var(--font-letters);
+  gap: 0.32em;
+  min-width: 0;
+  padding-bottom: 0.15em;
+  font: min(46cqh, 17.5cqw, 4rem) / 1 var(--font-letters);
   color: var(--green);
 }
 .lesson-keys.many {
-  gap: 14px;
-  font-size: 2.1rem;
-  line-height: 2;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 0.3em 0.5em;
+  padding: 4px 12px 0;
+  font-size: min(27cqh, 13cqw, 2rem);
 }
 .lesson-card.locked .lesson-keys {
   opacity: 0.4;
 }
 .lesson-parts {
-  display: flex;
-  gap: 6px;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px;
+  padding-inline-start: 0;
 }
 .lesson-part {
-  flex: 1;
-  padding: 5px 4px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 4px;
   background: rgb(18 61 48 / 7%);
   border: 0;
-  border-radius: 12px;
-  font-size: 0.95rem;
+  border-radius: 9px;
+  font-size: clamp(0.78rem, 1.7vh, 0.95rem);
+  line-height: 1.25;
 }
-.lesson-part:enabled:hover {
+/* the button that a click on the card would press */
+.lesson-card:hover .target:not(.current),
+.lesson-part:enabled:not(.current):hover {
   background: var(--gold-wash);
+}
+.lesson-card:hover .lesson-parts:has(:hover) .target:not(.current, :hover) {
+  background: rgb(18 61 48 / 7%);
 }
 .lesson-part.current {
   background: var(--green);
@@ -132,17 +219,17 @@
 .lesson-part:disabled {
   background: none;
   color: #5e6d65;
-  cursor: default;
+  cursor: inherit;
 }
 /* two dots: how many of the two good tries are done */
 .passes {
   display: flex;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
 }
 .passes i {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border: 1.5px solid var(--gold);
   border-radius: 50%;
 }
@@ -153,17 +240,40 @@
   opacity: 0.45;
 }
 
-.coming-stages {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* the smallest windows: the dots stand beside the word instead of under it */
+@container (max-height: 84px) {
+  .lesson-part {
+    flex-direction: row;
+    gap: 5px;
+    padding: 0 2px;
+    font-size: 0.75rem;
+  }
+  .lesson-part .passes {
+    flex-direction: column;
+    gap: 2px;
+  }
 }
-.coming-stages li {
-  padding: 4px 20px;
-  background: rgb(255 255 255 / 34%);
-  border-radius: 99px;
-  color: var(--ink-muted);
+
+/* A window smaller than the desktop app allows, a phone, or a page zoomed far in: there the path
+   scrolls, for the letters matter more than fitting. */
+@media (max-width: 899px), (max-height: 599px) {
+  .path-page {
+    display: block;
+    height: auto;
+  }
+  .chapters {
+    grid-auto-rows: auto;
+    margin-top: var(--gap);
+  }
+  .lesson-card {
+    min-height: 112px;
+  }
+}
+@media (max-width: 699px) {
+  .chapter {
+    grid-column: 1 / -1;
+  }
+  .lesson-cards {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
 }

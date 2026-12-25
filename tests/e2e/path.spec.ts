@@ -105,3 +105,57 @@ test('the practice page fits its window, even with tashkīl and all the keys', a
     expect(over, JSON.stringify(size)).toEqual([0, 0])
   }
 })
+
+for (const size of [
+  { width: 1920, height: 1080 },
+  { width: 1440, height: 820 },
+  { width: 1280, height: 720 },
+  // the smallest the desktop window can be, less its title bar
+  { width: 1000, height: 670 },
+]) {
+  test(`the whole path fits one screen: ${size.width} × ${size.height}`, async ({ page }) => {
+    await page.setViewportSize(size)
+    await openAsLearner(page, before(16), 'mac', ['ش', 'ق', 'ظ', 'ص'])
+    await expect(page.locator('.review')).toBeVisible()
+    const problems = await page.evaluate(() => {
+      const { scrollHeight, clientHeight, scrollWidth, clientWidth } = document.documentElement
+      const cutOff = [...document.querySelectorAll('.next-step, .chapter, .lesson-part, h2')]
+        .filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)
+        .map((e) => `${e.className} ${e.textContent}`)
+      // the letters must not run into their buttons
+      const crowded = [...document.querySelectorAll('.lesson-card')].filter((card) => {
+        const letters = [...card.querySelectorAll('.lesson-keys span')]
+        const left = Math.min(...letters.map((e) => e.getBoundingClientRect().left))
+        return left < card.querySelector('.lesson-parts')!.getBoundingClientRect().right
+      })
+      return {
+        scroll: [scrollHeight - clientHeight, scrollWidth - clientWidth],
+        cutOff,
+        crowded: crowded.map((card) => card.textContent),
+      }
+    })
+    expect(problems).toEqual({ scroll: [0, 0], cutOff: [], crowded: [] })
+  })
+}
+
+test('the whole card answers the mouse, and starts the part to do next', async ({ page }) => {
+  await openAsLearner(page, [...before(3), '3-keys'])
+  const card = page.locator('.lesson-card').nth(2)
+  const shadow = () => card.evaluate((element) => getComputedStyle(element).boxShadow)
+  expect(await shadow()).toBe('none')
+  const letters = card.locator('.lesson-keys')
+  await letters.hover()
+  await expect.poll(shadow).not.toBe('none')
+  await letters.click()
+  await expect(page.locator('.practice-page h1')).toHaveText(/الدرس ٣: كلمات/)
+  await page.keyboard.press('Escape')
+
+  // a button on the card still starts its own part
+  await card.locator('.lesson-part').first().click()
+  await expect(page.locator('.practice-page h1')).toHaveText(/الدرس ٣: الـمفاتيح/)
+  await page.keyboard.press('Escape')
+
+  // a locked card starts nothing
+  await page.locator('.lesson-card').nth(9).locator('.lesson-keys').click()
+  await expect(page.locator('.path-page')).toBeVisible()
+})

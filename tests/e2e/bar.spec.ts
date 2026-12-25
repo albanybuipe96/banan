@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test'
 import { openAsLearner, openPart, pressNext } from './support'
 
-test('the bar stays in place while the page scrolls', async ({ page }) => {
+test('the bar stays in place where the page scrolls: in a small window', async ({ page }) => {
+  await page.setViewportSize({ width: 860, height: 560 })
   await openAsLearner(page)
   const bar = page.locator('.app-header')
   const before = await bar.boundingBox()
   await page.mouse.wheel(0, 900)
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(500)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(200)
   expect(await bar.boundingBox()).toEqual(before)
   await page.getByRole('button', { name: 'الإعدادات' }).click()
   await expect(page.getByRole('dialog')).toBeVisible()

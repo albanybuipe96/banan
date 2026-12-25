@@ -21,8 +21,12 @@
 .learner-list {
   display: grid;
   gap: 12px;
-  margin: 24px 0 0;
-  padding: 0;
+  /* a whole class may share the computer: the list scrolls, never the page */
+  max-height: calc(100vh - 370px);
+  min-height: 150px;
+  margin: 24px -6px 0;
+  padding: 0 6px;
+  overflow: auto;
   list-style: none;
 }
 .learner-list li {

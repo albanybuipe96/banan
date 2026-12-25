@@ -49,3 +49,22 @@ test('several learners share the computer; removing one asks first', async ({ pa
   await expect(page.locator('.learner')).toHaveCount(1)
   await expect(page.locator('.learner')).toContainText('Yusuf')
 })
+
+test('a whole class fits: the list scrolls, not the page', async ({ page }) => {
+  await openAsLearner(page)
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('banan-v1')!)
+    const [learner] = saved.learners
+    for (let i = 0; i < 24; i++) saved.learners.push({ ...learner, id: `n${i}`, name: `طالب ${i}` })
+    localStorage.setItem('banan-v1', JSON.stringify(saved))
+  })
+  await page.reload()
+  await expect(page.locator('.learner')).toHaveCount(25)
+  const over = await page.evaluate(() => {
+    const { scrollHeight, clientHeight } = document.documentElement
+    return scrollHeight - clientHeight
+  })
+  expect(over).toBe(0)
+  await page.locator('.learner').last().click()
+  await expect(page.locator('.path-page')).toBeVisible()
+})

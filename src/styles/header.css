@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  width: min(1180px, 100% - 48px);
+  width: var(--page);
   min-height: 60px;
   margin: 12px auto 0;
   padding: 6px 20px 6px 8px;
@@ -88,7 +88,7 @@
 }
 
 .not-saved {
-  width: min(1180px, 100% - 48px);
+  width: var(--page);
   margin: 12px auto 0;
   padding: 8px 24px;
   background: var(--slip-wash);
