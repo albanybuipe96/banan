@@ -33,6 +33,9 @@ export const panels = {
     hands: 'إظهار اليدين',
     latin: 'الـحروف اللاتينية علـىٰ الـمفاتيح',
   },
+  handsFaintness: 'شفافية اليدين',
+  handsClearer: 'أوضح',
+  handsFainter: 'أخفىٰ',
   comingSettings: {
     themes: 'السِّمات',
     language: 'لغة الواجهة',

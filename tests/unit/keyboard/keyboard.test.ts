@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
-import { handsFor, pictureName } from '@/domain/keyboard/hands'
+import { handsFor, handsOpacity, pictureName } from '@/domain/keyboard/hands'
 import { KEY_CENTRES, KEY_ROWS, latinOf, ROW_WIDTH } from '@/domain/keyboard/key-rows'
 import { KEY_PLACES } from '@/domain/layouts/key-places'
 import { LAYOUTS } from '@/domain/layouts/layouts'
@@ -41,6 +41,13 @@ describe('the hands', () => {
     expect(both(press('Space'))).toEqual(['left-rest null', 'right-Space thumb'])
   })
 
+  it('grow fainter step by step, and are still there at the faintest', () => {
+    const steps = [0, 25, 50, 75, 100].map(handsOpacity)
+    expect(steps[0]).toBe(0.26)
+    expect(steps).toEqual([...steps].sort((a, b) => b - a))
+    expect(steps.at(-1)).toBeCloseTo(0.07)
+  })
+
   it('have a picture for every press, and no picture that is never shown', () => {
     const presses = KEY_PLACES.flatMap(({ code }) => [press(code), press(code, true)])
     const needed = new Set([null, ...presses].flatMap((next) => handsFor(next).map(pictureName)))
@@ -57,7 +64,7 @@ describe('the hands', () => {
 })
 
 describe('the drawn keyboard', () => {
-  const draw = (look = { hands: true, latin: true }, id: LayoutId = 'mac') =>
+  const draw = (look = { hands: true, faintness: 0, latin: true }, id: LayoutId = 'mac') =>
     mount(KeyboardView, {
       props: { layout: LAYOUTS[id], learned: ['ب', 'ت'], next: null, wrongCode: null, look },
     })
@@ -75,7 +82,7 @@ describe('the drawn keyboard', () => {
   })
 
   it('leaves out the Latin letters and the hands when asked', () => {
-    const plain = draw({ hands: false, latin: false })
+    const plain = draw({ hands: false, faintness: 0, latin: false })
     expect(
       plain
         .findAll('.key-latin')

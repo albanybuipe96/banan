@@ -95,3 +95,26 @@ test('the hands and the Latin letters are hidden in the settings, and stay so', 
   await expect(page.locator('.hands')).toHaveCount(0)
   await expect(page.locator('[data-code="KeyF"]')).toHaveText('ب')
 })
+
+test('the hands are made fainter with the slider, at once and for good', async ({ page }) => {
+  const opacity = () =>
+    page.locator('.hands').evaluate((hands) => Number(getComputedStyle(hands).opacity))
+  await openAsLearner(page)
+  await openPart(page, 1, 0)
+  expect(await opacity()).toBeCloseTo(0.26)
+  await page.getByRole('button', { name: 'الإعدادات' }).click()
+  const slider = page.getByRole('slider', { name: 'شفافية اليدين' })
+  await slider.focus()
+  await page.keyboard.press('End')
+  await expect.poll(opacity).toBeCloseTo(0.07)
+  // it belongs to the hands: hidden with them, and as it was when they come back
+  const hands = page.getByRole('switch', { name: 'إظهار اليدين' })
+  await hands.click()
+  await expect(slider).toBeHidden()
+  await hands.click()
+  await expect(slider).toHaveValue('100')
+  await slider.fill('50')
+  await page.reload()
+  await openPart(page, 1, 0)
+  expect(await opacity()).toBeCloseTo(0.135, 2)
+})

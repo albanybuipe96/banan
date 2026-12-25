@@ -16,6 +16,7 @@ type Fields = Record<string, unknown>
 
 const isText = (value: unknown): value is string => typeof value === 'string' && value !== ''
 const isCount = (value: unknown): value is number => Number.isFinite(value) && Number(value) >= 0
+const isShare = (value: unknown): value is number => isCount(value) && value <= 100
 const isFields = (value: unknown): value is Fields => typeof value === 'object' && value !== null
 
 const isLearner = (value: Fields): boolean =>
@@ -26,11 +27,12 @@ const isLearner = (value: Fields): boolean =>
 
 /** Learners from before the choice was there get the keyboard as it comes. */
 function withKeyboard(learner: Learner): Learner {
-  const { hands, latin }: Partial<KeyboardLook> = learner.keyboard ?? {}
+  const { hands, faintness, latin }: Partial<KeyboardLook> = learner.keyboard ?? {}
   return {
     ...learner,
     keyboard: {
       hands: typeof hands === 'boolean' ? hands : DEFAULT_KEYBOARD_LOOK.hands,
+      faintness: isShare(faintness) ? faintness : DEFAULT_KEYBOARD_LOOK.faintness,
       latin: typeof latin === 'boolean' ? latin : DEFAULT_KEYBOARD_LOOK.latin,
     },
   }

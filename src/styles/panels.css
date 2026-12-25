@@ -165,3 +165,23 @@
 .switch[aria-checked='true']::after {
   background: radial-gradient(circle at 13px, #fff 9px, transparent 10px) var(--green-soft);
 }
+/* a setting that belongs to the switch above it */
+.slider {
+  display: block;
+  margin-top: 4px;
+  padding-inline-start: 14px;
+  color: var(--ink-muted);
+  border-inline-start: 2px solid var(--gold);
+}
+.slider-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slider input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  accent-color: var(--green-soft);
+  cursor: pointer;
+}

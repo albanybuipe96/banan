@@ -20,6 +20,16 @@ export const PICTURE = { width: 9, height: 7.6, top: -0.6, left: { left: -1, rig
 
 export const pictureName = ({ hand, at }: HandPose): string => `${hand}-${at}`
 
+/** How solid the hands are as they come, and at their faintest: still just to be seen. */
+const OPACITY = { most: 0.26, least: 0.07 }
+
+/**
+ * The hands' opacity for a learner's `faintness` (0 to 100). Each step takes the same share of what
+ * is left, since the eye sees shares: even steps would seem to do nothing until the last ones.
+ */
+export const handsOpacity = (faintness: number): number =>
+  OPACITY.most * (OPACITY.least / OPACITY.most) ** (faintness / 100)
+
 /** Shift is held by the little finger of the hand that doesn't type the letter. */
 export function handsFor(press: KeyPress | null): HandPose[] {
   const place = press && placeOf(press.code)

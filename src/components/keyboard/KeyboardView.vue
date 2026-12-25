@@ -49,7 +49,7 @@ const isPressed = (code: string) => code.split(' ').some((one) => pressed.value.
           }"
         />
       </div>
-      <HandsView v-if="look.hands" :next="next" />
+      <HandsView v-if="look.hands" :next="next" :faintness="look.faintness" />
     </div>
   </div>
 </template>

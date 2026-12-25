@@ -26,3 +26,4 @@
 - A new keyboard on the screen: whole and true to size, Mac or Windows, whose keys go down with the
   real ones. Very see-through, lifelike hands, modelled in three dimensions, reach for the next key.
   The hands and the Latin letters can be hidden in the settings.
+- A slider in the settings makes the hands fainter still, until they are barely there.
