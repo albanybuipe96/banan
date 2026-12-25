@@ -14,7 +14,7 @@ test('a new learner is welcomed, and finds the work again after closing the app'
 
   await expect(page.locator('.lesson-part:enabled')).toHaveCount(1)
   await openPart(page, 1, 0)
-  await expect(page.locator('[data-code="KeyV"]')).toHaveText('ر')
+  await expect(page.locator('[data-code="KeyV"] .key-main')).toHaveText('ر')
   await typeToTheEnd(page)
   await page.reload()
   await expect(page.locator('.app-header')).toContainText('مريم')

@@ -1,0 +1,15 @@
+/* the hands over the keyboard: pictures that reach past it, towards the typist */
+.hands {
+  position: absolute;
+  inset: 0 0 auto;
+  /* clip, not hidden: nothing in it may be scrolled to either */
+  overflow: clip;
+  pointer-events: none;
+  /* very see-through: the letters come first */
+  opacity: 0.26;
+  mask-image: linear-gradient(#000 78%, transparent 99%);
+}
+.hand {
+  position: absolute;
+  max-width: none;
+}

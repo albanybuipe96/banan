@@ -14,7 +14,22 @@
 
 ## The keyboard on the screen
 
-It will be redrawn to look more natural and real. Everything about its look is in
-`components/keyboard/` and `styles/keyboard.css`; a new drawing only has to accept `KeyboardProps`
-(`keyboard-props.ts`), and to mark each key with `data-code` and the next one with `next`, which the
-end-to-end tests read.
+A whole keyboard, as on the desk: every key in its place and of its size, Mac or Windows, going down
+with the real one.
+
+- **`domain/keyboard/key-rows.ts`** has the rows: each key's `KeyboardEvent.code`, its width, and the
+  word on it if it types nothing. Every row is 15 keys wide. The keys are laid out as on American
+  keyboards; European ones differ a little (a tall Return, a key beside the left Shift).
+- **`domain/keyboard/hands.ts`** says what each hand does: rests, presses a key, or holds Shift for
+  the other. `HandsView.vue` shows the picture of it, very see-through (`styles/hands.css`), so that
+  the letters are read through the hands. How the pictures are made is in [HANDS.md](HANDS.md).
+- **`KeyCap.vue`** is one key: what it types, what it types with Shift above, and its Latin letter.
+  What isn't learned yet is written faintly. The key to press shows only what it is to type, above
+  the fingertip.
+- **`composables/use-pressed-keys.ts`** hears the real keys go down and up.
+- All sizes are in `--u` (`styles/keyboard.css`), a key's width, which follows the window.
+
+The learner can hide the hands and the Latin letters in the settings (`learner.keyboard`). Without
+the hands, a line of colour under each learned key tells its finger.
+
+The end-to-end tests find a key by `data-code`, the one to press by `.next`, and Shift by `.held`.

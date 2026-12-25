@@ -21,4 +21,8 @@ export const MIGRATIONS: string[] = [
     PRIMARY KEY (learner_id, character, day));
   CREATE INDEX ix_attempts_learner ON attempts(learner_id);
   `,
+  // 2: how each learner wants the keyboard on the screen (JSON; null means as it comes)
+  `
+  ALTER TABLE learners ADD COLUMN keyboard TEXT;
+  `,
 ]

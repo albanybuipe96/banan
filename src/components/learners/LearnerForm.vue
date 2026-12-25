@@ -26,7 +26,8 @@ onMounted(() => nameField.value?.focus())
 
 async function save() {
   if (!canSave.value) return
-  if (props.learner) await learning.changeLearner(props.learner.id, name.value, layout.value)
+  const changes = { name: name.value, layout: layout.value }
+  if (props.learner) await learning.changeLearner(props.learner.id, changes)
   else await learning.addLearner(name.value, layout.value)
   emit('done')
 }

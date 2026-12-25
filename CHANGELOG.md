@@ -23,3 +23,6 @@
 - The whole path fits one screen, with what to do next beside the lessons.
 - The whole lesson card answers the mouse, and a click on it starts the part to do next.
 - Themes are named in the settings, for later.
+- A new keyboard on the screen: whole and true to size, Mac or Windows, whose keys go down with the
+  real ones. Very see-through, lifelike hands, modelled in three dimensions, reach for the next key.
+  The hands and the Latin letters can be hidden in the settings.

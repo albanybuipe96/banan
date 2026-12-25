@@ -21,9 +21,9 @@ test('on a Mac, ى asks for Shift with the other hand', async ({ page }) => {
   await openPart(page, 11, 0)
   // «خخخخ خى»: ى is the seventh
   for (let i = 0; i < 6; i++) await pressNext(page)
-  await expect(page.locator('.key.next')).toHaveText('ى')
+  await expect(page.locator('.key.next .key-shift')).toHaveText('ى')
   await expect(page.locator('.key.next')).toHaveAttribute('data-code', 'KeyD')
-  await expect(page.locator('.shift-right')).toHaveClass(/held/)
+  await expect(page.locator('[data-code="ShiftRight"]')).toHaveClass(/held/)
   await expect(page.locator('.finger-tip')).toContainText('Shift')
   await page.keyboard.press('KeyD')
   await expect(page.locator('.key.wrong')).toHaveCount(1)
@@ -31,10 +31,9 @@ test('on a Mac, ى asks for Shift with the other hand', async ({ page }) => {
   await expect(page.locator('.key.wrong')).toHaveCount(0)
 })
 
-test('on Windows, ذ brings the number row', async ({ page }) => {
+test('on Windows, ذ is left of 1', async ({ page }) => {
   await openAsLearner(page, before(14), 'windows')
   await openPart(page, 14, 0)
-  await expect(page.locator('.row-number')).toBeVisible()
   await expect(page.locator('.key.next')).toHaveAttribute('data-code', 'Backquote')
 })
 

@@ -1,68 +1,185 @@
-/* The keyboard on the screen. To be redrawn (docs/PLAN.md, section 8); nothing outside
-   components/keyboard/ uses these classes. */
+/* The keyboard on the screen: slim white keys on a pale metal body, as wide as the page allows.
+   Everything is measured in --u, the width of a letter's key with the gap after it. */
 .keyboard {
-  --key: clamp(38px, min(5vw, 7vh), 70px);
-  padding: 18px 24px;
+  --u: clamp(40px, min(6vw, 7.6vh), 74px);
+  --key-gap: calc(var(--u) * 0.09);
+  padding: calc(var(--u) * 0.2);
+  background: linear-gradient(#f3f6f4, #dbe2de 55%, #cdd6d1);
+  border: 1px solid #fff;
+  border-radius: calc(var(--u) * 0.34);
+  box-shadow:
+    inset 0 -2px 3px rgb(18 61 48 / 14%),
+    0 1px 0 #b7c2bc,
+    0 26px 44px -22px rgb(18 61 48 / 55%);
+  font-size: calc(var(--u) * 0.2);
+  line-height: 1;
+  user-select: none;
+}
+.key-rows {
+  position: relative;
+  margin: calc(var(--key-gap) / -2);
 }
 .key-row {
   display: flex;
-  gap: 8px;
-  margin-bottom: 8px;
 }
-.key-row:last-child {
-  margin-bottom: 0;
-}
-.row-top {
-  padding-left: calc(var(--key) * 0.5);
-}
-.row-home {
-  padding-left: calc(var(--key) * 0.8);
-}
-/* without the number row, the top row starts at the edge */
-.row-top:first-child,
-.row-top:first-child ~ .row-home {
-  margin-left: calc(var(--key) * -0.5);
-}
-.row-top:first-child ~ .row-bottom .shift-left {
-  width: calc(var(--key) * 0.8 - 8px);
-}
-.row-space {
-  justify-content: center;
-}
+
 .key {
   position: relative;
+  width: calc(var(--u) * var(--width) - var(--key-gap));
+  height: calc(var(--u) * 0.92 - var(--key-gap));
+  margin: calc(var(--key-gap) / 2);
+  background: linear-gradient(#fff, #f8faf9);
+  border-radius: calc(var(--u) * 0.13);
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 1px 1px rgb(23 37 31 / 34%),
+    0 2px 3px rgb(23 37 31 / 16%);
+  color: #26332d;
+  transition:
+    transform 0.05s,
+    box-shadow 0.05s;
+}
+/* down with the real key */
+.key.pressed {
+  transform: translateY(1.5px) scale(0.985);
+  box-shadow:
+    0 0 1px rgb(23 37 31 / 45%),
+    0 1px 3px rgb(23 37 31 / 20%) inset;
+}
+
+/* as printed on real Arabic keyboards: Arabic on the right, Latin on the left */
+.key-main,
+.key-shift,
+.key-latin {
+  position: absolute;
+}
+.key-main {
+  right: 14%;
+  bottom: 21%;
+  font: calc(var(--u) * 0.4) / 1 var(--font-letters);
+}
+.key-shift {
+  top: 9%;
+  right: 13%;
+  font: calc(var(--u) * 0.24) / 1 var(--font-letters);
+  color: #5b6b63;
+}
+.key-latin {
+  top: 12%;
+  left: 13%;
+  font: 400 calc(var(--u) * 0.19) / 1 var(--font-text);
+  color: #6b7a72;
+}
+.no-latin .key-main {
+  right: 0;
+  left: 0;
+  text-align: center;
+}
+/* a mark stands high above its line, and would sit on the letter: it goes beside it */
+.key-shift.mark {
+  top: 17%;
+  right: 42%;
+}
+.no-latin .key-shift.mark {
+  right: auto;
+  left: 12%;
+}
+/* not learned yet: there, but quiet */
+.unknown {
+  opacity: 0.34;
+}
+/* the key to press shows only what it is to type, above the fingertip */
+.key.next:not(.next-with-shift) .key-shift,
+.next-with-shift .key-main {
+  display: none;
+}
+.next-with-shift .key-shift {
+  top: auto;
+  right: 14%;
+  bottom: 21%;
+  font-size: calc(var(--u) * 0.4);
+}
+.with-hands .key.next :is(.key-main, .key-shift) {
+  bottom: 36%;
+}
+.key-bump {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  width: 24%;
+  height: max(1.5px, calc(var(--u) * 0.03));
+  background: #9aa8a0;
+  border-radius: 2px;
+  translate: -50%;
+}
+
+/* the keys that type nothing: a small word in the corner nearest the edge */
+.key-name {
+  position: absolute;
+  bottom: 13%;
+  white-space: nowrap;
+  left: calc(var(--u) * 0.12);
+  color: #5b6b63;
+  font: 400 calc(var(--u) * 0.18) / 1.25 var(--font-text);
+}
+.key:last-child > .key-name {
+  right: calc(var(--u) * 0.12);
+  left: auto;
+  text-align: right;
+}
+.keyboard-mac .key-row:last-child .key-name {
+  font-size: calc(var(--u) * 0.155);
+}
+.key[data-code='Backslash'] .key-name,
+.key[data-code^='Arrow'] .key-name {
+  inset: 0;
   display: grid;
   place-items: center;
-  width: var(--key);
-  height: calc(var(--key) * 0.88);
-  padding-bottom: 6px;
-  background: rgb(255 255 255 / 82%);
-  border: 1px solid #fff;
-  border-bottom: 4px solid var(--finger, #b9c8c0);
-  border-radius: 11px;
-  box-shadow: 0 3px 8px -3px rgb(18 61 48 / 30%);
-  font: calc(var(--key) * 0.46) / 1 var(--font-letters);
 }
-.row-space .key {
-  width: 400px;
-  height: calc(var(--key) * 0.65);
+/* ↑ over ↓, half a key each: too narrow for both on a line */
+.key[data-code='ArrowUp ArrowDown'] .key-name {
+  white-space: normal;
+  inset: 6% 40%;
+  line-height: 2.2;
+  text-align: center;
 }
-.shift {
-  flex: 1;
-  color: var(--ink-muted);
-  font: 500 0.85rem var(--font-text);
-  opacity: 0.6;
+.key[data-code='ArrowUp ArrowDown'] {
+  background: linear-gradient(#fff 47%, #cfd8d3 47% 53%, #f8faf9 53%);
 }
-.shift-left {
-  flex: none;
-  width: calc(var(--key) * 1.3 - 8px);
+
+.key.next {
+  background: linear-gradient(#1f6350, var(--green));
+  color: var(--on-green);
+  box-shadow:
+    0 0 0 calc(var(--u) * 0.045) var(--gold),
+    0 8px 18px -5px rgb(18 61 48 / 60%);
 }
-.shift.held {
+.key.next .key-latin {
+  color: #cfe0d7;
+}
+.key.next .unknown,
+.key.next.next-with-shift .key-shift {
+  opacity: 1;
+  color: inherit;
+}
+.key.held {
   background: var(--gold-wash);
-  border-color: var(--gold);
+  box-shadow: 0 0 0 calc(var(--u) * 0.045) var(--gold);
+}
+.key.held .key-name {
+  font-weight: 600;
   color: var(--green);
+}
+.key.wrong {
+  background: var(--slip-wash);
+  box-shadow: 0 0 0 calc(var(--u) * 0.035) var(--slip);
+  color: var(--slip);
+}
+.key.wrong .unknown {
   opacity: 1;
 }
+
+/* without the hands, a line of colour under each learned key tells its finger */
 .finger-little {
   --finger: #8b6f8a;
 }
@@ -73,40 +190,13 @@
   --finger: #b5523b;
 }
 .finger-index {
-  --finger: #1e5543;
+  --finger: #1f6350;
 }
-.key.faded {
-  --finger: #b9c8c0;
-  box-shadow: none;
-  opacity: 0.45;
-}
-.key.bump::after {
+.keyboard:not(.with-hands) .key.known:not(.next)::after {
   content: '';
   position: absolute;
-  bottom: 5px;
-  width: 16px;
-  height: 2px;
-  background: var(--gold);
-}
-.key.next {
-  background: var(--green);
-  border-color: var(--green);
-  color: var(--on-green);
-  box-shadow:
-    0 0 0 3px var(--gold),
-    0 10px 22px -6px rgb(18 61 48 / 60%);
-}
-.key.wrong {
-  background: var(--slip-wash);
-  border-color: var(--slip);
-  color: var(--slip);
-  opacity: 1;
-}
-@media (max-height: 800px) {
-  .keyboard {
-    padding-block: 10px;
-  }
-  .key-row {
-    margin-bottom: 5px;
-  }
+  inset: auto 12% 0;
+  height: calc(var(--u) * 0.05);
+  background: var(--finger);
+  border-radius: 9px 9px 0 0;
 }

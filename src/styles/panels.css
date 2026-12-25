@@ -139,3 +139,29 @@
   font-size: 0.92rem;
   color: var(--ink-muted);
 }
+
+/* a setting that is on or off */
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  text-align: start;
+}
+.switch::after {
+  content: '';
+  flex: none;
+  width: 46px;
+  height: 26px;
+  /* the knob, at the start when off */
+  background: radial-gradient(circle at calc(100% - 13px), #fff 9px, transparent 10px) #8b9a92;
+  border-radius: 99px;
+}
+.switch[aria-checked='true']::after {
+  background: radial-gradient(circle at 13px, #fff 9px, transparent 10px) var(--green-soft);
+}
