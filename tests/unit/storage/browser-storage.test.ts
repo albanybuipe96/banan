@@ -68,6 +68,16 @@ describe('the browser storage', () => {
     expect(learners.map((one) => one.fonts)).toEqual([fonts, fonts, own.fonts])
   })
 
+  it('gives the usual sounds where none, or an unknown one, was saved', async () => {
+    const { sounds, ...before } = learner('a')
+    const strange = { keys: 'bang', keysVolume: 900, music: 'yes', musicVolume: -1 }
+    const own = { keys: 'none', keysVolume: 0, music: false, musicVolume: 100 }
+    const others = [strange, own].map((heard, i) => ({ ...learner(`b${i}`), sounds: heard }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners: [before, ...others] }))
+    const { learners } = await new BrowserStorage().load()
+    expect(learners.map((one) => one.sounds)).toEqual([sounds, sounds, own])
+  })
+
   it('answers false when the browser refuses', async () => {
     const full = () => {
       throw new Error('full')

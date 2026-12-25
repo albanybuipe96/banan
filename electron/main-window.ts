@@ -20,6 +20,8 @@ export function createMainWindow(): BrowserWindow {
       sandbox: true,
       nodeIntegration: false,
       spellcheck: false,
+      // the learner's own music may begin with the app; a browser waits for a click
+      autoplayPolicy: 'no-user-gesture-required',
     },
   })
   window.once('ready-to-show', () => window.show())

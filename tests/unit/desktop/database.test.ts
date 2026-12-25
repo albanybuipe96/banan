@@ -17,6 +17,7 @@ import { handleLearningRequests } from '../../../electron/learning-ipc'
 import { CHANNELS } from '../../../shared/desktop-bridge'
 import {
   DEFAULT_FONTS,
+  DEFAULT_SOUNDS,
   nothingSaved,
   type Learner,
   type LearningData,
@@ -70,6 +71,7 @@ describe('the database', () => {
       name: 'مريم بنت علي',
       keyboard: { hands: false, faintness: 40, latin: true },
       fonts: { texts: 'katibeh', interface: 'reem-kufi' },
+      sounds: { keys: 'wood', keysVolume: 10, music: false, musicVolume: 20 },
     }
     writeLearner(db, changed)
     step(withLearner(page, changed))
@@ -102,7 +104,7 @@ describe('the database', () => {
       JSON.stringify(keyboard),
     ])
     const { learners } = readLearning(new SqliteConnection(SQL, old.export()))
-    expect(learners[0]).toMatchObject({ keyboard, fonts: DEFAULT_FONTS })
+    expect(learners[0]).toMatchObject({ keyboard, fonts: DEFAULT_FONTS, sounds: DEFAULT_SOUNDS })
   })
 
   it('answers false when a save fails, and keeps none of it', () => {

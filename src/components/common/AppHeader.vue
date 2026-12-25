@@ -15,7 +15,7 @@ const practice = usePracticeStore()
 /** The first group is what a learner does; the second is about the app. */
 const GROUPS: PanelId[][] = [
   ['progress', 'texts', 'games', 'certificates'],
-  ['help', 'settings'],
+  ['help', 'sound', 'settings'],
 ]
 </script>
 

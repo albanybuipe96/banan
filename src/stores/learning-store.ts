@@ -6,6 +6,7 @@ import { defineStore } from 'pinia'
 import {
   DEFAULT_FONTS,
   DEFAULT_KEYBOARD_LOOK,
+  DEFAULT_SOUNDS,
   nothingSaved,
   type FinishedPractice,
   type Fonts,
@@ -13,6 +14,7 @@ import {
   type LayoutId,
   type Learner,
   type LearningData,
+  type Sounds,
 } from '../../shared/learning'
 import { withLearner, withoutLearner, withPractice } from '@/domain/learners/change-saved'
 import { LAYOUTS } from '@/domain/layouts/layouts'
@@ -20,6 +22,12 @@ import type { KeyboardLayout } from '@/domain/layouts/types'
 import type { LearningStorage } from '@/storage/learning-storage'
 
 let storage: LearningStorage | null = null
+
+/**
+ * A copy without Vue's wrappers, which what is read from the store carries: Electron refuses to send
+ * them to its other half, and nothing would be saved.
+ */
+const plain = <T>(data: T): T => JSON.parse(JSON.stringify(data)) as T
 
 /** Unique enough on one computer, and it works on pages that may not use `crypto.randomUUID`. */
 const newId = (now: Date) => `${now.getTime().toString(36)}-${Math.random().toString(36).slice(2)}`
@@ -41,6 +49,9 @@ export const useLearningStore = defineStore('learning', {
     fonts(): Fonts {
       return this.learner?.fonts ?? DEFAULT_FONTS
     },
+    sounds(): Sounds {
+      return this.learner?.sounds ?? DEFAULT_SOUNDS
+    },
     layout(): KeyboardLayout {
       return LAYOUTS[this.learner?.layout ?? 'mac']
     },
@@ -58,8 +69,11 @@ export const useLearningStore = defineStore('learning', {
     },
 
     async save(work: (storage: LearningStorage) => Promise<boolean>) {
-      const saved = storage ? await work(storage).catch(() => false) : false
-      this.notSaved = !saved
+      try {
+        this.notSaved = !storage || !(await work(storage))
+      } catch {
+        this.notSaved = true
+      }
     },
 
     async addLearner(name: string, layout: LayoutId, now = new Date()) {
@@ -69,16 +83,17 @@ export const useLearningStore = defineStore('learning', {
         layout,
         keyboard: { ...DEFAULT_KEYBOARD_LOOK },
         fonts: { ...DEFAULT_FONTS },
+        sounds: { ...DEFAULT_SOUNDS },
         createdAt: now.toISOString(),
       }
       this.data = withLearner(this.data, learner)
-      await this.save((to) => to.saveLearner(learner))
+      await this.save((to) => to.saveLearner(plain(learner)))
       await this.choose(learner.id)
     },
 
-    /** Shows a look while it is being chosen; `changeLearner` keeps it. */
-    tryKeyboardLook(keyboard: KeyboardLook) {
-      if (this.learner) this.data = withLearner(this.data, { ...this.learner, keyboard })
+    /** Shows (or sounds) a choice while a slider moves; `changeLearner` keeps it. */
+    tryOut(choice: Partial<Pick<Learner, 'keyboard' | 'sounds'>>) {
+      if (this.learner) this.data = withLearner(this.data, { ...this.learner, ...choice })
     },
 
     async changeLearner(id: string, changes: Partial<Omit<Learner, 'id' | 'createdAt'>>) {
@@ -87,7 +102,7 @@ export const useLearningStore = defineStore('learning', {
       const learner = { ...before, ...changes }
       learner.name = learner.name.trim()
       this.data = withLearner(this.data, learner)
-      await this.save((to) => to.saveLearner(learner))
+      await this.save((to) => to.saveLearner(plain(learner)))
     },
 
     async removeLearner(id: string) {
@@ -109,7 +124,7 @@ export const useLearningStore = defineStore('learning', {
 
     async recordPractice(practice: FinishedPractice) {
       this.data = withPractice(this.data, practice)
-      await this.save((to) => to.savePractice(practice))
+      await this.save((to) => to.savePractice(plain(practice)))
     },
   },
 })

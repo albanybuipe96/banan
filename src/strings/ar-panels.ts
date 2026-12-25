@@ -14,6 +14,7 @@ export const panels = {
     games: 'الألعاب',
     certificates: 'الشهادات',
     help: 'الـمساعدة',
+    sound: 'الأصوات',
     settings: 'الإعدادات',
     account: 'الـمتعلّم',
   },
@@ -46,7 +47,6 @@ export const panels = {
     themes: 'السِّمات',
     language: 'لغة الواجهة',
     textSize: 'حجم النص',
-    sound: 'الأصوات',
     marks: 'درجات الإتقان',
   },
 

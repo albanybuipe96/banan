@@ -37,3 +37,8 @@
 - A clock in the practice starts with the first key, with buttons to pause it and to begin again. The
   time is shown in the result too.
 - The lesson cards no longer stretch in a tall window.
+- The keys are heard as they go down and come up: soft, mechanical, typewriter, wood, drop, or silent,
+  as loud as the learner likes.
+- The learner's own music plays behind the pages, one track after another, as loud as he likes. It is
+  added from the sounds panel and stays on the computer.
+- Fixed: the desktop app didn't keep changes to a learner's settings after a restart.

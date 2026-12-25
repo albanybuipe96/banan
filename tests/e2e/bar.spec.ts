@@ -19,13 +19,13 @@ test('every icon opens its own panel, which Esc, ✕ and the page behind all clo
   await openAsLearner(page)
   const panel = page.getByRole('dialog')
   const icons = page.locator('.header-icon')
-  await expect(icons).toHaveCount(6)
+  await expect(icons).toHaveCount(7)
   const closings = [
     () => page.keyboard.press('Escape'),
     () => page.getByRole('button', { name: 'إغلاق' }).click(),
     () => page.mouse.click(1200, 600),
   ]
-  for (let index = 0; index < 6; index++) {
+  for (let index = 0; index < 7; index++) {
     const name = await icons.nth(index).getAttribute('aria-label')
     await icons.nth(index).click()
     await expect(panel.locator('h2')).toHaveText(name!)

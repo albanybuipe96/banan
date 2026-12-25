@@ -10,7 +10,7 @@ import type { LayoutId } from '@/domain/layouts/types'
 import { useLearningStore } from '@/stores/learning-store'
 import { t } from '@/strings/ar'
 
-const COMING = ['themes', 'language', 'textSize', 'sound', 'marks'] as const
+const COMING = ['themes', 'language', 'textSize', 'marks'] as const
 
 const learning = useLearningStore()
 
@@ -27,7 +27,7 @@ const toggle = (look: 'hands' | 'latin') =>
 /** The hands follow the slider as it moves; the choice is saved when it is let go. */
 const faintness = computed<number>({
   get: () => learning.keyboardLook.faintness,
-  set: (value) => learning.tryKeyboardLook({ ...learning.keyboardLook, faintness: value }),
+  set: (value) => learning.tryOut({ keyboard: { ...learning.keyboardLook, faintness: value } }),
 })
 
 const FONTS = Object.keys(FONT_FAMILIES) as FontId[]

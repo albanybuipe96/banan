@@ -5,11 +5,13 @@
 `shared/learning.ts` describes it, for the page and the database alike:
 
 - **learners**: a name, a keyboard (Mac or Windows), and how it is shown (hands and how faint, Latin letters),
-  and the fonts chosen for the texts and for the interface
+  and the fonts chosen for the texts for the interface, and what is heard (the keys' sound, music on or off, how loud each is)
 - **attempts**: every finished practice, with its accuracy, speed and time
 - **key days**: for each character, its presses, slips and time, added up by day, so that a
   weakness that has been overcome can be left behind
 - who was here last
+
+The learner's own music is kept apart, in IndexedDB (`docs/SOUNDS.md`).
 
 Mastery is never saved: it is worked out from the attempts each time (`domain/path/mastery.ts`). A
 practice left before its end is not saved.
@@ -28,6 +30,9 @@ What each save does is written twice: in TypeScript for the page and the web ver
 | Desktop, Mac | `~/Library/Application Support/Banan/banan.sqlite` |
 | Desktop, Windows | `%APPDATA%\Banan\banan.sqlite` |
 | Web version | the browser's localStorage, under `banan-v1` |
+
+The store sends plain copies (`plain` in `learning-store.ts`): Electron can't pass on Vue's wrapped
+objects. The tests' `fakeStorage` refuses them as it does.
 
 ## Safety copies (desktop)
 

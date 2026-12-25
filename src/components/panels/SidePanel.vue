@@ -7,6 +7,7 @@ import ComingPanel from './ComingPanel.vue'
 import HelpPanel from './HelpPanel.vue'
 import ProgressPanel from './ProgressPanel.vue'
 import SettingsPanel from './SettingsPanel.vue'
+import SoundPanel from './SoundPanel.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { usePanelStore, type PanelId } from '@/stores/panel-store'
 import { t } from '@/strings/ar'
@@ -17,6 +18,7 @@ const PANELS: Record<PanelId, Component> = {
   games: ComingPanel,
   certificates: ComingPanel,
   help: HelpPanel,
+  sound: SoundPanel,
   settings: SettingsPanel,
   account: AccountPanel,
 }
