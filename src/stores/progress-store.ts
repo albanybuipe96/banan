@@ -5,15 +5,20 @@ import { useLearningStore } from './learning-store'
 import { localDay } from '@/domain/dates'
 import { weakKeysOf } from '@/domain/drills/weak-keys'
 import {
+  isOptional,
   keysLearnedBy,
-  LESSON_COUNT,
+  LAST_LESSON,
   LESSON_PARTS,
   partId,
+  TASHKEEL_PARTS,
   type LessonPart,
 } from '@/domain/path/lessons'
 import { attemptsOf, currentPart, isMastered, isOpen, passesOf } from '@/domain/path/mastery'
 import type { Attempts } from '@/domain/path/mastery'
 import type { TypingResult } from '@/domain/typing/results'
+
+/** The path a part belongs to: the main one, or the tashkīl branch. */
+const pathOf = (part: LessonPart) => (isOptional(part) ? TASHKEEL_PARTS : LESSON_PARTS)
 
 export const useProgressStore = defineStore('progress', {
   getters: {
@@ -29,7 +34,9 @@ export const useProgressStore = defineStore('progress', {
       return (part) => isMastered(part, this.attempts)
     },
     isOpen(): (part: LessonPart) => boolean {
-      return (part) => isOpen(part, this.parts, this.attempts)
+      // the branch waits for the whole of the main path
+      return (part) =>
+        (!isOptional(part) || this.current === null) && isOpen(part, pathOf(part), this.attempts)
     },
     passes(): (part: LessonPart) => number {
       return (part) => passesOf(part, this.attempts)
@@ -40,12 +47,14 @@ export const useProgressStore = defineStore('progress', {
       return weakKeysOf(data.keyDays, learnerId, keysLearnedBy(this.lessonReached), new Date())
     },
     lessonReached(): number {
-      return this.current?.lesson ?? LESSON_COUNT
+      return this.current?.lesson ?? LAST_LESSON
     },
     /** The part that follows this one, or null after the last. */
     after(): (part: LessonPart) => LessonPart | null {
-      const ids = this.parts.map(partId)
-      return (part) => this.parts[ids.indexOf(partId(part)) + 1] ?? null
+      return (part) => {
+        const path = pathOf(part)
+        return path[path.findIndex((other) => partId(other) === partId(part)) + 1] ?? null
+      }
     },
     /** How many parts a learner has mastered, for the list of learners. */
     masteredBy(): (learnerId: string) => number {

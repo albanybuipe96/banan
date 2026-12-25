@@ -1,4 +1,4 @@
-import { wordList as words } from './word-list'
+import { words } from './word-list'
 
 /**
  * Words for lessons 6 to 10, whose letters open the most words. Written for this app and awaiting

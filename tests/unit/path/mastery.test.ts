@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { CHAPTERS, LESSON_KEYS, LESSON_PARTS, partId, type LessonPart } from '@/domain/path/lessons'
+import {
+  CHAPTERS,
+  LESSON_PARTS,
+  LESSONS,
+  lettersLearnedBy,
+  newKeysOf,
+  partId,
+  TASHKEEL_PARTS,
+  textKind,
+  type LessonPart,
+} from '@/domain/path/lessons'
 import { currentPart, isMastered, isOpen, isPass, type Attempts } from '@/domain/path/mastery'
 
 const parts = LESSON_PARTS.slice(0, 5)
@@ -9,15 +19,39 @@ const slow = { accuracy: 0.97, speed: 5 }
 const careless = { accuracy: 0.94, speed: 40 }
 
 describe('the lessons', () => {
-  it('teach every letter once, two at a time', () => {
-    const letters = LESSON_KEYS.join('')
+  it('teach every letter once, two at a time, and then every form of hamza', () => {
+    const letters = lettersLearnedBy(15).join('')
     expect(new Set(letters).size).toBe(letters.length)
     expect(new Set(letters)).toEqual(new Set('ابتثجحخدذرزسشصضطظعغفقكلمنهويةى'))
-    expect(LESSON_KEYS.every((keys) => [...keys].length === 2)).toBe(true)
+    expect(LESSONS.slice(0, 15).every(({ keys }) => keys.length === 2)).toBe(true)
+    expect(lettersLearnedBy(LESSONS.length).slice(letters.length).join('')).toBe('أإآءئؤ')
+  })
+
+  it('keep their numbers, which the saved attempts use', () => {
+    expect([1, 15, 16, 19, 20, 22, 24].map((lesson) => newKeysOf(lesson).join(''))).toEqual([
+      'بت',
+      'طظ',
+      'أإ',
+      'ـ',
+      '،.',
+      '١٢٣٤٥',
+      '\u064e\u064f\u0650\u0652',
+    ])
+  })
+
+  it('leave the tashkīl out of the path, as a branch', () => {
+    expect(TASHKEEL_PARTS.map(partId)).toEqual(['24-keys', '24-words', '25-keys', '25-words'])
+    expect(LESSON_PARTS.at(-1)).toEqual({ lesson: 23, kind: 'words' })
+  })
+
+  it('call the texts of punctuation and digits phrases', () => {
+    expect(textKind({ lesson: 19, kind: 'words' })).toBe('words')
+    expect(textKind({ lesson: 20, kind: 'words' })).toBe('phrases')
+    expect(textKind({ lesson: 20, kind: 'keys' })).toBe('keys')
   })
 
   it('are all in the chapters', () => {
-    expect(Object.values(CHAPTERS).flat()).toEqual(LESSON_KEYS.map((_, index) => index + 1))
+    expect(Object.values(CHAPTERS).flat()).toEqual(LESSONS.map((_, index) => index + 1))
   })
 
   it('add words from the second lesson', () => {

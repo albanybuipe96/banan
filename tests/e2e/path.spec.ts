@@ -10,8 +10,8 @@ const before = (lesson: number) =>
 
 test('the path shows fifteen lessons and leads to the next step', async ({ page }) => {
   await openAsLearner(page, before(6))
-  await expect(page.locator('.lesson-card')).toHaveCount(15)
-  await expect(page.locator('.lesson-card.locked')).toHaveCount(9)
+  await expect(page.locator('.lesson-card')).toHaveCount(25)
+  await expect(page.locator('.lesson-card.locked')).toHaveCount(19)
   await page.getByRole('button', { name: 'ابدأ الدرس' }).click()
   await expect(page.locator('.practice-page h1')).toContainText('الدرس ٦')
 })
@@ -50,10 +50,58 @@ test('a missed letter gets its own practice, and goes when it is better', async 
   await page.keyboard.press('Escape')
   await expect(page.locator('.review .weak-keys')).toHaveText('ت')
   await page.getByRole('button', { name: 'تدرّب عليها' }).click()
-  await expect(page.locator('.practice-page h1')).toHaveText('حروف تحتاج إلـىٰ عناية')
+  await expect(page.locator('.practice-page h1')).toHaveText('مفاتيح تحتاج إلـىٰ عناية')
   await typeToTheEnd(page)
-  await expect(page.locator('.result-page h1')).toHaveText('أحسنتَ! تحسّنت هٰذه الـحروف')
+  await expect(page.locator('.result-page h1')).toHaveText('أحسنتَ! تحسّنت هٰذه الـمفاتيح')
   await page.keyboard.press('Enter')
   await expect(page.locator('.path-page')).toBeVisible()
   await expect(page.locator('.review')).toHaveCount(0)
+})
+
+test('signs can be typed to the end as the keyboard shows, on both keyboards', async ({ page }) => {
+  // hamza words, phrases, numbers, tashkīl (every lesson is typed in the store's unit tests)
+  for (const [layout, lesson, part] of [
+    ['mac', 17, 1],
+    ['windows', 20, 1],
+    ['windows', 23, 0],
+    ['mac', 25, 1],
+  ] as const) {
+    await openAsLearner(page, before(26), layout)
+    await openPart(page, lesson, part)
+    await typeToTheEnd(page)
+    await expect(page.locator('.practice-stats dd').first()).toHaveText('١٠٠٪')
+  }
+})
+
+test('a sign is called by its name, and a mark is shown on its letter', async ({ page }) => {
+  await openAsLearner(page, before(24))
+  await openPart(page, 20, 0)
+  await pressNext(page)
+  await pressNext(page)
+  await expect(page.locator('.finger-tip')).toContainText('التالي: الفاصلة ،')
+  await page.keyboard.press('Escape')
+  await openPart(page, 24, 0)
+  await pressNext(page)
+  await expect(page.locator('.finger-tip')).toContainText('الفتحة ـ\u064e')
+  await expect(page.locator('.run-next')).toHaveText('ب\u064e')
+  // the marks have room: the line is taller than one without them
+  await expect(page.locator('.practice-line')).toHaveClass(/vowelled/)
+})
+
+test('the practice page fits its window, even with tashkīl and all the keys', async ({ page }) => {
+  await openAsLearner(page, before(26))
+  await openPart(page, 25, 1)
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 1280, height: 720 },
+    // the smallest the desktop window can be, less its title bar
+    { width: 1000, height: 670 },
+  ]) {
+    await page.setViewportSize(size)
+    const over = await page.evaluate(() => {
+      const { scrollHeight, clientHeight, scrollWidth, clientWidth } = document.documentElement
+      return [scrollHeight - clientHeight, scrollWidth - clientWidth]
+    })
+    expect(over, JSON.stringify(size)).toEqual([0, 0])
+  }
 })

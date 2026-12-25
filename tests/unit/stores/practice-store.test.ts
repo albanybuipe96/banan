@@ -1,6 +1,6 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
-import type { LessonPart } from '@/domain/path/lessons'
+import { LESSON_PARTS, partId, TASHKEEL_PARTS, type LessonPart } from '@/domain/path/lessons'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
@@ -68,7 +68,8 @@ describe('a practice', () => {
     }
     expect(progress.isMastered(WORDS)).toBe(true)
     expect(progress.after(WORDS)).toEqual({ lesson: 3, kind: 'keys' })
-    expect(progress.after({ lesson: 15, kind: 'words' })).toBeNull()
+    expect(progress.after({ lesson: 23, kind: 'words' })).toBeNull()
+    expect(progress.after({ lesson: 24, kind: 'words' })).toEqual({ lesson: 25, kind: 'keys' })
   })
 
   it('offers the letters that were missed, and leaves the path alone', async () => {
@@ -88,6 +89,19 @@ describe('a practice', () => {
     expect(practice.result!.accuracy).toBe(1)
     expect(progress.current).toEqual(KEYS)
   })
+
+  it.each(['mac', 'windows'] as const)(
+    'can type every part of every lesson: %s',
+    async (layout) => {
+      const practice = usePracticeStore()
+      await useLearningStore().addLearner('خالد', layout)
+      for (const part of [...LESSON_PARTS, ...TASHKEEL_PARTS]) {
+        practice.start(part, 3)
+        typeToTheEnd(300)
+        expect(practice.result!.accuracy, partId(part)).toBe(1)
+      }
+    },
+  )
 
   it('leaves the path as it is when one part follows another', () => {
     const practice = usePracticeStore()

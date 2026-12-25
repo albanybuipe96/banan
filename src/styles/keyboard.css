@@ -1,7 +1,7 @@
 /* The keyboard on the screen. To be redrawn (docs/PLAN.md, section 8); nothing outside
    components/keyboard/ uses these classes. */
 .keyboard {
-  --key: clamp(46px, 5vw, 70px);
+  --key: clamp(38px, min(5vw, 7vh), 70px);
   padding: 18px 24px;
   background: var(--ivory-deep);
   border: 1px solid var(--gold);
@@ -101,4 +101,12 @@
   border-color: var(--slip);
   color: var(--slip);
   opacity: 1;
+}
+@media (max-height: 800px) {
+  .keyboard {
+    padding-block: 10px;
+  }
+  .key-row {
+    margin-bottom: 5px;
+  }
 }

@@ -6,8 +6,8 @@ import StarMark from '@/components/common/StarMark.vue'
 import { CHAPTERS } from '@/domain/path/lessons'
 import { t } from '@/strings/ar'
 
-/** The stages not built yet (docs/PLAN.md, section 7, pieces 6 and 7). */
-const COMING = ['signs', 'sentences', 'paragraphs', 'essays'] as const
+/** The stages not built yet (docs/PLAN.md, section 7, piece 7). */
+const COMING = ['sentences', 'paragraphs', 'essays'] as const
 </script>
 
 <template>

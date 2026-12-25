@@ -135,7 +135,8 @@ Everything ships inside the app, and every text carries its source.
     ordinary keyboards don't type. Tanzil's simple text is the likely source; its terms are to be
     confirmed first
 - Arabic text written for the app follows the maintainer's spelling habits (padded forms such as
-  الـحديث). Drills before stage 3 leave the taṭwīl out, because it hasn't been taught yet.
+  الـحديث). Texts before lesson 19 leave the taṭwīl out,
+  because its key hasn't been taught yet.
 
 ## 5. The look
 
@@ -200,7 +201,7 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 3 ✅ | **Practice screen:** the text, the keyboard, finger guidance; lessons 1 to 5 | Type the home row |
 | 4 ✅ | **Learners and saving** | Close the app, reopen it, carry on |
 | 5 ✅ | **All keys and words,** the path page, weak-key practice | Stages 1 and 2 |
-| 6 | **Signs:** hamza, punctuation, digits, taṭwīl, the tashkīl branch | Stage 3 |
+| 6 ✅ | **Signs:** hamza, punctuation, digits, taṭwīl, the tashkīl branch | Stage 3 |
 | 7 | **Sentences, paragraphs, essays,** My texts | The full path |
 | 8 | **Progress page, placement test, settings, English interface** | Everything in version 1 |
 | 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |

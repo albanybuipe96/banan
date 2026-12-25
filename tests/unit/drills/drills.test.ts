@@ -7,9 +7,10 @@ import { holdsUnwantedWord } from '@/domain/drills/unwanted-words'
 import { wordDrill } from '@/domain/drills/word-drill'
 import { reviewDrill } from '@/domain/drills/review-drill'
 import { weakKeysOf } from '@/domain/drills/weak-keys'
-import { keysLearnedBy, LESSON_KEYS, LESSON_PARTS, newKeysOf } from '@/domain/path/lessons'
+import { keysLearnedBy, LESSON_PARTS, newKeysOf, TASHKEEL_PARTS } from '@/domain/path/lessons'
 
-const lessons = LESSON_KEYS.map((_, index) => index + 1)
+/** The lessons of letters and hamza. */
+const lessons = Array.from({ length: 18 }, (_, index) => index + 1)
 
 describe('a keys drill', () => {
   it('begins with the new keys alone', () => {
@@ -35,9 +36,17 @@ describe('a keys drill', () => {
     for (const lesson of [9, 11, 15]) {
       for (let seed = 0; seed < 60; seed++) {
         const lines = keyDrill(lesson, ['ى'], seededRandom(seed))
-        expect(lines.filter((line) => /[ةى][^ ]/.test(line))).toEqual([])
+        expect(lines.filter((line) => /[ةىء][^ ]/.test(line))).toEqual([])
         if (lesson < 15) expect(lines.slice(1).join('').match(/[ةى]/g)!.length).toBeGreaterThan(6)
       }
+    }
+  })
+
+  it('begins groups with إ, and nowhere else', () => {
+    for (let seed = 0; seed < 60; seed++) {
+      const mixed = keyDrill(16, [], seededRandom(seed)).slice(1).join(' ')
+      expect(mixed).not.toMatch(/[^ ]إ/)
+      expect(mixed.match(/إ/g)!.length).toBeGreaterThan(5)
     }
   })
 
@@ -117,7 +126,9 @@ describe('a words drill', () => {
 
 describe('the words', () => {
   it('are there for every part of the path that needs them', () => {
-    const needed = LESSON_PARTS.filter(({ kind }) => kind === 'words').map(({ lesson }) => lesson)
+    const needed = [...LESSON_PARTS, ...TASHKEEL_PARTS]
+      .filter(({ kind }) => kind === 'words')
+      .map(({ lesson }) => lesson)
     expect(Object.keys(WORDS_BY_LESSON).map(Number)).toEqual(needed)
   })
 
@@ -126,7 +137,7 @@ describe('the words', () => {
     (n, words) => {
       const lesson = Number(n)
       for (const word of words) {
-        const letters = [...word]
+        const letters = [...word.replaceAll(' ', '')]
         expect(
           letters.filter((letter) => !keysLearnedBy(lesson).includes(letter)),
           word,

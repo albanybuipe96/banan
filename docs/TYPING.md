@@ -16,7 +16,8 @@ check them on a real Mac before 1.0.
 
 A session is one line being typed. The text waits at a wrong key; the slip belongs to the letter
 that was wanted. Windows' لا key gives both letters in one press, and is right wherever ل then ا
-is wanted. Digits are right in either form.
+is wanted. Digits are right in either form. Two marks on one letter (a shadda and its
+vowel) may be typed in either order.
 
 - **Accuracy** is right presses out of all presses.
 - **Speed** is in words of five characters a minute, from the first press. A wait longer than five
@@ -24,7 +25,8 @@ is wanted. Digits are right in either form.
 
 ## Lessons and mastery (`domain/path/`)
 
-Each lesson (`lessons.ts`) has a *keys* part and, from the second, a *words* part. A part is
+Each lesson (`lessons.ts`) has a *keys* part and, from the second, a *words* part (*phrases*, for
+punctuation and digits). Attempts are saved under a lesson's number, so lessons are never renumbered. A part is
 mastered when its marks are met twice (`mastery.ts`), which opens the next. What is mastered stays open.
 
 ## Drills (`domain/drills/`)
@@ -40,3 +42,15 @@ A letter is weak when, over the last two weeks, more than one press in twenty on
 it was pressed at least ten times). Weak keys come up more in the next lessons' drills, and get a
 practice of their own (`review-drill.ts`): letters, then real words that hold them. That practice is
 beside the path: it is saved, but never needed to go on.
+
+## Signs (`sign-drills.ts`)
+
+Stage 3 teaches hamza's forms like any letters (إ only begins a group, ء only ends one), then the
+taṭwīl, punctuation and digits. A sign alone means little, so each is drilled where it belongs:
+punctuation after a word, the taṭwīl after the article, digits in numbers.
+
+The tashkīl (lessons 24 and 25) is a branch: it opens once the main path so far is mastered, and
+nothing waits for it. A weak sign's own practice is made of the phrases that use it.
+
+The dagger alif (هٰذا، علـىٰ) is not taught: the standard Windows layout has no key for it. The words
+to type are written without it.
