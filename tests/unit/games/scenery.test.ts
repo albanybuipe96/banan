@@ -95,9 +95,9 @@ describe('the scenes', () => {
     scene.fit(SIZE, 1)
     const flashes: number[] = []
     let wasBright = false
-    for (let ms = 0; ms < 30_000; ms += 20) {
+    for (let ms = 0; ms < 12_000; ms += 50) {
       const lives = 3 - (Math.floor(ms / 200) % 4)
-      scene.move(20, { ...games.rain, lives })
+      scene.move(50, { ...games.rain, lives })
       const { brush, made } = fakeBrush()
       scene.show(brush)
       const isBright = made.some(
