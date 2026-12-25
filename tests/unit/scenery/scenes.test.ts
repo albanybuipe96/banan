@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { seededRandom } from '@/domain/drills/random'
 import { CHAIN } from '@/domain/games/chain'
 import type { GameBase, GameSetup } from '@/domain/games/game'
@@ -8,6 +8,7 @@ import { RAIN } from '@/domain/games/rain'
 import { smoothNoise } from '@/scenery/noise'
 import { towards } from '@/scenery/scene'
 import { SCENES } from '@/scenery/scenes'
+import { fakeBrush, withFakeCanvas } from '../../helpers/fake-brush'
 
 const setup: GameSetup = {
   words: ['باب', 'تين', 'سلام'],
@@ -17,34 +18,7 @@ const setup: GameSetup = {
 }
 const SIZE = { width: 300, height: 200 }
 
-/** A brush that paints nothing and remembers the strokes made with it. */
-function fakeBrush() {
-  const made: { name: string; args: unknown[] }[] = []
-  const brush = new Proxy({} as Record<string, unknown>, {
-    get: (kept, name: string) =>
-      kept[name] ??
-      ((...args: unknown[]) => {
-        for (const one of args) {
-          if (typeof one === 'number') expect(Number.isFinite(one), name).toBe(true)
-        }
-        made.push({ name, args })
-        return { addColorStop: (place: number) => expect(place).toBeLessThanOrEqual(1) }
-      }),
-    set: (kept, name: string, value) => {
-      kept[name] = value
-      if (name === 'fillStyle') made.push({ name, args: [value] })
-      return true
-    },
-  })
-  return { brush: brush as unknown as CanvasRenderingContext2D, made }
-}
-
-beforeEach(() => {
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
-    () => fakeBrush().brush as never,
-  )
-})
-afterEach(() => vi.restoreAllMocks())
+withFakeCanvas()
 
 const games = {
   rain: { ...RAIN.start(setup) },

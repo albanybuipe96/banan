@@ -3,6 +3,8 @@
  * makes sense is kept, and the rest is left out rather than stopping the app.
  */
 import {
+  BACKGROUNDS,
+  DEFAULT_BACKGROUND,
   DEFAULT_FONTS,
   DEFAULT_KEYBOARD_LOOK,
   DEFAULT_SOUNDS,
@@ -78,6 +80,11 @@ function withStart(learner: Learner): Learner {
   return { ...learner, startsAt: isLesson ? Math.min(Number(startsAt), LAST_LESSON) : 1 }
 }
 
+const withBackground = (learner: Learner): Learner => ({
+  ...learner,
+  background: BACKGROUNDS.includes(learner.background) ? learner.background : DEFAULT_BACKGROUND,
+})
+
 const isAttempt = (value: Fields): boolean =>
   isText(value.part) && isText(value.at) && isCount(value.accuracy) && isCount(value.speed)
 
@@ -109,6 +116,7 @@ export function readSaved(value: unknown): LearningData {
     .map(withFonts)
     .map(withSounds)
     .map(withStart)
+    .map(withBackground)
   const isKnown = (id: unknown) => learners.some((learner) => learner.id === id)
   return {
     learners,

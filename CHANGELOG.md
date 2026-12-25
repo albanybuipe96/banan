@@ -56,3 +56,6 @@
   the learner's own texts. Each grows harder until three lives are gone, and the best score is kept.
 - Each game has a scene of its own that moves with it: a storm over a valley, a gorge the chain crosses,
   an old library by lamplight, and a desert road from dusk to dawn.
+- The stars behind the app are alive: they turn, light passes through them, and they answer the typing,
+  with a wave of gold for a finished line. A valley may be chosen in their place, which follows the
+  clock from dawn to night.

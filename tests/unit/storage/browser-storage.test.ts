@@ -99,6 +99,14 @@ describe('the browser storage', () => {
     expect(learners.map((one) => one.startsAt)).toEqual([startsAt, 16, 35, 1, 1, 1])
   })
 
+  it('gives the stars where no other background, or an unknown one, was saved', async () => {
+    const { background, ...before } = learner('l0')
+    const others = ['night', 'space'].map((id, i) => ({ ...learner(`l${i + 1}`), background: id }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners: [before, ...others] }))
+    const { learners } = await new BrowserStorage().load()
+    expect(learners.map((one) => one.background)).toEqual([background, 'night', 'stars'])
+  })
+
   it('gives the usual sounds where none, or an unknown one, was saved', async () => {
     const { sounds, ...before } = learner('a')
     const strange = { keys: 'bang', keysVolume: 900, music: 'yes', musicVolume: -1 }
