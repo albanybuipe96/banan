@@ -1,6 +1,7 @@
 /** The app's one window: creating it and keeping it safe. */
 import { join } from 'node:path'
 import { BrowserWindow, shell } from 'electron'
+import { addContextMenu } from './context-menu'
 import { APP_NAME } from './strings'
 
 export function createMainWindow(): BrowserWindow {
@@ -26,6 +27,7 @@ export function createMainWindow(): BrowserWindow {
   })
   window.once('ready-to-show', () => window.show())
   openLinksInBrowser(window)
+  addContextMenu(window)
   // During `npm run dev` the page is served by Vite (with live reload); otherwise from disk.
   if (process.env.ELECTRON_RENDERER_URL) void window.loadURL(process.env.ELECTRON_RENDERER_URL)
   else void window.loadFile(join(__dirname, '../renderer/index.html'))
