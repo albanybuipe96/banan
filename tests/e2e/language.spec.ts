@@ -36,6 +36,11 @@ test('Arabic is still typed from the right in English', async ({ page }) => {
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(page.locator('.practice-line')).toHaveCSS('direction', 'rtl')
+  // the arrow back points the way English goes back
+  await expect(page.locator('.header-back .app-icon')).toHaveCSS(
+    'transform',
+    'matrix(-1, 0, 0, 1, 0, 0)',
+  )
   await typeToTheEnd(page)
   await expect(page.getByText('Well done! Once more and it is mastered')).toBeVisible()
 })
