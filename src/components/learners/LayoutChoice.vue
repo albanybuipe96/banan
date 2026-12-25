@@ -3,7 +3,7 @@
 // Letters from the bottom row tell the two arrangements apart.
 import type { LayoutId } from '@/domain/layouts/types'
 import { LAYOUTS } from '@/domain/layouts/layouts'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const chosen = defineModel<LayoutId>({ required: true })
 </script>

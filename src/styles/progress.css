@@ -101,6 +101,9 @@
 .chart-grid {
   stroke: color-mix(in srgb, var(--shade) 12%, transparent);
 }
+.chart-tick:dir(ltr) {
+  text-anchor: start;
+}
 .chart-tick {
   font: 12px var(--font-key-names);
   text-anchor: start;

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The six stages of the path, with the one being practised.
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 defineProps<{ current: keyof typeof t.practice.stages }>()
 </script>

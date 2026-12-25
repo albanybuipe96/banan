@@ -3,7 +3,7 @@
 import { APP_INFO } from '@/app-info'
 import { PASSES_NEEDED } from '@/domain/path/mastery'
 import { useProgressStore } from '@/stores/progress-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const progress = useProgressStore()
 </script>

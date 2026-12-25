@@ -3,7 +3,7 @@
 import { computed, onMounted, ref, useTemplateRef } from 'vue'
 import type { OwnText } from '../../../shared/learning'
 import { useTextsStore, type TextProblem } from '@/stores/texts-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const LONGEST_NAME = 80
 

@@ -5,7 +5,7 @@ import { GAMES, type GameId } from '@/domain/games/game'
 import { useGameStore } from '@/stores/game-store'
 import { usePanelStore } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const game = useGameStore()
 const panel = usePanelStore()

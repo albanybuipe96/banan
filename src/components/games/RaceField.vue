@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import TypedWord from './TypedWord.vue'
 import StarMark from '@/components/common/StarMark.vue'
 import { otherSpeed, type Race } from '@/domain/games/race'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const props = defineProps<{ game: Race }>()
 const share = (characters: number) => ({ '--share': characters / props.game.line.length })
@@ -21,7 +21,7 @@ const said = computed(() => t.games.race[props.game.phase])
       <span>{{ t.practice.wordsPerMinute(otherSpeed(game)) }}</span>
       <b />
     </div>
-    <p class="game-line"><TypedWord :word="game.line" :typed="game.typed" /></p>
+    <p dir="rtl" class="game-line"><TypedWord :word="game.line" :typed="game.typed" /></p>
     <p class="game-hint" aria-live="polite">{{ said }}</p>
   </div>
 </template>

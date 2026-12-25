@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The settings: the keyboard now, and those still to come, by name.
+// The settings: the language, the keyboard, the look, the marks and the fonts.
 import { computed } from 'vue'
 import type {
   BackgroundId,
@@ -12,16 +12,13 @@ import type {
 import BackgroundChoice from './BackgroundChoice.vue'
 import FontPicker from './FontPicker.vue'
 import ThemeChoice from './ThemeChoice.vue'
-import AppIcon from '@/components/common/AppIcon.vue'
 import ChoiceRow from '@/components/common/ChoiceRow.vue'
 import LayoutChoice from '@/components/learners/LayoutChoice.vue'
 import { FONT_FAMILIES } from '@/domain/fonts'
 import type { LayoutId } from '@/domain/layouts/types'
 import { useLearningStore } from '@/stores/learning-store'
 import { useProgressStore } from '@/stores/progress-store'
-import { t } from '@/strings/ar'
-
-const COMING = ['language'] as const
+import { t } from '@/strings'
 
 const learning = useLearningStore()
 const progress = useProgressStore()
@@ -39,13 +36,16 @@ const background = computed<BackgroundId>({
   get: () => learning.background,
   set: (choice) => change({ background: choice }),
 })
-const choice = <Name extends 'theme' | 'textSize'>(name: Name) =>
+const choice = <Name extends 'theme' | 'textSize' | 'language'>(name: Name) =>
   computed<Choices[Name]>({
     get: () => learning.choices[name],
     set: (chosen) => change({ choices: { ...learning.choices, [name]: chosen } }),
   })
 const theme = choice('theme')
 const textSize = choice('textSize')
+const language = choice('language')
+/** Each in its own language, for one who can't read the other. */
+const LANGUAGES = { ar: 'العربية', en: 'English' } as const
 const marks = computed<MarksLevel>({
   get: () => learning.choices.marks,
   set: (level) => void progress.setMarks(level),
@@ -71,6 +71,8 @@ const interfaceFont = fontFor('interface')
 
 <template>
   <section>
+    <h3>{{ t.panels.language }}</h3>
+    <ChoiceRow v-model="language" :label="t.panels.language" :names="LANGUAGES" />
     <h3>{{ t.learners.layoutLabel }}</h3>
     <LayoutChoice v-model="layout" />
     <button
@@ -131,12 +133,5 @@ const interfaceFont = fontFor('interface')
       :fonts="['own', ...FONTS]"
     />
     <p class="font-hint">{{ t.panels.fontsHint }}</p>
-    <p class="coming-tag">{{ t.panels.inPreparation }}</p>
-    <ul class="coming-settings">
-      <li v-for="setting in COMING" :key="setting">
-        <AppIcon :name="setting" :size="20" />
-        {{ t.panels.comingSettings[setting] }}
-      </li>
-    </ul>
   </section>
 </template>

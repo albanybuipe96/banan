@@ -35,6 +35,10 @@
   white-space: nowrap;
   color: var(--green);
 }
+:dir(ltr) > .own-text bdi {
+  justify-self: start;
+  max-width: 100%;
+}
 .own-text small {
   font-size: 0.9rem;
   color: var(--ink-muted);

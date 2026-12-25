@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import { shownAlone } from '@/domain/arabic-marks'
 import { placeOf } from '@/domain/layouts/key-places'
 import type { KeyPress } from '@/domain/layouts/types'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const props = defineProps<{
   character: string | null

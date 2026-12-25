@@ -4,7 +4,7 @@
 import { nextTick, ref } from 'vue'
 import type { FontId } from '../../../shared/learning'
 import { FONT_FAMILIES, fontStack } from '@/domain/fonts'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 defineProps<{ label: string; fonts: readonly T[] }>()
 const chosen = defineModel<T>({ required: true })

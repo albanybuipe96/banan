@@ -2,7 +2,7 @@
 // Under the text of the placement test, in the place of the finger to use: here nothing is shown,
 // and one who doesn't know the letters ends it.
 import { usePracticeStore } from '@/stores/practice-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const practice = usePracticeStore()
 </script>

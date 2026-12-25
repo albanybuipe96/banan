@@ -8,7 +8,7 @@ import { playKey } from '@/audio/key-player'
 import { gainOf } from '@/domain/sounds/loudness'
 import { useLearningStore } from '@/stores/learning-store'
 import { useMusicStore } from '@/stores/music-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const KEY_SOUNDS = Object.keys(t.sounds.keySounds) as KeySoundId[]
 /** Typed to hear a sound: a few keys, and Space. */

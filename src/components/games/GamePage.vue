@@ -18,7 +18,7 @@ import { LIVES } from '@/domain/games/game'
 import { useGameStore } from '@/stores/game-store'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePanelStore } from '@/stores/panel-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const FIELDS: Record<GameId, Component> = {
   rain: RainField,

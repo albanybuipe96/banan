@@ -101,3 +101,18 @@ Theme, size of text and marks of mastery are kept together (`Learner.choices`, `
 - **The size of the texts** (`domain/text-size.ts`) is only for what is typed. Large letters make shorter
   pages, so that everything still fits; in a very low window they grow less.
 - **The marks** are in `docs/TYPING.md`.
+
+## The language
+
+The interface is Arabic or English (`Learner.choices.language`); what is typed is always Arabic. A new
+learner gets the language on the screen, and the list of learners is in that of the one here last.
+
+- **`t` (`src/strings/index.ts`) is always the set chosen now**, so the words change at once. The English
+  set is typed by the Arabic one: a missing string fails the typecheck, and `tests/unit/strings.test.ts`
+  refuses one left in Arabic.
+- **The page turns with it:** `use-look.ts` sets `lang` and `dir` on `<html>`. Write styles with
+  `inline-start` / `inline-end`; where a side has to be named, use `:dir(ltr)`. Lines to type, the
+  games' words and the letters of a lesson carry `dir="rtl"` themselves.
+- **Time in the charts** runs the way the page is read, and so do their arrow keys.
+- **The desktop app's own menus and messages** (`electron/strings.ts`) take the language when it starts.
+- `tests/e2e/language.spec.ts` looks for Arabic left on the page and for anything that doesn't fit.

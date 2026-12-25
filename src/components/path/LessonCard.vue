@@ -4,7 +4,6 @@
 import { computed } from 'vue'
 import { partName } from './part-name'
 import AppIcon from '@/components/common/AppIcon.vue'
-import { arabicDigits } from '@/domain/arabic-digits'
 import { shownAlone } from '@/domain/arabic-marks'
 import {
   isOptional,
@@ -17,7 +16,7 @@ import {
 import { PASSES_NEEDED } from '@/domain/path/mastery'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const props = defineProps<{ lesson: number }>()
 
@@ -55,10 +54,10 @@ function status(part: LessonPart): string {
   >
     <h3 :aria-label="t.path.lesson(lesson)">
       <AppIcon v-if="isLocked" name="lock" :size="12" />
-      {{ arabicDigits(lesson) }}
+      {{ t.common.number(lesson) }}
     </h3>
     <p v-if="isWholeText" class="lesson-title">{{ t.path.texts[lesson] }}</p>
-    <p v-else class="lesson-keys" :class="{ many: newKeysOf(lesson).length > 2 }">
+    <p v-else dir="rtl" class="lesson-keys" :class="{ many: newKeysOf(lesson).length > 2 }">
       <span v-for="key in newKeysOf(lesson)" :key="key">{{ shownAlone(key) }}</span>
     </p>
     <div class="lesson-parts">

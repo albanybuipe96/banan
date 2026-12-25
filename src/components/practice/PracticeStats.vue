@@ -3,7 +3,7 @@
 import { computed } from 'vue'
 import { isText } from '@/domain/path/lessons'
 import { usePracticeStore } from '@/stores/practice-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const practice = usePracticeStore()
 

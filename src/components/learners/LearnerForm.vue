@@ -7,7 +7,7 @@ import { suggestLayout } from '@/domain/layouts/layouts'
 import type { LayoutId } from '@/domain/layouts/types'
 import { systemName } from '@/storage/learning-storage'
 import { useLearningStore } from '@/stores/learning-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const LONGEST_NAME = 60
 

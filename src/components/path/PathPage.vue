@@ -6,7 +6,7 @@ import LessonCard from './LessonCard.vue'
 import NextStep from './NextStep.vue'
 import { CHAPTERS, pageOf, partsOf, PATH_PAGES, type PathPage } from '@/domain/path/lessons'
 import { useProgressStore } from '@/stores/progress-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const progress = useProgressStore()
 

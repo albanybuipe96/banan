@@ -2,7 +2,7 @@
 // What is behind the app, each choice in its own colours.
 import type { BackgroundId } from '../../../shared/learning'
 import { HOURS } from '@/scenery/valley-hours'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const chosen = defineModel<BackgroundId>({ required: true })
 const CHOICES = Object.keys(t.panels.backgrounds) as BackgroundId[]

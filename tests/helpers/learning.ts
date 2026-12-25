@@ -16,7 +16,7 @@ export const learner = (id: string, name = id, layout: Learner['layout'] = 'mac'
   fonts: { texts: 'amiri', interface: 'own' },
   sounds: { keys: 'soft', keysVolume: 70, music: true, musicVolume: 50 },
   background: 'stars',
-  choices: { theme: 'green', textSize: 'usual', marks: 'usual' },
+  choices: { theme: 'green', textSize: 'usual', marks: 'usual', language: 'ar' },
   startsAt: 1,
   createdAt: `2026-12-24T10:00:0${id.length}.000Z`,
 })

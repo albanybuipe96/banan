@@ -16,13 +16,13 @@ const isLong = computed(() => props.session.characters.length > LONGEST_LARGE)
 </script>
 
 <template>
-  <p class="practice-line" :class="{ vowelled: hasMarks, passage: isLong }">
+  <p dir="rtl" class="practice-line" :class="{ vowelled: hasMarks, passage: isLong }">
     <span v-for="(run, index) in runs" :key="index" :class="`run-${run.state}`">{{
       run.text
     }}</span>
   </p>
   <p v-if="session.mistakes" class="practice-source">{{ source }}</p>
-  <p v-else class="practice-next-line" :class="{ vowelled: hasMarks }" aria-hidden="true">
+  <p v-else dir="rtl" class="practice-next-line" :class="{ vowelled: hasMarks }" aria-hidden="true">
     {{ nextLine }}
   </p>
 </template>

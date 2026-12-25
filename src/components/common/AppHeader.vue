@@ -7,7 +7,7 @@ import { useGameStore } from '@/stores/game-store'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePanelStore, type PanelId } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const learning = useLearningStore()
 const panel = usePanelStore()

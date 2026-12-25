@@ -2,10 +2,9 @@
 // How long the practice has lasted, from its first key, with buttons to pause it and to begin again.
 import { computed, onUnmounted, ref, watch } from 'vue'
 import AppIcon from '@/components/common/AppIcon.vue'
-import { withArabicDigits } from '@/domain/arabic-digits'
 import { clockFace, timeOn } from '@/domain/typing/stopwatch'
 import { usePracticeStore } from '@/stores/practice-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 /** Often enough that no second is seen to be late. */
 const TICK = 200
@@ -25,7 +24,7 @@ watch(
 )
 onUnmounted(() => clearInterval(ticking))
 
-const time = computed(() => withArabicDigits(clockFace(timeOn(practice.watch, now.value))))
+const time = computed(() => t.common.digits(clockFace(timeOn(practice.watch, now.value))))
 const isRunning = computed(() => practice.watch.since !== null)
 const isBegun = computed(() => isRunning.value || practice.watch.counted > 0)
 

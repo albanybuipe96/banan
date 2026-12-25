@@ -3,7 +3,7 @@
 import { useTemplateRef } from 'vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { useMusicStore } from '@/stores/music-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 defineProps<{ isOn: boolean }>()
 const emit = defineEmits<{ play: [] }>()

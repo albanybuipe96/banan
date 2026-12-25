@@ -43,15 +43,13 @@ export const panels = {
   marksLevels: { gentle: 'أيسر', usual: 'معتادة', strict: 'أشدّ' },
   marksHint: (accuracy: string, speed: string) =>
     `الكلمات: دقّة ${accuracy} وسرعة ${speed}. وما أتقنتَه يبقىٰ مفتوحًا.`,
+  language: 'لغة الواجهة',
   fonts: 'الـخطوط',
   fontsHint: 'أحرف لوحة الـمفاتيح لا تتغيّر.',
   fontFor: { texts: 'خط النصوص', interface: 'خط الواجهة' },
   ownFont: 'الأصلي',
   /** Shown in each font: letters of every shape. */
   fontSample: 'أبجد هوّز حطّي',
-  comingSettings: {
-    language: 'لغة الواجهة',
-  },
 
   help: (words: MasteryMarks, passes: number) => [
     {

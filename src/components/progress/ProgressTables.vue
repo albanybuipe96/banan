@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import { shownAlone } from '@/domain/arabic-marks'
 import type { PracticeDay } from '@/domain/progress/by-day'
 import { stateOf, type Totals } from '@/domain/progress/key-state'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const props = defineProps<{ days: readonly PracticeDay[]; totals: Totals }>()
 

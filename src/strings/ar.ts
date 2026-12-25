@@ -1,7 +1,4 @@
-/**
- * Every word of the interface, used as `t.section.key`; none in components. Arabic first; the
- * English set joins later with the same keys (docs/PLAN.md, section 7, piece 8).
- */
+/** Every word of the interface in Arabic. The English set (en.ts) has the same keys. */
 import { common } from './ar-common'
 import { games } from './ar-games'
 import { learners } from './ar-learners'
@@ -13,7 +10,7 @@ import { progress } from './ar-progress'
 import { sounds } from './ar-sounds'
 import { texts } from './ar-texts'
 
-export const t = {
+export const ar = {
   common,
   games,
   learners,

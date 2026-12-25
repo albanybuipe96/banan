@@ -8,7 +8,7 @@ import { shownAlone } from '@/domain/arabic-marks'
 import { isText, newKeysOf, PATH_PAGES, type PathPage } from '@/domain/path/lessons'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const page = defineModel<PathPage>('page', { required: true })
 
@@ -34,7 +34,7 @@ const progress = useProgressStore()
       <p v-if="isText(progress.current.kind)" class="next-title" aria-hidden="true">
         {{ t.path.texts[progress.current.lesson] }}
       </p>
-      <p v-else class="next-letters" aria-hidden="true">
+      <p v-else dir="rtl" class="next-letters" aria-hidden="true">
         <span v-for="key in newKeysOf(progress.current.lesson)" :key="key">{{
           shownAlone(key)
         }}</span>

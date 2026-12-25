@@ -8,7 +8,7 @@ import { shownAlone } from '@/domain/arabic-marks'
 import { newKeysOf } from '@/domain/path/lessons'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 defineProps<{ result: TypingResult }>()
 

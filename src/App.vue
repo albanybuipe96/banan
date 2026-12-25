@@ -15,7 +15,7 @@ import { useMusic } from '@/composables/use-music'
 import { useGameStore } from '@/stores/game-store'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePracticeStore } from '@/stores/practice-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const learning = useLearningStore()
 const game = useGameStore()

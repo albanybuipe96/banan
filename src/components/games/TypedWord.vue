@@ -4,7 +4,7 @@ defineProps<{ word: string; typed: number }>()
 </script>
 
 <template>
-  <span class="typed-word"
+  <span dir="rtl" class="typed-word"
     ><span class="run-typed">{{ word.slice(0, typed) }}</span
     ><span>{{ word.slice(typed) }}</span></span
   >

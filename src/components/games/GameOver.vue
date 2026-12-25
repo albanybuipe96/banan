@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import type { GameId } from '../../../shared/learning'
 import StarMark from '@/components/common/StarMark.vue'
 import { useGameStore } from '@/stores/game-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 defineProps<{ id: GameId; score: number }>()
 const game = useGameStore()

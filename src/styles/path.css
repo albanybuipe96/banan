@@ -169,7 +169,8 @@
 }
 .lesson-card h3 {
   position: absolute;
-  inset: 2px 8px auto auto;
+  top: 2px;
+  inset-inline-start: 8px;
   display: flex;
   align-items: center;
   gap: 3px;
@@ -279,6 +280,12 @@
 
 /* the smallest windows: the dots stand beside the word instead of under it */
 @container (max-height: 84px) {
+  /* clear of the lock and the number above */
+  .lesson-card.locked .lesson-keys.many {
+    gap: 0.2em 0.5em;
+    padding-top: 17px;
+    font-size: min(22cqh, 13cqw, 2rem);
+  }
   .lesson-part {
     flex-direction: row;
     gap: 5px;

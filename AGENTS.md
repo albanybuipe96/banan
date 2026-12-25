@@ -8,7 +8,7 @@ first, then `docs/PLAN.md`. `CLAUDE.md` only imports this file.
 بَنان (Banan, "fingertips") teaches typing in Arabic step by step, as Mavis Beacon does: two keys,
 then words, sentences, paragraphs and essays, each step opening when the one before it is mastered.
 It works offline, as an Electron app on macOS and Windows and as a single-file web version. The
-interface is Arabic and right to left; English comes later. It belongs with Madar and Curriculum
+interface is Arabic and right to left; English is a choice in the settings. It belongs with Madar and Curriculum
 Designer, with their green and gold; its look is glass (docs/PLAN.md, section 5). Developer: Albany Buipe (Isnād Institute,
 isnaadinstitute.org).
 
@@ -47,7 +47,10 @@ isnaadinstitute.org).
   lines too.
 - **Prettier:** no semicolons, single quotes, width 100 (Markdown is not formatted).
 - **Naming:** kebab-case TypeScript files, PascalCase Vue components.
-- **Text:** every interface string lives in `src/strings/ar-*.ts` and is used as `t.section.key`;
+- **Text:** every interface string lives in `src/strings/ar-*.ts`, with its English in `en-*.ts`
+  (TypeScript refuses a set that misses one), and is used as `t.section.key` from `@/strings`. Read
+  it where it is shown, never into a constant when a file loads: the language changes live. Numbers
+  go through `t.common.number` / `digits`. Arabic to be typed carries its own `dir="rtl"`;
   none in components. The Electron main process keeps its own in `electron/strings.ts`.
 - **Arabic spelling:** the maintainer's forms: علـىٰ، إلـىٰ، هٰذا، ذٰلك, and the taṭwīl after the
   article before م ج ح خ (الـمفاتيح، الـحروف). Digits shown in the interface are ٠–٩.

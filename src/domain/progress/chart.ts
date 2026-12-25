@@ -1,4 +1,4 @@
-/** Where a chart's points and lines go. Time runs from right to left, as the page is read. */
+/** Where a chart's points and lines go. Time runs the way the page is read. */
 import { dayBefore, daysBetween } from './periods'
 
 export interface DayValue {
@@ -6,6 +6,8 @@ export interface DayValue {
   value: number
 }
 export interface Plot {
+  /** Which way time runs. */
+  isRightToLeft: boolean
   width: number
   height: number
   /** Room for the labels: beside the right edge, and over and under the lines. */
@@ -43,6 +45,9 @@ export function accuracyTicks(values: readonly number[]): number[] {
   return [lowest, middle, 1]
 }
 
+const startOf = ({ isRightToLeft, width, left, right }: Plot) =>
+  isRightToLeft ? width - right : left
+
 export function plot(
   values: readonly DayValue[],
   ticks: readonly number[],
@@ -54,7 +59,8 @@ export function plot(
   const down = area.height - area.top - area.bottom
   const yOf = (value: number) => area.top + down * (1 - (value - low) / (high - low))
   const xOf = (day: string) =>
-    area.width - area.right - (across * daysBetween(first, day)) / daysBetween(first, last)
+    startOf(area) +
+    ((area.isRightToLeft ? -1 : 1) * across * daysBetween(first, day)) / daysBetween(first, last)
   return {
     points: values.map((one) => ({ ...one, x: xOf(one.day), y: yOf(one.value) })),
     yOf,

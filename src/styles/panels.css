@@ -18,6 +18,7 @@
   backdrop-filter: blur(30px) saturate(1.4);
 }
 .side-panel[open] {
+  --from-side: -40px;
   animation: panel-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .side-panel::backdrop {
@@ -26,7 +27,7 @@
 @keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateX(-40px);
+    transform: translateX(var(--from-side));
   }
 }
 
@@ -146,8 +147,18 @@
   background: radial-gradient(circle at calc(100% - 13px), #fff 9px, transparent 10px) #8b9a92;
   border-radius: 99px;
 }
+:dir(ltr) > .switch::after {
+  background: radial-gradient(circle at 13px, #fff 9px, transparent 10px) #8b9a92;
+}
 .switch[aria-checked='true']::after {
   background: radial-gradient(circle at 13px, #fff 9px, transparent 10px) var(--green-soft);
+}
+:dir(ltr) > .switch[aria-checked='true']::after {
+  background: radial-gradient(circle at calc(100% - 13px), #fff 9px, transparent 10px)
+    var(--green-soft);
+}
+:dir(ltr) > .side-panel[open] {
+  --from-side: 40px;
 }
 /* a setting that belongs to the switch above it */
 .slider {

@@ -10,7 +10,7 @@ import { useGameStore } from '@/stores/game-store'
 import { usePanelStore } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useTextsStore } from '@/stores/texts-store'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const texts = useTextsStore()
 const practice = usePracticeStore()

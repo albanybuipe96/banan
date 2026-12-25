@@ -62,3 +62,5 @@
 - Themes: green, lapis, wine, and night, which is light on dark.
 - The texts to type can be smaller or larger, and the marks of mastery gentler or stricter. What was
   already open stays open.
+- The interface in English, chosen in the settings: the page turns to run from the left, and what is typed
+  stays Arabic. The desktop app's menus follow when it next starts.

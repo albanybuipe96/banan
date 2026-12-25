@@ -7,7 +7,7 @@ import { shownAlone } from '@/domain/arabic-marks'
 import { KEY_ROWS } from '@/domain/keyboard/key-rows'
 import type { KeyboardLayout } from '@/domain/layouts/types'
 import { keyStates, LEVELS, type Measure, type Totals } from '@/domain/progress/key-state'
-import { t } from '@/strings/ar'
+import { t } from '@/strings'
 
 const props = defineProps<{ layout: KeyboardLayout; totals: Totals }>()
 
