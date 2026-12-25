@@ -1,0 +1,29 @@
+/* The placement test (PlacementTip.vue, PlacementResult.vue), and where it is offered. */
+.finger-tip.placement-tip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-inline-end: 4px;
+}
+.placement-tip button {
+  padding: 1px 16px;
+  background: var(--sheet);
+  border: 1px solid var(--glass-line);
+  border-radius: 99px;
+  font-weight: 400;
+  color: var(--green);
+}
+.placement-tip button:hover {
+  border-color: var(--gold);
+}
+.placement-lesson {
+  margin: 8px 0;
+  font-size: 1.3rem;
+  color: var(--green);
+}
+.placement-lesson b {
+  font: 700 2rem/1.6 var(--font-letters);
+}
+.placement-offer p {
+  color: var(--ink-muted);
+}

@@ -1,7 +1,7 @@
 # بَنان (Banan): the plan
 
-> **Status: for the maintainer's review.** No app code is written until this is approved.
-> Decisions marked **(proposed)** are waiting for a yes or a change.
+> **Status: approved by the maintainer on 24 December 2026,** with the assumptions below.
+> The table in section 7 shows what is done.
 
 بَنان means *fingertips*: >بَلَىٰ قَادِرِينَ عَلَىٰ أَنْ نُسَوِّيَ بَنَانَهُ< (القيامة ٤).
 
@@ -13,7 +13,7 @@ is mastered, as in Mavis Beacon.
 
 *A mockup of the practice screen, to settle the look. It is a picture, not the app.*
 
-## 1. Who it is for (proposed)
+## 1. Who it is for
 
 - The institute's students, non-native speakers included, and anyone learning on their own.
 - Arabic interface first, with English as an option, using Curriculum Designer's method.
@@ -33,7 +33,7 @@ is mastered, as in Mavis Beacon.
 Hamza comes before sentences because ordinary Arabic can't be written without it (see the last two
 rows below).
 
-### The order of the keys (proposed)
+### The order of the keys
 
 The home row comes first. After it, the order follows how useful each letter is, not the rows.
 The last column is the share of everyday word use that can be typed with the keys so far.
@@ -67,7 +67,7 @@ guide, not exact for classical texts. That list also holds many misspellings (ا
 is used only for measuring: **the app's own word lists are written for it and reviewed by the
 maintainer.**
 
-### Mastery (proposed; adjustable in Settings)
+### Mastery (adjustable in Settings)
 
 | Stage | Accuracy | Speed (words a minute) |
 |---|---|---|
@@ -80,34 +80,38 @@ maintainer.**
 
 - A lesson is mastered when both marks are met **twice**, so one lucky try is not enough.
 - A "word" is five keystrokes, the usual measure for typing speed, so long and short words count fairly.
-- The app keeps accuracy and time for each key. Weak keys return in later drills and in a short
-  warm-up at the start of each day.
+- The app keeps accuracy and time for each key. Weak keys return in later drills, and
+  the path page offers a practice of their own while there are any.
 - A learner who already types can take a placement test and start further on.
 - **Mistakes:** in stages 1 to 3 the text waits until the right key is pressed. From sentences on,
   the learner must notice the mistake and correct it with Backspace, as in real typing.
 
 ## 3. The keyboard
 
-The app knows two layouts. The learner chooses at the start; the computer's own kind is suggested.
+The app knows three layouts, chosen at the start and in the settings; the computer's own kind is
+suggested.
 
-- **Arabic (Mac)**
-- **Arabic 101 (Windows)**, also called Arabic PC
+- **Mac**, with the letters where a PC has them (macOS calls it «Arabic - PC»): what a Mac gets first
+- **Mac, Apple's arrangement** («Arabic» in macOS), close to the iPad's
+- **Windows**, Arabic 101
 
-These 21 letters are in the same place on both, so lessons 1 to 7 are identical:
+The first and the last differ only in the digits (١ ٢ ٣ on the Mac) and in the keys drawn.
+
+These 21 letters are in the same place on all, so lessons 1 to 7 are identical:
 
     ض ص ث ق ف غ ع ه خ ح ج
     ش س ي ب ل ا ت ن م ك
 
 What differs:
 
-| | Mac | Windows (101) |
+| | Apple's arrangement | PC arrangement (Mac or Windows) |
 |---|---|---|
 | د ذ ر ز و ط ظ ة | bottom row, with ة at the end of the top row | bottom row, except د (end of the top row), ط (end of the home row), ذ (left of 1) |
 | ى | Shift + ي | its own key |
 | ء ئ ؤ | with Shift | their own keys |
 | أ | Shift + ز | Shift + ا |
 | لا | ل then ا | its own key, or ل then ا |
-| Digits typed | ١ ٢ ٣ | 1 2 3 |
+| Digits typed | ١ ٢ ٣ | ١ ٢ ٣ on the Mac, 1 2 3 on Windows |
 | Taṭwīl | Shift + the hyphen key | Shift + ت |
 | Dagger alif (هٰذا) | Option + ا | not on the standard layout |
 
@@ -124,32 +128,41 @@ So the letters come in one order for everybody, with the fingering of the learne
 
 Everything ships inside the app, and every text carries its source.
 
-- **Sentences:** ḥikam, proverbs, short aḥādīth with their takhrīj, sentences from classical books.
-- **Paragraphs and essays:** passages from the classical adab and ʿilm books, and essays by the
-  maintainer, who chooses or approves every one.
+- **Sentences:** short aḥādīth (typed without their takhrīj), ḥikam and proverbs, sayings of the
+  Salaf, everyday modern sentences.
+- **Paragraphs and essays:** passages from the classical adab and ʿilm books, sīrah and
+  biographies. The maintainer approves every one.
 - **My texts:** the learner or teacher pastes any text and practises it.
-- **The Qur'an, with care:**
+- **The Qur'an, after version 1, with care:**
   - only whole āyāt with their references, never in drills, never cut up or shuffled
   - the āyah on screen is always the correct text; a wrong key is refused, not shown
   - it needs a standard-spelling text. The ʿUthmānī text in Curriculum Designer has signs that
     ordinary keyboards don't type. Tanzil's simple text is the likely source; its terms are to be
     confirmed first
 - Arabic text written for the app follows the maintainer's spelling habits (padded forms such as
-  الـحديث). Drills before stage 3 leave the taṭwīl out, because it hasn't been taught yet.
+  الـحديث). Texts before lesson 19 leave the taṭwīl out,
+  because its key hasn't been taught yet.
 
 ## 5. The look
 
-Classical and calm: a page from a well-made book, not a game.
+**Light through coloured glass.** (Changed at the maintainer's request on 25 December 2026; the first
+look was a classical book page, as in the mockup above.) Large eight-pointed stars, the family's
+own, stand still behind the page like a window, and panels of frosted glass move over them.
 
 | Part | Choice |
 |---|---|
-| Colours | The website's: deep green `#123d30`, ivory `#f8f4ea`, paper `#fffdf8`, gold `#b8954a` |
-| Arabic type | Amiri, for the practice text and the interface |
-| English type | Cormorant Garamond for titles, Alegreya Sans for text, as on the website |
-| Ornament | The family's eight-pointed star, faint behind the page and at chapter heads |
-| Practice text | Large, in a double gold frame. Green for typed, red where there was a slip |
-| Keyboard | Drawn on the page. Keys not yet learned are faded; a thin colour under each key shows its finger |
-| Motion | Little, and none when the computer asks for reduced motion |
+| Colours | Deep green `#123d30`, pale green `#e6eee8`, gold `#b8954a`, white glass |
+| Glass | One sheet for each large part (the bar, the next step, a chapter, the text, the keyboard); what lies on it is a lighter tile, without blur of its own |
+| Arabic type | Amiri for the letters being learned, the practice text and the headings; IBM Plex Sans Arabic, as in Madar, for the interface's small text |
+| The bar | Stays in place while the page scrolls. Its icons open a side panel |
+| Practice text | Large. Green for typed, red where there was a slip, gold for the next letter |
+| Keyboard | A whole one, slim white keys on pale metal, with see-through hands. What isn't learned yet is written faintly |
+| One screen | What to do next is in a column, and the lessons beside it, on two pages: the letters and signs, then the texts. Each page is seen at once. No page scrolls in the desktop window |
+| Motion | Only the side panel sliding in and a lesson's card rising a little under the mouse, and none when the computer asks for reduced motion |
+| Less transparency | When the computer asks for it, the glass becomes plain paper |
+
+**The icons in the bar:** progress, my texts, games, certificates; help, settings; and the learner.
+All of them are built.
 
 One technical risk was tested for this plan: Arabic letters join, and colouring them one at a time
 could have broken the joins. In Chromium, with Amiri, words coloured letter by letter kept the same
@@ -195,23 +208,45 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 
 | # | Piece | What you can try at the end |
 |---|---|---|
-| 1 | **Setup:** the project, CI, `AGENTS.md`, an empty window in the family's look | The app opens |
-| 2 | **The rules:** both layouts, typing sessions, accuracy, speed, mastery | Tests only |
-| 3 | **Practice screen:** the text, the keyboard, finger guidance; lessons 1 to 5 | Type the home row |
-| 4 | **Learners and saving** | Close the app, reopen it, carry on |
-| 5 | **All keys and words,** the path page, weak-key practice | Stages 1 and 2 |
-| 6 | **Signs:** hamza, punctuation, digits, taṭwīl, the tashkīl branch | Stage 3 |
-| 7 | **Sentences, paragraphs, essays,** My texts | The full path |
-| 8 | **Progress page, placement test, settings, English interface** | Everything in version 1 |
-| 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
+| 1 ✅ | **Setup:** the project, CI, `AGENTS.md`, an empty window in the family's look | The app opens |
+| 2 ✅ | **The rules:** both layouts, typing sessions, accuracy, speed, mastery | Tests only |
+| 3 ✅ | **Practice screen:** the text, the keyboard, finger guidance; lessons 1 to 5 | Type the home row |
+| 4 ✅ | **Learners and saving** | Close the app, reopen it, carry on |
+| 5 ✅ | **All keys and words,** the path page, weak-key practice | Stages 1 and 2 |
+| 6 ✅ | **Signs:** hamza, punctuation, digits, taṭwīl, the tashkīl branch | Stage 3 |
+| 7a ✅ | **Sentences, paragraphs, essays** | The full path |
+| 7+ ✅ | **Fonts to choose, a clock** with pause and restart, and cards of a sensible size | Settings; any lesson |
+| 7+ ✅ | **Sounds:** the keys', and the learner's own music behind the pages | The sound icon in the bar |
+| 7b ✅ | **My texts:** paste any text and practise it | Your own texts |
+| 8a ✅ | **Progress page:** speed and accuracy by day, and every key | The first icon in the bar |
+| 8b ✅ | **Placement test** | On a new learner's path, or in the account |
+| 8+ ✅ | **Four games** | The third icon in the bar |
+| 8+ ✅ | **The journey** | A fifth game, along al-Ḥarīrī's maqāmāt: five cities so far, more in the book's order |
+| 8+ ✅ | **Certificates** | One for each stage, from معهد الإسناد, to save or print |
+| 8+ ✅ | **Rewards** | A game of the lesson's keys after every finished lesson |
+| 8+ ✅ | **A living background, themes, size of text, marks of mastery** | Settings |
+| 8c ✅ | **English interface** | Everything in version 1 |
+| 9 ✅ | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
 
-**After version 1:** typing games, printed certificates, class reports for a teacher, sound, and
-the Qur'an texts if their source isn't settled in time for piece 7.
+**After version 1:** class reports for a teacher, and
+the Qur'an.
 
-## 8. Decisions needed
+## 8. Decisions
 
-1. **Learners:** several on one computer, Arabic interface first with English as an option?
-2. **Tashkīl:** an optional branch, not required for sentences?
-3. **Mastery marks:** are the numbers in section 2 right for your students?
-4. **Texts:** which books or essays do you want in stages 5 and 6?
-5. **The look:** does the mockup feel like the family?
+Settled by the maintainer (24 December 2026):
+
+1. Several learners on one computer; Arabic interface first, English as an option.
+2. Tashkīl is an optional branch, not required for sentences.
+3. The mastery marks in section 2 stand.
+4. The look in the mockup stands, **but the keyboard on the screen will be redrawn later to look
+   more natural and real.** It is kept as a separate part (`components/keyboard/`) for that reason.
+
+Settled by the maintainer (25 December 2026), for piece 7:
+
+5. **Sentences:** short aḥādīth, ḥikam and proverbs, sayings of the Salaf, and everyday modern
+   sentences. The aḥādīth are typed without their takhrīj.
+6. **Paragraphs and essays:** from the classical adab books, the books of ʿilm and its etiquette,
+   and sīrah and biographies.
+7. **The Qur'an** comes after version 1, not in piece 7.
+8. **The keyboard** was redrawn before piece 7 after all: slim white keys, see-through hands, and
+   Arabic letters with small Latin ones. The hands and the Latin letters can be hidden.

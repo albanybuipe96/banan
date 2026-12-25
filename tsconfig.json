@@ -1,0 +1,14 @@
+{
+  // Separate TypeScript projects:
+  //   tsconfig.web.json   – the Vue app (runs in the window / browser)
+  //   tsconfig.node.json  – Electron and the build configuration (runs in Node.js)
+  //   tsconfig.tests.json – the unit tests
+  //   tsconfig.e2e.json   – the end-to-end tests
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.web.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.tests.json" },
+    { "path": "./tsconfig.e2e.json" }
+  ]
+}

@@ -1,0 +1,155 @@
+/* The side panel, on the side of the icons that open it. */
+.side-panel {
+  position: fixed;
+  inset-block: 12px;
+  inset-inline: auto 12px;
+  width: min(400px, 100vw - 24px);
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  backdrop-filter: blur(30px) saturate(1.4);
+}
+.side-panel[open] {
+  --from-side: -40px;
+  animation: panel-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.side-panel::backdrop {
+  background: color-mix(in srgb, var(--shade) 28%, transparent);
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from-side));
+  }
+}
+
+.side-panel-inside {
+  min-height: 100%;
+  padding: 22px 26px 26px;
+}
+.side-panel header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: var(--green);
+}
+.side-panel h2 {
+  flex: 1;
+  font-size: 1.7rem;
+  line-height: 1.4;
+}
+.side-panel h3 {
+  margin: 20px 0 4px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--green);
+}
+.side-panel h3:first-child {
+  margin-top: 0;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: color-mix(in srgb, var(--shade) 8%, transparent);
+  border: 0;
+  border-radius: 50%;
+}
+.icon-button:hover {
+  background: color-mix(in srgb, var(--shade) 16%, transparent);
+}
+
+.side-panel progress {
+  margin-bottom: 8px;
+}
+
+.account-name {
+  font: 700 2.2rem/1.5 var(--font-title);
+  overflow-wrap: anywhere;
+  color: var(--green);
+}
+.panel-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+.panel-actions button {
+  padding: 11px 18px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-tile);
+}
+.panel-actions button:hover {
+  background: var(--sheet);
+}
+.panel-footnote {
+  margin-top: 28px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* a setting that is on or off */
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  text-align: start;
+}
+.switch::after {
+  content: '';
+  flex: none;
+  width: 46px;
+  height: 26px;
+  /* the knob, at the start when off */
+  background: radial-gradient(circle at calc(100% - 13px), #fff 9px, transparent 10px) #8b9a92;
+  border-radius: 99px;
+}
+:dir(ltr) > .switch::after {
+  background: radial-gradient(circle at 13px, #fff 9px, transparent 10px) #8b9a92;
+}
+.switch[aria-checked='true']::after {
+  background: radial-gradient(circle at 13px, #fff 9px, transparent 10px) var(--green-soft);
+}
+:dir(ltr) > .switch[aria-checked='true']::after {
+  background: radial-gradient(circle at calc(100% - 13px), #fff 9px, transparent 10px)
+    var(--green-soft);
+}
+:dir(ltr) > .side-panel[open] {
+  --from-side: 40px;
+}
+/* a setting that belongs to the switch above it */
+.slider {
+  display: block;
+  margin-top: 4px;
+  padding-inline-start: 14px;
+  color: var(--ink-muted);
+  border-inline-start: 2px solid var(--gold);
+}
+.slider-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slider input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  accent-color: var(--green-soft);
+  cursor: pointer;
+}

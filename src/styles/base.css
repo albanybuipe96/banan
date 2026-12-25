@@ -1,0 +1,103 @@
+/* The family's green and gold (isnaadinstitute.org), seen through glass. */
+:root {
+  --green: #123d30;
+  --green-soft: #1f6350;
+  --mist: #e6eee8;
+  --gold: #b8954a;
+  --gold-text: #6f5316;
+  --gold-wash: #f5e6be;
+  --ink: #17251f;
+  --ink-muted: #44544c;
+  --on-green: #f6f8f2;
+  --slip: #a02c1f;
+  --slip-wash: #fbe3de;
+  /* the bar; what shadows and faint fills are made of; and a sheet that things are written on */
+  --bar: #123d30;
+  --shade: #123d30;
+  --shadow: #123d30;
+  --sheet: #fff;
+
+  /* glass: how much light it lets through, its bright edge, and the shadow under it */
+  --glass: rgb(255 255 255 / 58%);
+  --glass-strong: rgb(255 255 255 / 86%);
+  --glass-tile: rgb(255 255 255 / 62%);
+  --glass-edge: rgb(255 255 255 / 85%);
+  --glass-line: color-mix(in srgb, var(--shade) 12%, transparent);
+  --glass-blur: blur(22px) saturate(1.35);
+  --glass-shadow:
+    0 18px 50px -18px color-mix(in srgb, var(--shadow) 32%, transparent),
+    0 2px 6px color-mix(in srgb, var(--shadow) 6%, transparent);
+
+  /* how wide the bar and the path are */
+  --page: min(1560px, 100vw - 40px);
+
+  /* the learner's to choose (composables/use-look.ts): how large the texts to type are */
+  --text-size: 1;
+
+  --radius-panel: 28px;
+  --radius-tile: 18px;
+
+  /* the learner's to choose (composables/use-fonts.ts): the interface's text and its titles, and the
+     letters and texts that are learned */
+  --font-text: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-title: Amiri, 'IBM Plex Sans Arabic', serif;
+  --font-letters: Amiri, 'IBM Plex Sans Arabic', serif;
+  /* always these: what is printed on the keyboard (and plain labels), and the app's name */
+  --font-keys: Amiri, 'IBM Plex Sans Arabic', serif;
+  --font-key-names: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-brand: Amiri, serif;
+  --font-latin-display: 'Cormorant Garamond', Palatino, Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: var(--font-title);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    transition: none !important;
+    animation: none !important;
+  }
+}

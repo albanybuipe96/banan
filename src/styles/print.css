@@ -1,0 +1,32 @@
+/* Only a certificate is printed: alone, on one A4 sheet on its side, to its edges. */
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+@media print {
+  #app:has(.certificate-page) > :not(.certificate-page),
+  .certificate-page > :not(.certificate) {
+    display: none;
+  }
+  html:has(.certificate-page),
+  body:has(.certificate-page),
+  #app:has(.certificate-page) {
+    display: block;
+    width: 297mm;
+    height: 210mm;
+    min-height: 0;
+    overflow: hidden;
+    background: #fdf9ee;
+  }
+  .certificate-page {
+    display: block;
+    padding: 0;
+  }
+  .certificate {
+    width: 297mm;
+    height: 210mm;
+    box-shadow: none;
+    /* its colours are the point: not to be left out to save ink */
+    print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,268 @@
+/* The progress panel (components/progress/): wider than the others, for its keyboard. */
+.side-panel.wide {
+  width: min(930px, 100vw - 24px);
+}
+.path-progress {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.path-progress progress {
+  flex: 1;
+  margin: 0;
+}
+
+.choice-row {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: color-mix(in srgb, var(--shade) 7%, transparent);
+  border-radius: 99px;
+}
+.choice-row button {
+  padding: 2px 16px;
+  background: none;
+  border: 0;
+  border-radius: 99px;
+  font-size: 0.95rem;
+}
+.choice-row button:hover {
+  background: color-mix(in srgb, var(--sheet) 60%, transparent);
+}
+.choice-row button[aria-checked='true'] {
+  background: var(--sheet);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow) 22%, transparent);
+  font-weight: 600;
+  color: var(--green);
+}
+
+.progress-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+}
+.progress-facts dt {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+.progress-facts dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--green);
+}
+
+.day-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.day-chart {
+  margin: 0;
+  padding: 12px 16px 10px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-tile);
+}
+.day-chart figcaption,
+.key-map header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.side-panel .day-chart h3,
+.side-panel .key-map h3 {
+  margin: 0;
+}
+.day-chart figcaption small,
+.chart-ends,
+.chart-empty {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+.chart-empty {
+  padding: 24px 0;
+}
+.day-chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.chart-ends {
+  display: flex;
+  justify-content: space-between;
+  /* the line ends where the numbers' room begins */
+  padding-inline-start: 10%;
+}
+.chart-grid {
+  stroke: color-mix(in srgb, var(--shade) 12%, transparent);
+}
+.chart-tick:dir(ltr) {
+  text-anchor: start;
+}
+.chart-tick {
+  font: 12px var(--font-key-names);
+  text-anchor: start;
+  fill: var(--ink-muted);
+}
+.chart-mark {
+  stroke: var(--gold);
+  stroke-dasharray: 5 4;
+}
+.chart-mark-name::before {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  margin-inline-end: 6px;
+  border-top: 1px dashed var(--gold);
+  vertical-align: middle;
+}
+.chart-pointer {
+  stroke: color-mix(in srgb, var(--shade) 35%, transparent);
+}
+.chart-line {
+  fill: none;
+  stroke: var(--green-soft);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.chart-point {
+  fill: var(--green-soft);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.key-map {
+  margin-top: 16px;
+}
+.key-map .keyboard {
+  --u: min(56px, (100vw - 90px) / 15.6);
+  width: fit-content;
+  margin: 10px auto 8px;
+  box-shadow:
+    inset 0 -2px 3px color-mix(in srgb, var(--shadow) 14%, transparent),
+    0 1px 0 #b7c2bc;
+}
+.key-map .keyboard .key.known::after {
+  display: none;
+}
+.key-map .key.pointed {
+  outline: 2px solid var(--green);
+  outline-offset: -1px;
+}
+/* one colour for each measure, stronger where more care is needed */
+.key-map.by-accuracy {
+  --level-1: #fae3de;
+  --level-2: #f0b8ad;
+  --level-3: #e08a7b;
+}
+.key-map.by-speed {
+  --level-1: #f8ecce;
+  --level-2: #edd394;
+  --level-3: #dcb45c;
+}
+.key-map .level-1 {
+  background: var(--level-1);
+}
+.key-map .level-2 {
+  background: var(--level-2);
+}
+.key-map .level-3 {
+  background: var(--level-3);
+}
+.key-detail,
+.key-levels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 26px;
+  min-height: 1.8em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+.key-detail b {
+  font: 700 1.3rem/1 var(--font-letters);
+  color: var(--green);
+}
+.key-levels li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.key-levels i {
+  width: 18px;
+  height: 18px;
+  border: 1px solid color-mix(in srgb, var(--shade) 25%, transparent);
+  border-radius: 5px;
+}
+.key-levels i.level-0 {
+  background: #fff;
+}
+
+.progress-weak {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 8px 18px;
+  background: var(--gold-wash);
+  border-radius: var(--radius-tile);
+}
+.progress-weak b {
+  font: 700 1.6rem/1.3 var(--font-letters);
+  color: var(--slip);
+}
+.progress-weak button {
+  margin-inline-start: auto;
+  padding: 3px 18px;
+  background: var(--green);
+  border: 0;
+  border-radius: 99px;
+  color: var(--on-green);
+}
+
+.progress-tables {
+  margin-top: 16px;
+}
+.progress-tables summary {
+  width: fit-content;
+  color: var(--gold-text);
+  cursor: pointer;
+}
+.progress-tables > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 24px;
+}
+.progress-tables table {
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.95rem;
+}
+.progress-tables :is(th, td) {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--glass-line);
+  font-weight: 400;
+  text-align: start;
+}
+.progress-tables thead th {
+  color: var(--ink-muted);
+}
+
+@media (max-width: 760px) {
+  .day-charts,
+  .progress-tables > div {
+    grid-template-columns: 1fr;
+  }
+  .progress-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}

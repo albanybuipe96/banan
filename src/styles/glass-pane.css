@@ -1,0 +1,82 @@
+/* A pane of thick, clear glass (GlassPane.vue). What is behind it is bent at its rim by the lens;
+   here is the light on it. */
+.glass-pane {
+  position: relative;
+  isolation: isolate;
+  width: min(1240px, 100% - 48px);
+  padding: clamp(16px, 4vh, 80px) 56px;
+  border-radius: 34px;
+  text-align: center;
+}
+.lens-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+/* the glass itself, under what is written on it */
+.glass-body {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass);
+  border-radius: inherit;
+  /* its thickness: light gathers along the bevel, and the far edge is in shade */
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255 / 95%),
+    inset 2px 0 2px -1px rgb(255 255 255 / 80%),
+    inset 0 -1.5px 2px rgb(255 255 255 / 60%),
+    inset 0 0 26px 2px rgb(255 255 255 / 42%),
+    inset 0 -14px 22px -16px color-mix(in srgb, var(--shadow) 42%, transparent),
+    0 1px 2px color-mix(in srgb, var(--shadow) 22%, transparent),
+    0 26px 48px -20px color-mix(in srgb, var(--shadow) 42%, transparent);
+  backdrop-filter: var(--glass-blur);
+}
+/* clear at the rim, where the glass is seen; milky in the middle, where it is read through */
+.glass-lens .glass-body {
+  background:
+    radial-gradient(
+      ellipse 62% 78% at 50% 50%,
+      color-mix(in srgb, var(--sheet) 60%, transparent) 35%,
+      color-mix(in srgb, var(--sheet) 34%, transparent) 75%,
+      color-mix(in srgb, var(--sheet) 10%, transparent)
+    ),
+    color-mix(in srgb, var(--sheet) 10%, transparent);
+}
+/* the bright line round the edge, strongest where the light comes from and where it leaves */
+.glass-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  background: linear-gradient(
+    125deg,
+    #fff 4%,
+    rgb(255 255 255 / 35%) 26%,
+    rgb(255 255 255 / 12%) 52%,
+    rgb(255 255 255 / 45%) 76%,
+    #fff 97%
+  );
+  border-radius: inherit;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* a window's light lying across the top */
+.glass-body::after {
+  content: '';
+  position: absolute;
+  inset: 5px 14px auto;
+  height: min(46%, 120px);
+  background: linear-gradient(rgb(255 255 255 / 48%), rgb(255 255 255 / 0%));
+  border-radius: 28px;
+  mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-pane .glass-body {
+    background: var(--glass);
+    backdrop-filter: none !important;
+  }
+  .glass-body::after {
+    display: none;
+  }
+}

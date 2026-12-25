@@ -1,0 +1,61 @@
+/* What is behind the app (AppBackdrop.vue), and choosing it (BackgroundChoice.vue). */
+/* over a dim valley the glass is whiter, so that what is written on it stays as clear */
+[data-light='dim'] {
+  --glass: color-mix(in srgb, var(--sheet) 83%, transparent);
+  --glass-tile: color-mix(in srgb, var(--sheet) 66%, transparent);
+  --glass-strong: color-mix(in srgb, var(--sheet) 94%, transparent);
+}
+[data-light='bright'] {
+  --glass: color-mix(in srgb, var(--sheet) 64%, transparent);
+}
+[data-light='dim'] .glass-lens .glass-body {
+  background:
+    radial-gradient(
+      ellipse 66% 82% at 50% 50%,
+      color-mix(in srgb, var(--sheet) 80%, transparent) 40%,
+      color-mix(in srgb, var(--sheet) 58%, transparent) 75%,
+      color-mix(in srgb, var(--sheet) 16%, transparent)
+    ),
+    color-mix(in srgb, var(--sheet) 10%, transparent);
+}
+/* what lies on the valley itself, without a sheet of glass */
+[data-light] .stage-ribbon,
+[data-light] .practice-bar > *,
+[data-light] .finger-tip {
+  background: color-mix(in srgb, var(--sheet) 84%, transparent);
+}
+
+.backgrounds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.backgrounds button {
+  display: grid;
+  gap: 4px;
+  padding: 5px 5px 3px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  font-size: 0.92rem;
+}
+.backgrounds button:hover {
+  border-color: var(--gold);
+}
+.backgrounds button[aria-checked='true'] {
+  background: var(--gold-wash);
+  border-color: var(--gold);
+}
+.backgrounds i {
+  height: 44px;
+  border-radius: 10px;
+}
+
+.themes {
+  grid-template-columns: repeat(4, 1fr);
+}
+.themes button {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}

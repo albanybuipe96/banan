@@ -1,0 +1,122 @@
+.learners-page {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 30px 0;
+}
+.learners-page .glass-page {
+  width: min(680px, 100% - 48px);
+  padding-block: 28px;
+}
+.learners-page h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.learners-intro {
+  margin-top: 10px;
+  color: var(--ink-muted);
+}
+
+.learner-list {
+  display: grid;
+  gap: 12px;
+  /* a whole class may share the computer: the list scrolls, never the page */
+  max-height: calc(100vh - 370px);
+  min-height: 150px;
+  margin: 24px -6px 0;
+  padding: 0 6px;
+  overflow: auto;
+  list-style: none;
+}
+.learner-list li {
+  display: flex;
+  gap: 10px;
+}
+.learner {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  padding: 12px 22px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-tile);
+}
+.learner bdi {
+  overflow: hidden;
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.learner span {
+  flex: none;
+  color: var(--ink-muted);
+}
+.learner.last {
+  border-color: var(--gold);
+}
+.learner:hover {
+  background: var(--sheet);
+}
+.learner-edit {
+  padding: 0 14px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-tile);
+  color: var(--gold-text);
+}
+.learner-edit:hover {
+  border-color: var(--gold);
+}
+
+.learner-form {
+  width: min(420px, 100%);
+  margin: 22px auto 0;
+}
+.learner-form label,
+.form-field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+  text-align: start;
+  color: var(--ink-muted);
+}
+.learner-form input {
+  width: 100%;
+  padding: 4px 14px;
+  background: color-mix(in srgb, var(--sheet) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade) 45%, transparent);
+  border-radius: var(--radius-tile);
+  color: var(--ink);
+  font: 1.3rem/1.8 var(--font-text);
+}
+.layout-choice {
+  display: flex;
+  gap: 8px;
+}
+.layout-choice button {
+  flex: 1;
+  padding: 4px 6px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-tile);
+  color: var(--ink);
+}
+.layout-choice small {
+  display: block;
+  white-space: nowrap;
+  font-family: var(--font-keys);
+  color: var(--ink-muted);
+}
+.layout-choice button:hover {
+  border-color: var(--gold);
+}
+.layout-choice button[aria-pressed='true'] {
+  background: var(--gold-wash);
+  border-color: var(--gold);
+  color: var(--green);
+}
