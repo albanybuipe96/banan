@@ -20,14 +20,9 @@ export const panels = {
   },
   inPreparation: 'قيد الإعداد',
   coming: {
-    progress: 'رسوم تبيّن سرعتك ودقّتك يومًا بعد يوم، وحال كل مفتاح.',
     games: 'ألعاب قصيرة تزيد سرعتك وتثبّت مواضع الـمفاتيح.',
     certificates: 'شهادة تُطبع باسمك كلما أتممتَ مرحلة.',
   },
-
-  practices: 'التمارين',
-  bestSpeed: 'أفضل سرعة',
-  lastAccuracy: 'آخر دقّة',
 
   keyboardLooks: {
     hands: 'إظهار اليدين',

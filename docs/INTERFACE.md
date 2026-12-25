@@ -55,6 +55,17 @@ nothing to a screen reader, so its button needs a name.
 To build one of the parts still to come: write its component in `components/panels/`, and put it in
 the place of `ComingPanel` in `SidePanel.vue`.
 
+**Progress** (`components/progress/`, rules in `domain/progress/`) is the wide panel. It has the mean
+speed and accuracy of each day, and the learner's keyboard with every key coloured by how it goes.
+
+- Everything follows the period chosen (two weeks, three months, or all), but for the path's bar and
+  the weak keys, which are always the last two weeks' (`weak-keys.ts`).
+- Time runs from right to left in the charts, as the page is read. To turn it, change `xOf` in
+  `domain/progress/chart.ts`, and the arrow keys and the dates under the chart in `DayChart.vue`.
+- A key's level (`key-state.ts`): its accuracy against mastery's mark, or its time against the
+  learner's own usual key. A key pressed fewer than ten times has none.
+- Each measure is one colour growing stronger. The same numbers are in the tables below.
+
 The sounds have a panel of their own: `docs/SOUNDS.md`.
 
 **Themes** are only a name in the settings so far (they take in the night look). They will be other

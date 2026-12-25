@@ -9,7 +9,7 @@ import { addTotals, weakestKeys } from '../typing/results'
 
 const DAYS_REMEMBERED = 14
 /** Fewer presses than this say little. */
-const PRESSES_TO_JUDGE = 10
+export const PRESSES_TO_JUDGE = 10
 const WEAK_KEYS_AT_ONCE = 4
 
 function firstDayRemembered(now: Date): string {
