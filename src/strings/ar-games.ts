@@ -14,7 +14,6 @@ export const games = {
     race: 'سابق سرعتك، وكلما سبقتَها زادت.',
   },
   score: { rain: words, chain: links, memory: words, race: practice.wordsPerMinute },
-  links,
   best: 'أفضل نتيجة',
   lives: (left: number) => `بقي لك ${arabicDigits(left)} من ثلاث`,
   wordsFrom: 'الكلمات من الدروس التي بلغتَها ومن نصوصك، ويكثر فيها ما تخطئ فيه من الـحروف.',

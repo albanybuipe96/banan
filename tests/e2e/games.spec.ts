@@ -61,7 +61,7 @@ test('the chain: a slip breaks it, three end the game, and the best is kept', as
   await openAsLearner(page, before(16))
   await play(page, NAMES[1]!)
   for (let i = 0; i < 3; i++) await type(page, await page.locator('.game-word').innerText())
-  await expect(page.locator('.chain i')).toHaveCount(3)
+  await expect(page.locator('.game-bar-score')).toHaveText('٣ حلقات')
   await page.keyboard.press('Space')
   await expect(page.locator('.lives .lost')).toHaveCount(1)
   await expect(page.locator('.key.wrong')).toHaveCount(1)
@@ -131,4 +131,51 @@ test('every game fits its window', async ({ page }) => {
       await page.keyboard.press('Escape')
     }
   }
+})
+
+/** What the scene looks like, made small enough to compare. */
+const picture = (page: Page) =>
+  page.locator('.game-scene').evaluate((scene: HTMLCanvasElement) => {
+    const small = document.createElement('canvas')
+    small.width = 90
+    small.height = 60
+    const brush = small.getContext('2d')!
+    brush.drawImage(scene, 0, 0, 90, 60)
+    return [...brush.getImageData(0, 0, 90, 60).data].filter((_, index) => index % 4 !== 3)
+  })
+const difference = (a: number[], b: number[]) =>
+  a.reduce((sum, value, index) => sum + Math.abs(value - b[index]!), 0) / a.length
+
+test('each game has its own scene, which moves with it and stops with it', async ({ page }) => {
+  await openAsLearner(page, before(16))
+  const scenes: number[][] = []
+  for (const name of NAMES) {
+    await play(page, name)
+    scenes.push(await picture(page))
+    await page.keyboard.press('Escape')
+  }
+  for (const [index, scene] of scenes.entries()) {
+    for (const other of scenes.slice(index + 1)) expect(difference(scene, other)).toBeGreaterThan(8)
+  }
+  await play(page, NAMES[1]!)
+  for (let i = 0; i < 6; i++) await type(page, await page.locator('.game-word').innerText())
+  // the chain hangs over the gorge now
+  await expect.poll(async () => difference(scenes[1]!, await picture(page))).toBeGreaterThan(0.4)
+  await page.getByRole('button', { name: 'إيقاف مؤقت' }).click()
+  const paused = await picture(page)
+  await page.waitForTimeout(500)
+  expect(difference(paused, await picture(page))).toBe(0)
+})
+
+test('with little motion a scene is a picture, which changes only with the game', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openAsLearner(page, before(16))
+  await play(page, NAMES[1]!)
+  const first = await picture(page)
+  await page.waitForTimeout(500)
+  expect(difference(first, await picture(page))).toBe(0)
+  for (let i = 0; i < 6; i++) await type(page, await page.locator('.game-word').innerText())
+  await expect.poll(async () => difference(first, await picture(page))).toBeGreaterThan(0.2)
 })

@@ -19,7 +19,7 @@
   gap: 22px;
   padding: 4px 8px 4px 22px;
   padding-inline: 24px 8px;
-  background: rgb(255 255 255 / 62%);
+  background: rgb(255 255 255 / 84%);
   border-radius: 99px;
   min-height: 44px;
 }
@@ -60,10 +60,20 @@
   width: min(1240px, 100% - 48px);
   min-height: 0;
   overflow: hidden;
-  background: linear-gradient(rgb(255 255 255 / 46%), rgb(255 255 255 / 70%));
-  border: 1px solid var(--glass-edge);
-  border-radius: 34px;
-  box-shadow: var(--glass-shadow);
+}
+.game-scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+}
+/* over a scene the words are light, with a shadow to part them from it */
+.game-field {
+  color: #fffaf0;
+  text-shadow:
+    0 1px 2px rgb(8 6 14 / 80%),
+    0 0 22px rgb(8 6 14 / 65%);
 }
 .game-field.paused > :not(.game-paused) {
   opacity: 0.25;
@@ -74,10 +84,9 @@
   display: grid;
   place-items: center;
   font-size: 1.2rem;
-  color: var(--green);
 }
 .game-field .run-typed {
-  color: var(--gold);
+  color: #ffd27a;
 }
 
 /* rain */
@@ -94,14 +103,19 @@
   transform: translateY(calc(var(--height) * (100cqh - 100%)));
   will-change: transform;
 }
+.drop .run-typed {
+  color: var(--gold);
+}
 .drop .typed-word {
   display: inline-block;
   padding: 0 18px;
-  background: rgb(255 255 255 / 82%);
+  background: rgb(250 252 250 / 92%);
   border: 1px solid var(--glass-line);
   border-radius: 99px;
   box-shadow: 0 8px 18px -10px rgb(18 61 48 / 45%);
   font: clamp(1.4rem, 3.6vh, 2.2rem) / 1.7 var(--font-letters);
+  color: var(--ink);
+  text-shadow: none;
   white-space: nowrap;
 }
 .drop.target .typed-word {
@@ -123,6 +137,10 @@
 }
 
 /* the chain, from memory, the race */
+.chain-field {
+  /* under the chain itself */
+  padding-top: 15vh !important;
+}
 .chain-field,
 .memory-field,
 .race-field,
@@ -141,12 +159,11 @@
 .game-line {
   font: clamp(1.5rem, 5vh, 3rem) / 1.8 var(--font-letters);
   min-height: 1.8em;
-  color: var(--ink);
 }
 .game-next,
 .game-hint {
   min-height: 1.7em;
-  color: var(--ink-muted);
+  color: rgb(255 250 240 / 86%);
 }
 .game-next {
   font: 1.5rem/1.6 var(--font-letters);
@@ -158,49 +175,16 @@
   height: 6px;
   margin-top: 10px;
   overflow: hidden;
-  background: rgb(18 61 48 / 12%);
+  background: rgb(8 6 14 / 45%);
   border-radius: 9px;
 }
 .time-left::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--gold);
+  background: #f0c264;
   transform: scaleX(var(--left));
   transform-origin: right;
-}
-.chain {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-}
-.chain i {
-  width: 52px;
-  height: 28px;
-  /* each goes through the one before it */
-  margin-inline-start: -14px;
-  border: 5px solid var(--green-soft);
-  border-radius: 99px;
-}
-.chain i:nth-of-type(even) {
-  height: 18px;
-  border-width: 5px 4px;
-}
-.chain i.gold {
-  border-color: var(--gold);
-}
-.chain-empty {
-  color: var(--ink-muted);
-}
-.link-enter-active {
-  transition:
-    transform 0.25s cubic-bezier(0.2, 1.5, 0.4, 1),
-    opacity 0.2s;
-}
-.link-enter-from {
-  opacity: 0;
-  transform: translateX(-26px);
 }
 .caret {
   display: inline-block;
@@ -213,11 +197,11 @@
 }
 .memory-field.missed .game-line,
 .race-field.lost .game-hint {
-  color: var(--slip);
+  color: #ffb3a4;
 }
 .race-field.won .game-hint {
   font-weight: 600;
-  color: var(--green);
+  color: #ffd27a;
 }
 
 .track {
@@ -225,13 +209,12 @@
   width: min(980px, 100%);
   height: clamp(30px, 6.5vh, 52px);
   margin-bottom: 6px;
-  border-bottom: 2px dashed rgb(18 61 48 / 22%);
+  border-bottom: 2px dashed rgb(255 246 226 / 55%);
 }
 .track span {
   position: absolute;
-  inset: auto 0 4px auto;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
+  inset: auto 0 18px auto;
+  font-size: 0.9rem;
 }
 .track b {
   position: absolute;
@@ -243,23 +226,32 @@
   width: 30px;
   height: 22px;
 }
+.track.own b {
+  background: rgb(255 250 240 / 94%);
+  border-radius: 50%;
+  box-shadow: 0 0 20px 7px rgb(255 210 122 / 70%);
+  height: 30px;
+  bottom: -15px;
+}
 .track:not(.own) b::after {
   content: '';
   width: 18px;
   height: 18px;
-  background: rgb(18 61 48 / 38%);
+  background: #fffaf0;
   border-radius: 50%;
+  box-shadow: 0 0 14px 4px rgb(255 250 240 / 55%);
 }
 
 .game-over h2 {
   font-size: 1.8rem;
-  color: var(--green);
+  color: #ffd27a;
 }
 .game-score {
   font-size: 1.6rem;
   font-weight: 600;
 }
 .game-over .page-actions {
+  text-shadow: none;
   margin-top: 16px;
 }
 

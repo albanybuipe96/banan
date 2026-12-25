@@ -38,3 +38,25 @@ enough letters are known, words in a row.
 
 Typing in a game isn't recorded for the weak keys or the progress: haste would make them look worse
 than they are.
+
+## The scenes
+
+Behind each game is a landscape as large as the window, painted in code (`src/scenery/`): no pictures,
+no people, no animals.
+
+| Game | Scene | What moves it |
+|---|---|---|
+| الـمطر | a storm over a valley (`storm.ts`) | the storm grows with the score; the river rises, with lightning, when a word lands |
+| السلسلة | a gorge at dusk (`gorge.ts`) | the chain crosses it, twenty links to a side; broken, it falls |
+| الـحفظ | an old library at night (`library.ts`) | the lamps sink while the line is hidden, and more are lit as lines are remembered |
+| السباق | a desert road (`desert.ts`) | the land goes by as fast as one types; each race won brings night, dawn or dusk |
+
+- A scene has three parts (`scene.ts`): `fit` paints its sheets for a size of window, `move` lets time
+  pass with the game as it is, `show` puts the sheets together. Painting once and only moving
+  afterwards is what keeps it light.
+- `components/games/SceneView.vue` shows it, stands still with the game, and shakes when a life is lost.
+- **Little motion:** with the computer's setting for it, a scene is a picture that changes only with the
+  game: no rain, shaking or flashes.
+- Lightning is never more than two flashes in a second, whatever happens: quick flashes can make people
+  ill. Keep it so.
+- Words over a scene are light, with a shadow. Keep bright things (a sun, a lamp) away from the middle.

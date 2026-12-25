@@ -54,3 +54,5 @@
   button in the fields.
 - Four games: rain, the chain, from memory, and the race. Their words are from the lessons reached and
   the learner's own texts. Each grows harder until three lives are gone, and the best score is kept.
+- Each game has a scene of its own that moves with it: a storm over a valley, a gorge the chain crosses,
+  an old library by lamplight, and a desert road from dusk to dawn.
