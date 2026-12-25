@@ -60,13 +60,27 @@ describe('the database', () => {
     }
     expect(page.keyDays[0]).toMatchObject({ character: 'ب', presses: 20, slips: 2, time: 6000 })
     // changing a learner keeps what the learner did
-    writeLearner(db, { ...a, name: 'مريم بنت علي' })
-    step(withLearner(page, { ...a, name: 'مريم بنت علي' }))
+    const changed = { ...a, name: 'مريم بنت علي', keyboard: { hands: false, latin: true } }
+    writeLearner(db, changed)
+    step(withLearner(page, changed))
     writeLastLearner(db, 'a')
     step({ ...page, lastLearnerId: 'a' })
     deleteLearner(db, 'a')
     step(withoutLearner(page, 'a'))
     expect(page.attempts).toHaveLength(1)
+  })
+
+  it('opens a database from before the keyboard could be changed, with everything in it', () => {
+    const old = new SQL.Database()
+    old.exec(MIGRATIONS[0]!)
+    old.run('PRAGMA user_version = 1')
+    old.run("INSERT INTO learners VALUES ('a', 'مريم', 'windows', '2026-12-24T10:00:00.000Z')")
+    old.run("INSERT INTO attempts VALUES (1, 'a', '1-keys', 1, 20, '2026-12-24T10:00:00.000Z')")
+    const upgraded = readLearning(new SqliteConnection(SQL, old.export()))
+    expect(upgraded.learners).toEqual([
+      { ...learner('a', 'مريم', 'windows'), createdAt: '2026-12-24T10:00:00.000Z' },
+    ])
+    expect(upgraded.attempts).toHaveLength(1)
   })
 
   it('answers false when a save fails, and keeps none of it', () => {

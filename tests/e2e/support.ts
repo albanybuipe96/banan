@@ -14,7 +14,15 @@ export async function openAsLearner(
   const at = '2026-12-24T10:00:00.000Z'
   const attempt = (part: string) => ({ learnerId: 'a', part, accuracy: 1, speed: 30, at })
   const saved: LearningData = {
-    learners: [{ id: 'a', name: 'سعاد', layout, createdAt: at }],
+    learners: [
+      {
+        id: 'a',
+        name: 'سعاد',
+        layout,
+        keyboard: { hands: true, latin: true },
+        createdAt: at,
+      },
+    ],
     attempts: mastered.flatMap((part) => [attempt(part), attempt(part)]),
     keyDays: weakKeys.map((character) => ({
       learnerId: 'a',
@@ -40,7 +48,7 @@ const nextPress = (page: Page): Promise<string | null> =>
   page.evaluate(() => {
     const code = document.querySelector('.key.next')?.getAttribute('data-code')
     if (!code) return null
-    return document.querySelector('.shift.held') ? `Shift+${code}` : code
+    return document.querySelector('.key.held') ? `Shift+${code}` : code
   })
 
 /** Presses the key the screen asks for. */

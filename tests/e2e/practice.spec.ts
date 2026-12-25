@@ -46,7 +46,7 @@ test('the finger to use is named', async ({ page }) => {
 test('the Windows layout has its own keys, and types لا with one', async ({ page }) => {
   await openAsLearner(page, ['1-keys', '2-keys'], 'windows')
   await openPart(page, 2, 1)
-  await expect(page.locator('[data-code="KeyV"]')).toHaveText('ر')
+  await expect(page.locator('[data-code="KeyV"] .key-main')).toHaveText('ر')
   // go to the first لا of the drill, then type it with its own key
   const line = page.locator('.practice-line')
   while (
@@ -75,4 +75,42 @@ test('colouring letters does not break their joins', async ({ page }) => {
     return [line.getBoundingClientRect().width, copy.getBoundingClientRect().width]
   })
   expect(Math.abs(coloured! - plain!)).toBeLessThan(1)
+})
+
+test('the hand reaches for the key, and the key goes down with the real one', async ({ page }) => {
+  await openPart(page, 1, 0)
+  await expect(page.locator('.active-finger')).toHaveAttribute('data-finger', 'left index')
+  await page.keyboard.down('KeyF')
+  await expect(page.locator('[data-code="KeyF"]')).toHaveClass(/pressed/)
+  await page.keyboard.up('KeyF')
+  await expect(page.locator('.key.pressed')).toHaveCount(0)
+  for (let i = 0; i < 4; i++) await pressNext(page)
+  await expect(page.locator('.active-finger')).toHaveAttribute('data-finger', 'right index')
+})
+
+test('what is written on the keys stays on them, on both keyboards', async ({ page }) => {
+  for (const layout of ['mac', 'windows'] as const) {
+    await openAsLearner(page, [], layout)
+    await openPart(page, 1, 0)
+    for (const size of [
+      { width: 1440, height: 900 },
+      { width: 1000, height: 670 },
+    ]) {
+      await page.setViewportSize(size)
+      const outside = await page.evaluate(() =>
+        [...document.querySelectorAll('.key')].flatMap((key) => {
+          const box = key.getBoundingClientRect()
+          return [...key.querySelectorAll('.key-main, .key-latin, .key-name')]
+            .filter((label) => {
+              const range = document.createRange()
+              range.selectNodeContents(label)
+              const text = range.getBoundingClientRect()
+              return text.width > 0 && (text.left < box.left || text.right > box.right)
+            })
+            .map((label) => `${key.getAttribute('data-code')}: ${label.textContent}`)
+        }),
+      )
+      expect(outside, `${layout} ${size.width}`).toEqual([])
+    }
+  }
 })

@@ -77,3 +77,21 @@ test('removing the learner from the account leads to the welcome', async ({ page
   await page.keyboard.press('Enter')
   await expect(page.locator('.path-page')).toBeVisible()
 })
+
+test('the hands and the Latin letters are hidden in the settings, and stay so', async ({
+  page,
+}) => {
+  await openAsLearner(page)
+  await page.getByRole('button', { name: 'الإعدادات' }).click()
+  for (const name of ['إظهار اليدين', 'الـحروف اللاتينية']) {
+    const choice = page.getByRole('switch', { name })
+    await expect(choice).toHaveAttribute('aria-checked', 'true')
+    await choice.click()
+    await expect(choice).toHaveAttribute('aria-checked', 'false')
+  }
+  await page.reload()
+  await openPart(page, 1, 0)
+  await expect(page.locator('.keyboard')).toBeVisible()
+  await expect(page.locator('.hands')).toHaveCount(0)
+  await expect(page.locator('[data-code="KeyF"]')).toHaveText('ب')
+})

@@ -8,7 +8,7 @@ What the look is and why is in `docs/PLAN.md`, section 5.
   the night one, begins there.
 - `AppBackdrop.vue` draws the stars that the glass is held up to. Without something behind it, glass
   is only a pale box.
-- **Blur is costly.** Only large sheets have it (`.glass-page`, `.chapter`, `.keyboard`, the bar, the
+- **Blur is costly.** Only large sheets have it (`.glass-page`, `.chapter`, the bar, the
   side panel). Tiles on a sheet are lighter, with no `backdrop-filter`.
 - **No page scrolls** in the desktop window, down to its smallest size. The path page shares out the
   height it has (`styles/path.css`): the lessons stand in rows of five, so `CHAPTERS` keeps its

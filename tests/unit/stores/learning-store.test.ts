@@ -25,7 +25,7 @@ describe('the learners', () => {
     await store.addLearner('  عائشة ', 'windows')
     expect(store.learner).toMatchObject({ name: 'عائشة', layout: 'windows' })
     expect(store.layout.id).toBe('windows')
-    await store.changeLearner(store.learnerId!, 'عائشة', 'mac')
+    await store.changeLearner(store.learnerId!, { layout: 'mac' })
     expect(store.layout.id).toBe('mac')
     await store.removeLearner(store.learnerId!)
     expect(store.learner).toBeNull()

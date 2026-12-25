@@ -6,6 +6,7 @@ export const learner = (id: string, name = id, layout: Learner['layout'] = 'mac'
   id,
   name,
   layout,
+  keyboard: { hands: true, latin: true },
   createdAt: `2026-12-24T10:00:0${id.length}.000Z`,
 })
 

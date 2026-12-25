@@ -5,11 +5,22 @@
 
 export type LayoutId = 'mac' | 'windows'
 
+/** How a learner wants the keyboard on the screen. */
+export interface KeyboardLook {
+  /** Hands drawn over the keys, showing the finger to use. */
+  hands: boolean
+  /** The Latin letters printed beside the Arabic ones. */
+  latin: boolean
+}
+
+export const DEFAULT_KEYBOARD_LOOK: KeyboardLook = { hands: true, latin: true }
+
 export interface Learner {
   id: string
   name: string
   /** The keyboard this learner types on. */
   layout: LayoutId
+  keyboard: KeyboardLook
   /** When the learner was added (ISO date and time). */
   createdAt: string
 }

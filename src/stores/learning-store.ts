@@ -4,8 +4,10 @@
  */
 import { defineStore } from 'pinia'
 import {
+  DEFAULT_KEYBOARD_LOOK,
   nothingSaved,
   type FinishedPractice,
+  type KeyboardLook,
   type LayoutId,
   type Learner,
   type LearningData,
@@ -31,6 +33,9 @@ export const useLearningStore = defineStore('learning', {
     learners: (state): Learner[] => state.data.learners,
     learner: (state): Learner | null =>
       state.data.learners.find(({ id }) => id === state.learnerId) ?? null,
+    keyboardLook(): KeyboardLook {
+      return this.learner?.keyboard ?? DEFAULT_KEYBOARD_LOOK
+    },
     layout(): KeyboardLayout {
       return LAYOUTS[this.learner?.layout ?? 'mac']
     },
@@ -53,16 +58,23 @@ export const useLearningStore = defineStore('learning', {
     },
 
     async addLearner(name: string, layout: LayoutId, now = new Date()) {
-      const learner = { id: newId(now), name: name.trim(), layout, createdAt: now.toISOString() }
+      const learner: Learner = {
+        id: newId(now),
+        name: name.trim(),
+        layout,
+        keyboard: { ...DEFAULT_KEYBOARD_LOOK },
+        createdAt: now.toISOString(),
+      }
       this.data = withLearner(this.data, learner)
       await this.save((to) => to.saveLearner(learner))
       await this.choose(learner.id)
     },
 
-    async changeLearner(id: string, name: string, layout: LayoutId) {
+    async changeLearner(id: string, changes: Partial<Omit<Learner, 'id' | 'createdAt'>>) {
       const before = this.learners.find((learner) => learner.id === id)
       if (!before) return
-      const learner = { ...before, name: name.trim(), layout }
+      const learner = { ...before, ...changes }
+      learner.name = learner.name.trim()
       this.data = withLearner(this.data, learner)
       await this.save((to) => to.saveLearner(learner))
     },

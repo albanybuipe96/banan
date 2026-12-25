@@ -56,6 +56,7 @@ useTypingKeys((press, now) => {
       :learned="learned"
       :next="practice.nextPress"
       :wrong-code="practice.wrongCode"
+      :look="learning.keyboardLook"
     />
     <FingerTip
       v-if="practice.nextCharacter"

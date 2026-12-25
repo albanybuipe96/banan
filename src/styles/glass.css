@@ -8,8 +8,7 @@
 }
 
 .glass-page,
-.chapter,
-.keyboard {
+.chapter {
   background: var(--glass);
   border: 1px solid var(--glass-edge);
   border-radius: var(--radius-panel);

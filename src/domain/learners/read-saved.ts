@@ -3,8 +3,10 @@
  * makes sense is kept, and the rest is left out rather than stopping the app.
  */
 import {
+  DEFAULT_KEYBOARD_LOOK,
   nothingSaved,
   type Attempt,
+  type KeyboardLook,
   type KeyDay,
   type Learner,
   type LearningData,
@@ -22,6 +24,18 @@ const isLearner = (value: Fields): boolean =>
   isText(value.createdAt) &&
   (value.layout === 'mac' || value.layout === 'windows')
 
+/** Learners from before the choice was there get the keyboard as it comes. */
+function withKeyboard(learner: Learner): Learner {
+  const { hands, latin }: Partial<KeyboardLook> = learner.keyboard ?? {}
+  return {
+    ...learner,
+    keyboard: {
+      hands: typeof hands === 'boolean' ? hands : DEFAULT_KEYBOARD_LOOK.hands,
+      latin: typeof latin === 'boolean' ? latin : DEFAULT_KEYBOARD_LOOK.latin,
+    },
+  }
+}
+
 const isAttempt = (value: Fields): boolean =>
   isText(value.part) && isText(value.at) && isCount(value.accuracy) && isCount(value.speed)
 
@@ -37,7 +51,7 @@ const listOf = <T>(value: unknown, isRight: (item: Fields) => boolean): T[] =>
 
 export function readSaved(value: unknown): LearningData {
   if (!isFields(value)) return nothingSaved()
-  const learners = listOf<Learner>(value.learners, isLearner)
+  const learners = listOf<Learner>(value.learners, isLearner).map(withKeyboard)
   const isKnown = (id: unknown) => learners.some((learner) => learner.id === id)
   return {
     learners,

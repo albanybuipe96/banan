@@ -29,6 +29,10 @@ export const panels = {
   bestSpeed: 'أفضل سرعة',
   lastAccuracy: 'آخر دقّة',
 
+  keyboardLooks: {
+    hands: 'إظهار اليدين',
+    latin: 'الـحروف اللاتينية علـىٰ الـمفاتيح',
+  },
   comingSettings: {
     themes: 'السِّمات',
     language: 'لغة الواجهة',

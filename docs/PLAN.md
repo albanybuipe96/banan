@@ -152,7 +152,7 @@ own, stand still behind the page like a window, and panels of frosted glass move
 | Arabic type | Amiri for the letters being learned, the practice text and the headings; IBM Plex Sans Arabic, as in Madar, for the interface's small text |
 | The bar | Stays in place while the page scrolls. Its icons open a side panel |
 | Practice text | Large. Green for typed, red where there was a slip, gold for the next letter |
-| Keyboard | Keys not yet learned are faded; a thin colour under each key shows its finger |
+| Keyboard | A whole one, slim white keys on pale metal, with see-through hands. What isn't learned yet is written faintly |
 | One screen | The whole path is seen at once: what to do next in a column, and the lessons beside it. No page scrolls in the desktop window |
 | Motion | Only the side panel sliding in and a lesson's card rising a little under the mouse, and none when the computer asks for reduced motion |
 | Less transparency | When the computer asks for it, the glass becomes plain paper |
@@ -235,4 +235,5 @@ Settled by the maintainer (25 December 2026), for piece 7:
 6. **Paragraphs and essays:** from the classical adab books, the books of ʿilm and its etiquette,
    and sīrah and biographies.
 7. **The Qur'an** comes after version 1, not in piece 7.
-8. **The keyboard** is redrawn after the sentences and essays, before piece 8.
+8. **The keyboard** was redrawn before piece 7 after all: slim white keys, see-through hands, and
+   Arabic letters with small Latin ones. The hands and the Latin letters can be hidden.
