@@ -1,0 +1,78 @@
+# Builds the Windows installer on a Windows machine, installs it, tries the installed app
+# (tools/windows/smoke-test.mjs), uninstalls it, and keeps the installer as the run's artifact. Runs on pull
+# requests that touch the desktop app or its packaging, and by hand from the Actions tab.
+# See docs/BUILDING.md.
+name: Windows installer
+
+on:
+  pull_request:
+    paths:
+      - 'electron/**'
+      - 'shared/**'
+      - 'assets/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tools/windows/**'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+        env:
+          # electron-builder downloads the Windows Electron it packages by itself.
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+
+      - name: Build the installer
+        run: npm run dist:win
+
+      - name: Install it, silently, for the current user
+        shell: pwsh
+        run: |
+          $setup = Get-Item dist/Banan-Setup-*-x64.exe
+          Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait
+
+      - name: Try the installed app
+        run: node tools/windows/smoke-test.mjs smoke-test
+
+      - name: Uninstall it
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Banan.exe | Select-Object -First 1
+          $uninstaller = Get-ChildItem $exe.DirectoryName -Filter 'Uninstall*.exe' | Select-Object -First 1
+          Start-Process -FilePath $uninstaller.FullName -ArgumentList '/S' -Wait
+          # the uninstaller copies itself elsewhere and finishes from there
+          for ($i = 0; $i -lt 60 -and (Test-Path $exe.FullName); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path $exe.FullName) { throw 'the app is still installed' }
+          if (-not (Test-Path "$env:APPDATA\Banan\banan.sqlite")) {
+            throw "uninstalling removed the learners' progress"
+          }
+
+      - name: Keep the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: banan-windows-installer
+          path: dist/Banan-Setup-*.exe
+          retention-days: 30
+
+      - name: Keep the pictures of the installed app
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test
+          path: smoke-test/
+          retention-days: 7

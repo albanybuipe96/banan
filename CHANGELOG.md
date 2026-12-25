@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.0.0 (25 December 2026)
+
+The first version.
+
 - The project: the app opens in the family's look, on the desktop and on the web.
 - The rules of typing: the Mac and Windows layouts, sessions, accuracy and speed, the fifteen
   lessons, mastery, drills, and the words of the home row.
@@ -75,3 +79,6 @@
   before. It can be skipped, and waits on the path until the learner goes on.
 - Certificates from معهد الإسناد, with its logo: one for each stage mastered and one for the whole path, to
   save as a PDF or print.
+- The app's icon: a key that bears the print of a fingertip, with Isnād's book at its heart and the dot of
+  «ب» under it.
+- The Mac app and the Windows installer. The Mac app needs macOS 13 or later, as its Electron does.
