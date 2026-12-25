@@ -21,17 +21,27 @@ export async function openAsLearner(page: Page, mastered: string[] = [], layout:
   await page.reload()
 }
 
-/** Presses the key the screen asks for; returns its code. */
-export async function pressNext(page: Page): Promise<string> {
-  const code = (await page.locator('.key.next').getAttribute('data-code'))!
-  const shift = (await page.locator('.shift.held').count()) ? 'Shift+' : ''
-  await page.keyboard.press(shift + code)
-  return code
+/** What the screen asks for next ('Shift+KeyD'), or null when the practice is over. */
+const nextPress = (page: Page): Promise<string | null> =>
+  // one question a key, not several: a slow computer types whole lessons in these tests
+  page.evaluate(() => {
+    const code = document.querySelector('.key.next')?.getAttribute('data-code')
+    if (!code) return null
+    return document.querySelector('.shift.held') ? `Shift+${code}` : code
+  })
+
+/** Presses the key the screen asks for. */
+export async function pressNext(page: Page): Promise<void> {
+  await page.locator('.key.next').waitFor()
+  await page.keyboard.press((await nextPress(page))!)
 }
 
 /** Types the practice to its end as the screen asks. */
 export async function typeToTheEnd(page: Page): Promise<void> {
-  while (await page.locator('.practice-page').isVisible()) await pressNext(page)
+  await page.locator('.key.next').waitFor()
+  for (let press = await nextPress(page); press; press = await nextPress(page)) {
+    await page.keyboard.press(press)
+  }
 }
 
 /** Opens a part of a lesson: its keys (0) or its words (1). */
