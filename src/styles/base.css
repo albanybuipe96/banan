@@ -21,6 +21,9 @@
   --glass-blur: blur(22px) saturate(1.35);
   --glass-shadow: 0 18px 50px -18px rgb(18 61 48 / 32%), 0 2px 6px rgb(18 61 48 / 6%);
 
+  /* how wide the bar and the path are */
+  --page: min(1560px, 100vw - 40px);
+
   --radius-panel: 28px;
   --radius-tile: 18px;
 

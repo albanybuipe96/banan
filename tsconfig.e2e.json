@@ -2,7 +2,7 @@
 // browser (page.evaluate), so they need both Node's and the DOM's types.
 {
   "extends": "./tsconfig.node.json",
-  "include": ["tests/e2e/**/*.ts", "shared/**/*.ts", "playwright.config.ts"],
+  "include": ["src/domain/dates.ts", "tests/e2e/**/*.ts", "shared/**/*.ts", "playwright.config.ts"],
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.e2e.tsbuildinfo",
     "lib": ["ES2023", "DOM", "DOM.Iterable"]

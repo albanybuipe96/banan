@@ -1,6 +1,10 @@
 <script setup lang="ts">
-// A lesson: its new keys, large, and its parts to practise.
+// A lesson: its new keys, large, and its parts to practise. The whole card can be clicked: it starts
+// the part to do next, whose button lights up with the card. (The keyboard has the buttons.)
+import { computed } from 'vue'
 import { partName } from './part-name'
+import AppIcon from '@/components/common/AppIcon.vue'
+import { arabicDigits } from '@/domain/arabic-digits'
 import { shownAlone } from '@/domain/arabic-marks'
 import { isOptional, newKeysOf, partId, partsOf, type LessonPart } from '@/domain/path/lessons'
 import { PASSES_NEEDED } from '@/domain/path/mastery'
@@ -12,6 +16,16 @@ const props = defineProps<{ lesson: number }>()
 
 const practice = usePracticeStore()
 const progress = useProgressStore()
+
+const parts = computed(() => partsOf(props.lesson))
+const isLocked = computed(() => !progress.isOpen(parts.value[0]!))
+
+/** What a click on the card starts: the open part not mastered yet, or else the first again. */
+const target = computed(() => {
+  if (isLocked.value) return null
+  const isToDo = (part: LessonPart) => progress.isOpen(part) && !progress.isMastered(part)
+  return parts.value.find(isToDo) ?? parts.value[0]!
+})
 
 const isCurrent = (part: LessonPart) =>
   progress.current !== null && partId(progress.current) === partId(part)
@@ -25,21 +39,33 @@ function status(part: LessonPart): string {
 </script>
 
 <template>
-  <section class="lesson-card" :class="{ locked: !progress.isOpen(partsOf(props.lesson)[0]!) }">
-    <h3>{{ t.path.lesson(lesson) }}</h3>
+  <section
+    class="lesson-card"
+    :class="{ locked: isLocked }"
+    :title="isLocked ? status(parts[0]!) : undefined"
+    @click="target && practice.start(target)"
+  >
+    <h3 :aria-label="t.path.lesson(lesson)">
+      <AppIcon v-if="isLocked" name="lock" :size="12" />
+      {{ arabicDigits(lesson) }}
+    </h3>
     <p class="lesson-keys" :class="{ many: newKeysOf(lesson).length > 2 }">
       <span v-for="key in newKeysOf(lesson)" :key="key">{{ shownAlone(key) }}</span>
     </p>
     <div class="lesson-parts">
       <button
-        v-for="part in partsOf(lesson)"
+        v-for="part in parts"
         :key="partId(part)"
         type="button"
         class="lesson-part"
-        :class="{ current: isCurrent(part), mastered: progress.isMastered(part) }"
+        :class="{
+          current: isCurrent(part),
+          mastered: progress.isMastered(part),
+          target: part === target,
+        }"
         :disabled="!progress.isOpen(part)"
         :title="status(part)"
-        @click="practice.start(part)"
+        @click.stop="practice.start(part)"
       >
         {{ partName(part) }}
         <span class="passes" role="img" :aria-label="status(part)">

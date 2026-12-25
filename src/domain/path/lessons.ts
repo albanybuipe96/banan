@@ -38,13 +38,17 @@ export interface LessonPart {
   kind: PartKind
 }
 
-/** The lessons as the path page shows them. */
+/**
+ * The lessons as the path page shows them: in order, and in fives, for its rows have five places
+ * (a chapter of three shares its row with one of two).
+ */
 export const CHAPTERS = {
   homeRow: [1, 2, 3, 4, 5],
   frequent: [6, 7, 8, 9, 10],
   remaining: [11, 12, 13, 14, 15],
   hamza: [16, 17, 18],
-  signs: [19, 20, 21, 22, 23],
+  firstSigns: [19, 20],
+  signs: [21, 22, 23],
   tashkeel: [24, 25],
 } as const
 

@@ -7,7 +7,7 @@ import type { LayoutId } from '@/domain/layouts/types'
 import { useLearningStore } from '@/stores/learning-store'
 import { t } from '@/strings/ar'
 
-const COMING = ['language', 'night', 'textSize', 'sound', 'marks'] as const
+const COMING = ['themes', 'language', 'textSize', 'sound', 'marks'] as const
 
 const learning = useLearningStore()
 const layout = computed<LayoutId>({
