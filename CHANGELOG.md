@@ -73,3 +73,5 @@
   smaller, on one line.
 - A finished lesson is rewarded with a game before the next: mostly its new keys, with those mastered
   before. It can be skipped, and waits on the path until the learner goes on.
+- Certificates from معهد الإسناد, with its logo: one for each stage mastered and one for the whole path, to
+  save as a PDF or print.

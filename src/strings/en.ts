@@ -1,5 +1,6 @@
 /** Every word of the interface in English, with the keys of the Arabic set: TypeScript sees to it. */
 import type { ar } from './ar'
+import { certificates } from './en-certificates'
 import { common } from './en-common'
 import { games } from './en-games'
 import { journey } from './en-journey'
@@ -13,6 +14,7 @@ import { sounds } from './en-sounds'
 import { texts } from './en-texts'
 
 export const en: typeof ar = {
+  certificates,
   common,
   games,
   journey,

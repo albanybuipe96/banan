@@ -3,7 +3,7 @@
 // open (so nothing is typed into a practice behind it), closes with Esc, and gives the focus back.
 import { computed, useTemplateRef, watch, type Component } from 'vue'
 import AccountPanel from './AccountPanel.vue'
-import ComingPanel from './ComingPanel.vue'
+import CertificatesPanel from './CertificatesPanel.vue'
 import GamesPanel from './GamesPanel.vue'
 import HelpPanel from './HelpPanel.vue'
 import ProgressPanel from './ProgressPanel.vue'
@@ -20,7 +20,7 @@ const PANELS: Record<PanelId, Component> = {
   progress: ProgressPanel,
   texts: TextsPanel,
   games: GamesPanel,
-  certificates: ComingPanel,
+  certificates: CertificatesPanel,
   help: HelpPanel,
   sound: SoundPanel,
   settings: SettingsPanel,
