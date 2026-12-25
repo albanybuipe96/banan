@@ -80,6 +80,7 @@ test('colouring letters does not break their joins', async ({ page }) => {
 test('the hand reaches for the key, and the key goes down with the real one', async ({ page }) => {
   await openPart(page, 1, 0)
   await expect(page.locator('.active-finger')).toHaveAttribute('data-finger', 'left index')
+  await expect(page.locator('.hand .nail')).toHaveCount(10)
   await page.keyboard.down('KeyF')
   await expect(page.locator('[data-code="KeyF"]')).toHaveClass(/pressed/)
   await page.keyboard.up('KeyF')

@@ -24,5 +24,5 @@
 - The whole lesson card answers the mouse, and a click on it starts the part to do next.
 - Themes are named in the settings, for later.
 - A new keyboard on the screen: whole and true to size, Mac or Windows, whose keys go down with the
-  real ones; with see-through hands that reach for the next key. The hands and the Latin letters
+  real ones; with see-through, lifelike hands that reach for the next key. The hands and the Latin letters
   can be hidden in the settings.

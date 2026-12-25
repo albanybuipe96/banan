@@ -2,7 +2,8 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
-import { fingerPath, handsFor, palmPath } from '@/domain/keyboard/hands'
+import { fingerPath, handPath, jointsOf, tendonPaths } from '@/domain/keyboard/hand-shape'
+import { handsFor } from '@/domain/keyboard/hands'
 import { KEY_CENTRES, KEY_ROWS, latinOf, ROW_WIDTH } from '@/domain/keyboard/key-rows'
 import { KEY_PLACES } from '@/domain/layouts/key-places'
 import { LAYOUTS } from '@/domain/layouts/layouts'
@@ -54,11 +55,53 @@ describe('the hands', () => {
     }
   })
 
+  it('have their joints in order, narrower towards the tip, and turned with the finger', () => {
+    for (const pose of handsFor('mac', press('KeyD', true))) {
+      const { tip, end, middle, knuckle } = jointsOf(pose)
+      const heights = [tip, end, middle, knuckle].map((joint) => joint.y)
+      expect(heights).toEqual([...heights].sort((a, b) => a - b))
+      expect(tip.size).toBeLessThan(middle.size)
+      expect(middle.size).toBeLessThan(knuckle.size)
+      expect(tip).toMatchObject(pose.tip)
+    }
+    const little = handsFor('mac', press('KeyD', true)).find(
+      (pose) => pose.hand === 'right' && pose.finger === 'little',
+    )!
+    expect(jointsOf(little).middle.turn).toBeGreaterThan(30)
+  })
+
+  it.each(both)('move with a far reach, so that no finger stretches: %s', (id) => {
+    const lengths = (next: KeyPress | null) =>
+      handsFor(id, next).map(({ tip, knuckle }) => Math.hypot(tip.x - knuckle.x, tip.y - knuckle.y))
+    const rest = lengths(null)
+    for (const { code } of KEY_PLACES) {
+      for (const shift of [false, true]) {
+        lengths(press(code, shift)).forEach((length, i) => {
+          expect(length / rest[i]!, code).toBeLessThan(1.45)
+          expect(length / rest[i]!, code).toBeGreaterThan(0.6)
+        })
+      }
+    }
+  })
+
+  it('are each one line, the right hand the mirror of the left', () => {
+    const numbers = (path: string) => path.match(/-?[\d.]+/g)!.map(Number)
+    const poses = handsFor('mac', null)
+    const [left, right] = [handPath(poses.slice(0, 5)), handPath(poses.slice(5))]
+    expect(left.match(/M/g)).toHaveLength(1)
+    const mirrored = numbers(right).map((value, i) => (i % 2 ? value : 1350 - value))
+    numbers(left).forEach((value, i) => expect(value).toBeCloseTo(mirrored[i]!, 0))
+  })
+
   it('can be drawn for every press', () => {
     for (const { code } of KEY_PLACES) {
       for (const shift of [false, true]) {
         const poses = handsFor('windows', press(code, shift))
-        const paths = [...poses.map(fingerPath), palmPath(poses, 'left'), palmPath(poses, 'right')]
+        const paths = [poses.slice(0, 5), poses.slice(5)].flatMap((hand) => [
+          handPath(hand),
+          ...tendonPaths(hand),
+          ...hand.map(fingerPath),
+        ])
         expect(paths.join(''), code).not.toMatch(/NaN|Infinity/)
       }
     }

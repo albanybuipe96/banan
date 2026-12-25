@@ -21,8 +21,12 @@ with the real one.
   word on it if it types nothing. Every row is 15 keys wide. The keys are laid out as on American
   keyboards; European ones differ a little (a tall Return, a key beside the left Shift).
 - **`domain/keyboard/hands.ts`** works out the two hands: where each finger rests, which one is to
-  press, and how far it reaches. For Shift, the other hand's little finger goes out and the hand
-  leans after it. It gives SVG paths; `HandsView.vue` only draws them.
+  press, and how far it reaches. The whole hand goes half the way with it, so that no finger
+  stretches. Shift is held by the other hand's little finger.
+- **`domain/keyboard/hand-shape.ts`** gives a hand its form: one outline round fingers, thumb and
+  back, narrow between the joints and wide at them, and where the joints and tendons are.
+  `HandView.vue` paints it from the skin up (rounding, tendons, knuckles, creases, nails) and makes
+  it see-through as a whole; `HandPaints.vue` and `styles/hands.css` have the colours.
 - **`KeyCap.vue`** is one key: what it types, what it types with Shift above, and its Latin letter.
   What isn't learned yet is written faintly. The key to press shows only what it is to type, above
   the fingertip.

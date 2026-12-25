@@ -86,6 +86,9 @@
 /* straight on the backdrop, so each brings a little glass of its own to be read on */
 .practice-page > .practice-stats,
 .finger-tip {
+  /* the hands go on under it */
+  position: relative;
+  z-index: 1;
   padding: 2px 26px;
   background: rgb(255 255 255 / 55%);
   border-radius: 99px;
