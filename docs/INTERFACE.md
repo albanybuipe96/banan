@@ -55,5 +55,7 @@ nothing to a screen reader, so its button needs a name.
 To build one of the parts still to come: write its component in `components/panels/`, and put it in
 the place of `ComingPanel` in `SidePanel.vue`.
 
+The sounds have a panel of their own: `docs/SOUNDS.md`.
+
 **Themes** are only a name in the settings so far (they take in the night look). They will be other
 values for the variables in `styles/base.css` and other colours for the backdrop's stars.

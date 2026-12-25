@@ -46,6 +46,26 @@ export interface Fonts {
 
 export const DEFAULT_FONTS: Fonts = { texts: 'amiri', interface: 'own' }
 
+/** How a pressed key sounds. */
+export type KeySoundId = 'soft' | 'mechanical' | 'typewriter' | 'wood' | 'drop' | 'none'
+
+/** What a learner hears. The music itself is the computer's, not the learner's. */
+export interface Sounds {
+  keys: KeySoundId
+  /** 0 to 100. */
+  keysVolume: number
+  music: boolean
+  musicVolume: number
+}
+
+/** Music is on, but there is none until the learner adds some. */
+export const DEFAULT_SOUNDS: Sounds = {
+  keys: 'soft',
+  keysVolume: 70,
+  music: true,
+  musicVolume: 50,
+}
+
 export interface Learner {
   id: string
   name: string
@@ -53,6 +73,7 @@ export interface Learner {
   layout: LayoutId
   keyboard: KeyboardLook
   fonts: Fonts
+  sounds: Sounds
   /** When the learner was added (ISO date and time). */
   createdAt: string
 }

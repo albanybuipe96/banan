@@ -5,6 +5,7 @@
 import {
   DEFAULT_FONTS,
   DEFAULT_KEYBOARD_LOOK,
+  DEFAULT_SOUNDS,
   nothingSaved,
   type Attempt,
   type Fonts,
@@ -12,9 +13,11 @@ import {
   type KeyDay,
   type Learner,
   type LearningData,
+  type Sounds,
 } from '../../../shared/learning'
 
 import { isFont } from '../fonts'
+import { isKeySound } from '../sounds/key-sounds'
 
 type Fields = Record<string, unknown>
 
@@ -54,6 +57,19 @@ function withFonts(learner: Learner): Learner {
   }
 }
 
+function withSounds(learner: Learner): Learner {
+  const { keys, keysVolume, music, musicVolume }: Partial<Sounds> = learner.sounds ?? {}
+  return {
+    ...learner,
+    sounds: {
+      keys: isKeySound(keys) ? keys : DEFAULT_SOUNDS.keys,
+      keysVolume: isShare(keysVolume) ? keysVolume : DEFAULT_SOUNDS.keysVolume,
+      music: typeof music === 'boolean' ? music : DEFAULT_SOUNDS.music,
+      musicVolume: isShare(musicVolume) ? musicVolume : DEFAULT_SOUNDS.musicVolume,
+    },
+  }
+}
+
 const isAttempt = (value: Fields): boolean =>
   isText(value.part) && isText(value.at) && isCount(value.accuracy) && isCount(value.speed)
 
@@ -69,7 +85,10 @@ const listOf = <T>(value: unknown, isRight: (item: Fields) => boolean): T[] =>
 
 export function readSaved(value: unknown): LearningData {
   if (!isFields(value)) return nothingSaved()
-  const learners = listOf<Learner>(value.learners, isLearner).map(withKeyboard).map(withFonts)
+  const learners = listOf<Learner>(value.learners, isLearner)
+    .map(withKeyboard)
+    .map(withFonts)
+    .map(withSounds)
   const isKnown = (id: unknown) => learners.some((learner) => learner.id === id)
   return {
     learners,

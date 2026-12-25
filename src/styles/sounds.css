@@ -1,0 +1,105 @@
+/* The sounds panel (SoundPanel.vue). */
+.key-sounds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.key-sounds button {
+  padding: 8px 4px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+}
+.key-sounds button:hover {
+  border-color: var(--gold);
+}
+.key-sounds button[aria-checked='true'] {
+  background: var(--gold-wash);
+  border-color: var(--gold);
+}
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-muted);
+}
+.volume input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: var(--green-soft);
+  cursor: pointer;
+}
+.side-panel h3.music-title {
+  margin-top: 30px;
+}
+
+.tracks {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tracks li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.track {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 14px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  text-align: start;
+}
+.track .app-icon {
+  flex: none;
+  color: var(--green-soft);
+}
+.track:hover {
+  border-color: var(--gold);
+}
+.track[aria-current='true'] {
+  background: var(--gold-wash);
+}
+.track-remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--ink-muted);
+}
+.track-remove:hover {
+  background: rgb(18 61 48 / 9%);
+  color: var(--slip);
+}
+.add-music {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 18px;
+  background: var(--glass-tile);
+  border: 1px dashed var(--gold);
+  border-radius: var(--radius-tile);
+}
+.add-music:enabled:hover {
+  background: #fff;
+}
+.music-problem {
+  margin-top: 10px;
+  color: var(--slip);
+}

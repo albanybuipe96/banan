@@ -9,6 +9,7 @@ import PracticeText from './PracticeText.vue'
 import StageRibbon from './StageRibbon.vue'
 import GlassPane from '@/components/glass/GlassPane.vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
+import { useKeySounds } from '@/composables/use-key-sounds'
 import { useTypingKeys } from '@/composables/use-typing-keys'
 import { isText, keysLearnedBy, textKind, topicOf, type LessonPart } from '@/domain/path/lessons'
 import { useLearningStore } from '@/stores/learning-store'
@@ -47,6 +48,7 @@ watch(
 onMounted(() => document.addEventListener('visibilitychange', pauseWhenHidden))
 onUnmounted(() => document.removeEventListener('visibilitychange', pauseWhenHidden))
 
+useKeySounds(() => practice.isPaused)
 useTypingKeys((press, now) => {
   if (practice.isPaused && (press.code === 'Enter' || press.code === 'NumpadEnter')) {
     practice.resume(now)

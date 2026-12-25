@@ -2,6 +2,7 @@
 import {
   DEFAULT_FONTS,
   DEFAULT_KEYBOARD_LOOK,
+  DEFAULT_SOUNDS,
   type Attempt,
   type FinishedPractice,
   type KeyDay,
@@ -12,9 +13,10 @@ import type { SqliteConnection } from './sqlite-connection'
 
 const LAST_LEARNER = 'lastLearnerId'
 
-type LearnerRow = Omit<Learner, 'keyboard' | 'fonts'> & {
+type LearnerRow = Omit<Learner, 'keyboard' | 'fonts' | 'sounds'> & {
   keyboard: string | null
   fonts: string | null
+  sounds: string | null
 }
 
 /** A learner from before the choice was there, or an unreadable one, gets it as it comes. */
@@ -33,13 +35,14 @@ export function readLearning(db: SqliteConnection): LearningData {
   return {
     learners: db
       .all<LearnerRow>(
-        `SELECT id, name, layout, keyboard, fonts, created_at AS createdAt
+        `SELECT id, name, layout, keyboard, fonts, sounds, created_at AS createdAt
          FROM learners ORDER BY created_at, rowid`,
       )
       .map((row) => ({
         ...row,
         keyboard: readChoice(row.keyboard, DEFAULT_KEYBOARD_LOOK),
         fonts: readChoice(row.fonts, DEFAULT_FONTS),
+        sounds: readChoice(row.sounds, DEFAULT_SOUNDS),
       })),
     attempts: db.all<Attempt>(
       'SELECT learner_id AS learnerId, part, accuracy, speed, at FROM attempts ORDER BY id',
@@ -56,16 +59,17 @@ export function writeLearner(db: SqliteConnection, learner: Learner): void {
   db.transaction(() =>
     // not INSERT OR REPLACE: that deletes the old row first, and the learner's work with it
     db.run(
-      `INSERT INTO learners (id, name, layout, keyboard, fonts, created_at)
-       VALUES (?, ?, ?, ?, ?, ?)
+      `INSERT INTO learners (id, name, layout, keyboard, fonts, sounds, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (id) DO UPDATE SET name = excluded.name, layout = excluded.layout,
-         keyboard = excluded.keyboard, fonts = excluded.fonts`,
+         keyboard = excluded.keyboard, fonts = excluded.fonts, sounds = excluded.sounds`,
       [
         learner.id,
         learner.name,
         learner.layout,
         JSON.stringify(learner.keyboard),
         JSON.stringify(learner.fonts),
+        JSON.stringify(learner.sounds),
         learner.createdAt,
       ],
     ),

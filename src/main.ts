@@ -7,6 +7,7 @@ import './styles/glass-pane.css'
 import './styles/header.css'
 import './styles/panels.css'
 import './styles/font-picker.css'
+import './styles/sounds.css'
 import './styles/learners.css'
 import './styles/path.css'
 import './styles/practice.css'
@@ -16,11 +17,15 @@ import './styles/hands.css'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
+import { measureTrack } from './audio/measure-track'
 import { chooseStorage } from './storage/learning-storage'
+import { browserMusic } from './storage/music-storage'
 import { useLearningStore } from './stores/learning-store'
+import { useMusicStore } from './stores/music-store'
 
 const app = createApp(App).use(createPinia())
 // first what is saved, then the page: no welcome flashes by for a learner who is already known
 void useLearningStore()
   .start(chooseStorage())
   .then(() => app.mount('#app'))
+void useMusicStore().start(browserMusic, measureTrack)
