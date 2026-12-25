@@ -4,7 +4,7 @@
  *
  * Both sides import this file, so TypeScript reports a mismatch as soon as one side changes.
  */
-import type { FinishedPractice, Learner, LearningData } from './learning'
+import type { FinishedPractice, Learner, LearningData, OwnText } from './learning'
 
 /** The names of the messages between the page and the main process. */
 export const CHANNELS = {
@@ -13,6 +13,8 @@ export const CHANNELS = {
   removeLearner: 'learning:remove-learner',
   savePractice: 'learning:save-practice',
   saveLastLearner: 'learning:save-last-learner',
+  saveText: 'learning:save-text',
+  removeText: 'learning:remove-text',
 } as const
 
 /** Each save says whether it worked. */
@@ -27,6 +29,9 @@ export interface DesktopBridge {
   removeLearner(id: string): Promise<boolean>
   savePractice(practice: FinishedPractice): Promise<boolean>
   saveLastLearner(id: string | null): Promise<boolean>
+  /** Adds the text, or changes the one with this id. */
+  saveText(text: OwnText): Promise<boolean>
+  removeText(id: string): Promise<boolean>
 }
 
 /** The bridge's name on the page's `window`. */

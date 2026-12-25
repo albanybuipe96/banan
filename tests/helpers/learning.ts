@@ -1,4 +1,4 @@
-import type { FinishedPractice, Learner, LearningData } from '../../shared/learning'
+import type { FinishedPractice, Learner, LearningData, OwnText } from '../../shared/learning'
 import type { LearningStorage } from '@/storage/learning-storage'
 import { nothingSaved } from '../../shared/learning'
 
@@ -10,6 +10,16 @@ export const learner = (id: string, name = id, layout: Learner['layout'] = 'mac'
   fonts: { texts: 'amiri', interface: 'own' },
   sounds: { keys: 'soft', keysVolume: 70, music: true, musicVolume: 50 },
   createdAt: `2026-12-24T10:00:0${id.length}.000Z`,
+})
+
+export const ownText = (id: string, learnerId: string): OwnText => ({
+  id,
+  learnerId,
+  title: `نص ${id}`,
+  text: 'العِلم نور',
+  withMarks: false,
+  place: 0,
+  createdAt: '2026-12-25T10:00:00.000Z',
 })
 
 export const practice = (
@@ -40,6 +50,8 @@ export function fakeStorage(saved: LearningData = nothingSaved()) {
     removeLearner: save('remove'),
     savePractice: save('practice'),
     saveLastLearner: save('last'),
+    saveText: save('text'),
+    removeText: save('remove text'),
   }
   return { storage, calls, state }
 }

@@ -21,6 +21,9 @@
   margin-bottom: calc(var(--u) * 0.55);
 }
 
+.stage-none {
+  height: 22px;
+}
 .stage-ribbon {
   display: flex;
   gap: 4px;

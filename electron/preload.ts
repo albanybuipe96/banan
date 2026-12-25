@@ -12,6 +12,8 @@ const bridge: DesktopBridge = {
   removeLearner: (id) => ipcRenderer.invoke(CHANNELS.removeLearner, id),
   savePractice: (practice) => ipcRenderer.invoke(CHANNELS.savePractice, practice),
   saveLastLearner: (id) => ipcRenderer.invoke(CHANNELS.saveLastLearner, id),
+  saveText: (text) => ipcRenderer.invoke(CHANNELS.saveText, text),
+  removeText: (id) => ipcRenderer.invoke(CHANNELS.removeText, id),
 }
 
 contextBridge.exposeInMainWorld(BRIDGE_NAME, bridge)

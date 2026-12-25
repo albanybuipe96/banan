@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nothingSaved } from '../../../shared/learning'
 import { BrowserStorage, STORAGE_KEY, UNREADABLE_KEY } from '@/storage/browser-storage'
-import { learner, practice } from '../../helpers/learning'
+import { learner, ownText, practice } from '../../helpers/learning'
 
 beforeEach(() => localStorage.clear())
 afterEach(() => vi.unstubAllGlobals())
@@ -11,12 +11,16 @@ describe('the browser storage', () => {
     const storage = new BrowserStorage()
     expect(await storage.load()).toEqual(nothingSaved())
     await storage.saveLearner(learner('a'))
+    await storage.saveText(ownText('1', 'a'))
+    await storage.saveText(ownText('2', 'a'))
+    await storage.removeText('2')
     await storage.savePractice(practice('a'))
     expect(await storage.saveLastLearner('a')).toBe(true)
     expect(await new BrowserStorage().load()).toEqual({
       learners: [learner('a')],
       attempts: [practice('a').attempt],
       keyDays: practice('a').keys,
+      texts: [ownText('1', 'a')],
       lastLearnerId: 'a',
     })
     await storage.removeLearner('a')
@@ -37,6 +41,7 @@ describe('the browser storage', () => {
         learners: [learner('a'), { id: 'b' }, null],
         attempts: [good, { ...good, speed: 'fast' }, { ...good, learnerId: 'gone' }],
         keyDays: 'none',
+        texts: [ownText('1', 'a'), ownText('2', 'gone'), { ...ownText('3', 'a'), place: 'far' }],
         lastLearnerId: 'gone',
       }),
     )
@@ -44,6 +49,7 @@ describe('the browser storage', () => {
       learners: [learner('a')],
       attempts: [good],
       keyDays: [],
+      texts: [ownText('1', 'a')],
       lastLearnerId: null,
     })
   })

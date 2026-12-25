@@ -33,4 +33,13 @@ export const MIGRATIONS: string[] = [
   `
   ALTER TABLE learners ADD COLUMN sounds TEXT;
   `,
+  // 5: the texts learners bring to practise on
+  `
+  CREATE TABLE own_texts (
+    id TEXT PRIMARY KEY,
+    learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+    title TEXT NOT NULL, text TEXT NOT NULL, with_marks INTEGER NOT NULL,
+    place INTEGER NOT NULL, created_at TEXT NOT NULL);
+  CREATE INDEX ix_own_texts_learner ON own_texts(learner_id);
+  `,
 ]

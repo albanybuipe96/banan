@@ -8,6 +8,7 @@ import {
   type KeyDay,
   type Learner,
   type LearningData,
+  type OwnText,
 } from '../../shared/learning'
 import type { SqliteConnection } from './sqlite-connection'
 
@@ -51,6 +52,13 @@ export function readLearning(db: SqliteConnection): LearningData {
       `SELECT learner_id AS learnerId, character, day, presses, slips, time
        FROM key_stats ORDER BY day, rowid`,
     ),
+    texts: db
+      .all<Omit<OwnText, 'withMarks'> & { withMarks: number }>(
+        `SELECT id, learner_id AS learnerId, title, text, with_marks AS withMarks, place,
+           created_at AS createdAt
+         FROM own_texts ORDER BY rowid`,
+      )
+      .map((row) => ({ ...row, withMarks: row.withMarks === 1 })),
     lastLearnerId: last?.value ?? null,
   }
 }
@@ -109,4 +117,28 @@ export function writeLastLearner(db: SqliteConnection, id: string | null): void 
   db.transaction(() =>
     db.run('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', [LAST_LEARNER, id]),
   )
+}
+
+export function writeText(db: SqliteConnection, text: OwnText): void {
+  db.transaction(() =>
+    db.run(
+      `INSERT INTO own_texts (id, learner_id, title, text, with_marks, place, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (id) DO UPDATE SET title = excluded.title, text = excluded.text,
+         with_marks = excluded.with_marks, place = excluded.place`,
+      [
+        text.id,
+        text.learnerId,
+        text.title,
+        text.text,
+        text.withMarks ? 1 : 0,
+        text.place,
+        text.createdAt,
+      ],
+    ),
+  )
+}
+
+export function deleteText(db: SqliteConnection, id: string): void {
+  db.transaction(() => db.run('DELETE FROM own_texts WHERE id = ?', [id]))
 }

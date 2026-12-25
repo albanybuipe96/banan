@@ -13,6 +13,7 @@ import {
   type KeyDay,
   type Learner,
   type LearningData,
+  type OwnText,
   type Sounds,
 } from '../../../shared/learning'
 
@@ -78,6 +79,14 @@ const isKeyDay = (value: Fields): boolean =>
   isCount(value.slips) &&
   isCount(value.time)
 
+const isOwnText = (value: Fields): boolean =>
+  isText(value.id) &&
+  isText(value.title) &&
+  isText(value.text) &&
+  isText(value.createdAt) &&
+  typeof value.withMarks === 'boolean' &&
+  isCount(value.place)
+
 const listOf = <T>(value: unknown, isRight: (item: Fields) => boolean): T[] =>
   (Array.isArray(value) ? value.filter(isFields).filter(isRight) : []) as T[]
 
@@ -92,6 +101,7 @@ export function readSaved(value: unknown): LearningData {
     learners,
     attempts: listOf<Attempt>(value.attempts, (item) => isAttempt(item) && isKnown(item.learnerId)),
     keyDays: listOf<KeyDay>(value.keyDays, (item) => isKeyDay(item) && isKnown(item.learnerId)),
+    texts: listOf<OwnText>(value.texts, (item) => isOwnText(item) && isKnown(item.learnerId)),
     lastLearnerId: isKnown(value.lastLearnerId) ? (value.lastLearnerId as string) : null,
   }
 }

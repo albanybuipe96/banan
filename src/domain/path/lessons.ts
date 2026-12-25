@@ -41,13 +41,15 @@ export const LESSONS: readonly Lesson[] = [
 ]
 
 /** `review` is practice for weak keys: beside the path, never needed to go on. */
-export type PartKind = 'keys' | 'words' | 'review' | TextTopic
+export type PartKind = 'keys' | 'words' | 'review' | TextTopic | 'own'
 
 /** One thing to practise: the keys, or the words, of a lesson (counted from 1). A review belongs
- * to the lesson the learner has reached. */
+ * to the lesson the learner has reached; the learner's own texts to none (`ownPart`). */
 export interface LessonPart {
   lesson: number
   kind: PartKind
+  /** Which of the learner's own texts. */
+  textId?: string
 }
 
 /**
@@ -85,8 +87,8 @@ export const newKeysOf = (lesson: number): readonly string[] => LESSONS[lesson -
 const TEXT_TOPICS: readonly LessonTopic[] = ['sentences', 'paragraphs', 'essays']
 
 /** Whether a kind of part is a whole text: there mistakes stay, and are corrected. */
-export const isText = (kind: PartKind): kind is TextTopic =>
-  TEXT_TOPICS.includes(kind as LessonTopic)
+export const isText = (kind: PartKind): kind is TextTopic | 'own' =>
+  kind === 'own' || TEXT_TOPICS.includes(kind as LessonTopic)
 
 /** The page of the path that a part is on. */
 export const pageOf = (part: LessonPart): PathPage => (isText(part.kind) ? 'texts' : 'keys')
@@ -140,4 +142,13 @@ export const isOptional = (part: LessonPart): boolean => topicOf(part.lesson) ==
 
 export const LAST_LESSON = LESSON_PARTS.at(-1)!.lesson
 
-export const partId = (part: LessonPart): string => `${part.lesson}-${part.kind}`
+/** One of the learner's own texts: beside the path, for one who may use every key. */
+export const ownPart = (textId: string): LessonPart => ({
+  lesson: LAST_LESSON,
+  kind: 'own',
+  textId,
+})
+export const EVERY_KEY: readonly string[] = LESSONS.flatMap(({ keys }) => keys)
+
+export const partId = (part: LessonPart): string =>
+  part.kind === 'own' ? `own-${part.textId}` : `${part.lesson}-${part.kind}`

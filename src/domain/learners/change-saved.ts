@@ -3,18 +3,35 @@
  * version for what it keeps; the desktop app's database does the same in SQL
  * (electron/library/learning.ts), which a test compares.
  */
-import type { FinishedPractice, KeyDay, Learner, LearningData } from '../../../shared/learning'
+import type {
+  FinishedPractice,
+  KeyDay,
+  Learner,
+  LearningData,
+  OwnText,
+} from '../../../shared/learning'
 import { addTotals } from '../typing/results'
 
-export function withLearner(data: LearningData, learner: Learner): LearningData {
-  const known = data.learners.some(({ id }) => id === learner.id)
-  return {
-    ...data,
-    learners: known
-      ? data.learners.map((other) => (other.id === learner.id ? learner : other))
-      : [...data.learners, learner],
-  }
-}
+/** The list with the item in the place of the one with its id, or at the end. */
+const withItem = <T extends { id: string }>(items: readonly T[], item: T): T[] =>
+  items.some(({ id }) => id === item.id)
+    ? items.map((other) => (other.id === item.id ? item : other))
+    : [...items, item]
+
+export const withLearner = (data: LearningData, learner: Learner): LearningData => ({
+  ...data,
+  learners: withItem(data.learners, learner),
+})
+
+export const withText = (data: LearningData, text: OwnText): LearningData => ({
+  ...data,
+  texts: withItem(data.texts, text),
+})
+
+export const withoutText = (data: LearningData, id: string): LearningData => ({
+  ...data,
+  texts: data.texts.filter((text) => text.id !== id),
+})
 
 export function withoutLearner(data: LearningData, id: string): LearningData {
   const isOther = (item: { learnerId: string }) => item.learnerId !== id
@@ -22,6 +39,7 @@ export function withoutLearner(data: LearningData, id: string): LearningData {
     learners: data.learners.filter((learner) => learner.id !== id),
     attempts: data.attempts.filter(isOther),
     keyDays: data.keyDays.filter(isOther),
+    texts: data.texts.filter(isOther),
     lastLearnerId: data.lastLearnerId === id ? null : data.lastLearnerId,
   }
 }
