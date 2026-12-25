@@ -60,7 +60,7 @@
   border-color: var(--gold);
 }
 .learner:hover {
-  background: #fff;
+  background: var(--sheet);
 }
 .learner-edit {
   padding: 0 14px;
@@ -88,8 +88,8 @@
 .learner-form input {
   width: 100%;
   padding: 4px 14px;
-  background: rgb(255 255 255 / 85%);
-  border: 1px solid rgb(18 61 48 / 45%);
+  background: color-mix(in srgb, var(--sheet) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade) 45%, transparent);
   border-radius: var(--radius-tile);
   color: var(--ink);
   font: 1.3rem/1.8 var(--font-text);

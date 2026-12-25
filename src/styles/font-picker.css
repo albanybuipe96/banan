@@ -41,7 +41,7 @@
   margin-top: 6px;
   padding: 4px;
   overflow: auto;
-  background: #fff;
+  background: var(--sheet);
   border: 1px solid var(--glass-line);
   border-radius: 16px;
 }

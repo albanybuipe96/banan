@@ -29,6 +29,7 @@ export function textPractice(
   kind: TextTopic,
   passages: readonly Passage[],
   done: number,
+  longest = LONGEST_PAGE,
 ): Passage[] {
   if (kind === 'sentences') {
     return Array.from(
@@ -37,5 +38,5 @@ export function textPractice(
     )
   }
   const { text, source } = passages[done % passages.length]!
-  return intoPages(text).map((page) => ({ text: page, source }))
+  return intoPages(text, longest).map((page) => ({ text: page, source }))
 }

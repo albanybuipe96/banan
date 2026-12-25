@@ -1,9 +1,5 @@
 import { arabicDigits } from '@/domain/arabic-digits'
-import { MASTERY_MARKS, PASSES_NEEDED } from '@/domain/path/mastery'
-
-const percent = arabicDigits(MASTERY_MARKS.words.accuracy * 100)
-const speed = arabicDigits(MASTERY_MARKS.words.speed)
-const tries = PASSES_NEEDED === 2 ? 'مرّتين' : `${arabicDigits(PASSES_NEEDED)} مرّات`
+import type { MasteryMarks } from '@/domain/path/mastery'
 
 export const panels = {
   tools: 'أدوات البرنامج',
@@ -39,6 +35,14 @@ export const panels = {
     dusk: 'الوادي غروبًا',
     night: 'الوادي ليلًا',
   },
+  theme: 'السِّمة',
+  themes: { green: 'الأخضر', lapis: 'اللازوردي', wine: 'العنّابي', night: 'الليلي' },
+  textSize: 'حجم النص الذي تكتبه',
+  textSizes: { small: 'أصغر', usual: 'معتاد', large: 'أكبر' },
+  marks: 'درجات الإتقان',
+  marksLevels: { gentle: 'أيسر', usual: 'معتادة', strict: 'أشدّ' },
+  marksHint: (accuracy: string, speed: string) =>
+    `الكلمات: دقّة ${accuracy} وسرعة ${speed}. وما أتقنتَه يبقىٰ مفتوحًا.`,
   fonts: 'الـخطوط',
   fontsHint: 'أحرف لوحة الـمفاتيح لا تتغيّر.',
   fontFor: { texts: 'خط النصوص', interface: 'خط الواجهة' },
@@ -46,13 +50,10 @@ export const panels = {
   /** Shown in each font: letters of every shape. */
   fontSample: 'أبجد هوّز حطّي',
   comingSettings: {
-    themes: 'السِّمات',
     language: 'لغة الواجهة',
-    textSize: 'حجم النص',
-    marks: 'درجات الإتقان',
   },
 
-  help: [
+  help: (words: MasteryMarks, passes: number) => [
     {
       title: 'ضع أصابعك',
       text: 'السبّابتان علـىٰ ب وت، حيث تحسّ بالبروز الصغير، وبقية الأصابع بجوارهما. وارجع إلـىٰ موضعك بعد كل ضغطة.',
@@ -63,7 +64,7 @@ export const panels = {
     },
     {
       title: 'كيف تُتقن الـجزء؟',
-      text: `تبلغ دقّة ${percent}٪ ${tries}، وفي الكلمات سرعة ${speed} كلمة في الدقيقة أيضًا. ثم يُفتح ما بعده.`,
+      text: `تبلغ دقّة ${arabicDigits(words.accuracy * 100)}٪ ${passes === 2 ? 'مرّتين' : `${arabicDigits(passes)} مرّات`}، وفي الكلمات سرعة ${arabicDigits(words.speed)} كلمة في الدقيقة أيضًا. ثم يُفتح ما بعده.`,
     },
     {
       title: 'مفاتيح مفيدة',

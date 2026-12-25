@@ -58,4 +58,8 @@ export const MIGRATIONS: string[] = [
   `
   ALTER TABLE learners ADD COLUMN background TEXT;
   `,
+  // 9: the learner's smaller choices, together (JSON; null means as they come)
+  `
+  ALTER TABLE learners ADD COLUMN choices TEXT;
+  `,
 ]

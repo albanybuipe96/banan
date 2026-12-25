@@ -13,24 +13,29 @@ export interface Sitting {
 /**
  * @param words the text's words as they are typed (`wordsToType`).
  * @param from  the place to start from; the text begins again after its end.
+ * @param longest the characters a page has room for.
  * @returns null when nothing in the text can be typed.
  */
-export function sittingFrom(words: readonly string[], from: number): Sitting | null {
+export function sittingFrom(
+  words: readonly string[],
+  from: number,
+  longest = LONGEST_PAGE,
+): Sitting | null {
   const pieces: string[] = []
   /** For each piece, the place after the word it belongs to. */
   const places: number[] = []
   let length = 0
   let index = from
   // a page more than a sitting has, to see whether what is left would make one of its own
-  for (; index < words.length && length <= (PAGES_IN_A_SITTING + 1) * LONGEST_PAGE; index++) {
+  for (; index < words.length && length <= (PAGES_IN_A_SITTING + 1) * longest; index++) {
     for (const piece of words[index]!.split(' ').filter(Boolean)) {
       pieces.push(piece)
       places.push(index + 1)
       length += piece.length + 1
     }
   }
-  if (!pieces.length) return from > 0 ? sittingFrom(words, 0) : null
-  const pages = intoPages(pieces.join(' '))
+  if (!pieces.length) return from > 0 ? sittingFrom(words, 0, longest) : null
+  const pages = intoPages(pieces.join(' '), longest)
   // a last page alone joins the sitting before it
   if (index === words.length && pages.length <= PAGES_IN_A_SITTING + 1) {
     return { pages, next: words.length }

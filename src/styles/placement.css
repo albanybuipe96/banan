@@ -7,7 +7,7 @@
 }
 .placement-tip button {
   padding: 1px 16px;
-  background: #fff;
+  background: var(--sheet);
   border: 1px solid var(--glass-line);
   border-radius: 99px;
   font-weight: 400;

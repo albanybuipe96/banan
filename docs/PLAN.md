@@ -222,7 +222,8 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 8a ✅ | **Progress page:** speed and accuracy by day, and every key | The first icon in the bar |
 | 8b ✅ | **Placement test** | On a new learner's path, or in the account |
 | 8+ ✅ | **Four games** | The third icon in the bar |
-| 8c | **Settings, English interface** | Everything in version 1 |
+| 8+ ✅ | **A living background, themes, size of text, marks of mastery** | Settings |
+| 8c | **English interface** | Everything in version 1 |
 | 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
 
 **After version 1:** printed certificates, class reports for a teacher, and

@@ -3,12 +3,12 @@
  * another; a light passes through them as through coloured glass. Typing turns them faster, and a
  * finished line sends a wave of gold through them all.
  */
+import type { ThemeId } from '../../shared/learning'
 import { seededRandom } from '@/domain/drills/random'
 import type { Backdrop } from './backdrop'
 import { fillDown, glow, type Brush, type Size } from './paint'
 import { towards } from './scene'
-
-type Glass = 'leaf' | 'deep' | 'gold'
+import { STAR_LOOKS, type Glass, type StarLook } from './star-colours'
 
 interface Star {
   /** Its place, for a window of 1440 by 960. */
@@ -36,12 +36,6 @@ const STARS: readonly Star[] = [
   { x: 320, y: 90, size: 140, glass: 'gold', depth: 0.7, turns: 1 },
   { x: 720, y: 900, size: 130, glass: 'leaf', depth: 0.9, turns: -1 },
 ]
-
-const COLOURS: Readonly<Record<Glass, readonly [string, string]>> = {
-  leaf: ['#a4d3bd', '#3f9476'],
-  deep: ['#6fb39a', '#155a47'],
-  gold: ['#fbe6ae', '#c9973c'],
-}
 
 /** Each star has smaller ones inside, as in a leaded window; they turn against each other. */
 const RINGS = [
@@ -74,6 +68,7 @@ function starPath(size: number): Path2D {
 
 export class Stars implements Backdrop {
   private size: Size = { width: 0, height: 0 }
+  private look: StarLook = STAR_LOOKS.green
   private readonly path = starPath(1)
   private time = 0
   private turned = 0
@@ -87,6 +82,11 @@ export class Stars implements Backdrop {
 
   fit(size: Size) {
     this.size = size
+  }
+
+  /** Puts on the colours of a theme. */
+  wear(theme: ThemeId) {
+    this.look = STAR_LOOKS[theme]
   }
 
   travel(characters: number) {
@@ -121,18 +121,14 @@ export class Stars implements Backdrop {
   }
 
   show(brush: Brush) {
-    const { size, time } = this
+    const { size, time, look } = this
     const { width, height } = size
-    fillDown(brush, size, [
-      [0, '#dcebe2'],
-      [0.55, '#e9f0ea'],
-      [1, '#cfe3d8'],
-    ])
+    fillDown(brush, size, look.sky)
     // colours moving in the mist behind the stars
     const clouds = [
-      ['rgb(112 186 158 / 52%)', 0.24, 0.0001],
-      ['rgb(246 214 140 / 54%)', 0.72, 0.00013],
-      ['rgb(74 150 124 / 40%)', 0.52, 0.00008],
+      [look.mist[0], 0.24, 0.0001],
+      [look.mist[1], 0.72, 0.00013],
+      [look.mist[2], 0.52, 0.00008],
     ] as const
     clouds.forEach(([colour, at, pace], index) =>
       glow(
@@ -141,12 +137,12 @@ export class Stars implements Backdrop {
         height * (0.5 + 0.34 * Math.cos(time * pace * 1.3 + index)),
         height * 0.72,
         colour,
-        'rgb(255 255 255 / 0%)',
+        'rgb(0 0 0 / 0%)',
       ),
     )
     for (const [index, star] of STARS.entries()) this.showStar(brush, star, index)
     const [x, y] = this.light
-    glow(brush, x, y, height * 0.6, 'rgb(255 250 226 / 62%)', 'rgb(255 250 226 / 0%)')
+    glow(brush, x, y, height * 0.6, look.light, 'rgb(0 0 0 / 0%)')
     this.showSparks(brush)
     if (this.wave !== null) this.showWave(brush, this.wave)
     if (this.shadow > 0.01) {
@@ -176,7 +172,7 @@ export class Stars implements Backdrop {
     const wave = this.waveAt(x, y)
     const size =
       star.size * scale * (1 + 0.035 * Math.sin(this.time * 0.0005 + index * 1.4) + wave * 0.16)
-    const [pale, full] = COLOURS[wave > 0.12 ? 'gold' : glass]
+    const [pale, full] = this.look.glass[wave > 0.12 ? 'gold' : glass]
     brush.save()
     brush.translate(x, y)
     for (const ring of RINGS) {
@@ -191,7 +187,7 @@ export class Stars implements Backdrop {
       brush.globalAlpha = 0.2 + depth * 0.12 + lit * 0.16 + wave * 0.3
       brush.fill(this.path)
       brush.globalAlpha = 0.45 + lit * 0.5 + wave * 0.3
-      brush.strokeStyle = '#fff'
+      brush.strokeStyle = this.look.line
       brush.lineWidth = (1.4 + depth * 0.9) / reach
       brush.stroke(this.path)
       brush.restore()
@@ -213,7 +209,7 @@ export class Stars implements Backdrop {
       brush.rotate(this.time * 0.0004 * pace)
       brush.scale(size * (0.6 + twinkle * 0.6 + wave * 2), size * (0.6 + twinkle * 0.6 + wave * 2))
       brush.globalAlpha = 0.25 + twinkle * 0.7
-      brush.fillStyle = wave > 0.1 ? '#e9b64a' : '#fffdf2'
+      brush.fillStyle = wave > 0.1 ? this.look.wave : this.look.spark
       brush.fill(this.path)
       brush.restore()
     }
@@ -230,7 +226,7 @@ export class Stars implements Backdrop {
       brush.save()
       brush.scale(reach, reach)
       brush.globalAlpha = (1 - part) * (0.85 - behind * 3)
-      brush.strokeStyle = '#e2ab3d'
+      brush.strokeStyle = this.look.wave
       brush.lineWidth = (9 - behind * 40) / reach
       brush.stroke(this.path)
       brush.restore()

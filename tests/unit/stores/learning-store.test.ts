@@ -78,3 +78,21 @@ describe('the learners', () => {
     expect(progress.isOpen({ lesson: 24, kind: 'words' })).toBe(false)
   })
 })
+
+describe('stricter marks', () => {
+  it('never close what was already open', async () => {
+    const learning = useLearningStore()
+    await learning.start(fakeStorage().storage)
+    await learning.addLearner('سعاد', 'mac')
+    const learnerId = learning.learnerId!
+    const progress = useProgressStore()
+    const pass = (part: string) => ({ learnerId, part, accuracy: 0.95, speed: 12, at: '' })
+    const parts = ['1-keys', '2-keys', '2-words', '3-keys', '3-words']
+    learning.data = { ...learning.data, attempts: parts.flatMap((one) => [pass(one), pass(one)]) }
+    expect(progress.current).toEqual({ lesson: 4, kind: 'keys' })
+    await progress.setMarks('strict')
+    expect(progress.current).toEqual({ lesson: 4, kind: 'keys' })
+    expect(progress.isMastered({ lesson: 3, kind: 'words' })).toBe(true)
+    expect(progress.terms.marks.words.speed).toBe(18)
+  })
+})

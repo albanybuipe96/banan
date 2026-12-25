@@ -10,6 +10,7 @@ import PlacementResult from '@/components/practice/PlacementResult.vue'
 import PracticePage from '@/components/practice/PracticePage.vue'
 import ResultPage from '@/components/practice/ResultPage.vue'
 import { useFonts } from '@/composables/use-fonts'
+import { useLook } from '@/composables/use-look'
 import { useMusic } from '@/composables/use-music'
 import { useGameStore } from '@/stores/game-store'
 import { useLearningStore } from '@/stores/learning-store'
@@ -20,6 +21,7 @@ const learning = useLearningStore()
 const game = useGameStore()
 const practice = usePracticeStore()
 useFonts()
+useLook()
 useMusic()
 </script>
 

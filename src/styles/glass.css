@@ -42,14 +42,14 @@
 }
 .page-actions button:hover,
 .next-step button:hover {
-  background: #fff;
+  background: var(--sheet);
 }
 .page-actions .primary,
 .next-step .primary {
   background: var(--green);
   border-color: transparent;
   color: var(--on-green);
-  box-shadow: 0 10px 24px -10px rgb(18 61 48 / 70%);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--shadow) 70%, transparent);
 }
 .page-actions .primary:hover,
 .next-step .primary:hover {
@@ -79,7 +79,7 @@ progress {
   height: 8px;
   overflow: hidden;
   appearance: none;
-  background: rgb(18 61 48 / 12%);
+  background: color-mix(in srgb, var(--shade) 12%, transparent);
   border: 0;
   border-radius: 99px;
 }

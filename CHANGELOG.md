@@ -59,3 +59,6 @@
 - The stars behind the app are alive: they turn, light passes through them, and they answer the typing,
   with a wave of gold for a finished line. A valley may be chosen in their place, which follows the
   clock from dawn to night.
+- Themes: green, lapis, wine, and night, which is light on dark.
+- The texts to type can be smaller or larger, and the marks of mastery gentler or stricter. What was
+  already open stays open.

@@ -12,7 +12,15 @@ import {
   textKind,
   type LessonPart,
 } from '@/domain/path/lessons'
-import { currentPart, isMastered, isOpen, isPass, type Attempts } from '@/domain/path/mastery'
+import {
+  currentPart,
+  isMastered,
+  isOpen,
+  isPass,
+  marksFor,
+  USUAL_TERMS,
+  type Attempts,
+} from '@/domain/path/mastery'
 
 const parts = LESSON_PARTS.slice(0, 5)
 const [keys1, keys2, words2] = parts as [LessonPart, LessonPart, LessonPart]
@@ -100,5 +108,27 @@ describe('mastery', () => {
   it('has nothing left when all is mastered', () => {
     const all = Object.fromEntries(parts.map((part) => [partId(part), [good, good]]))
     expect(currentPart(parts, all)).toBeNull()
+  })
+})
+
+describe('the marks', () => {
+  const words = { lesson: 2, kind: 'words' } as const
+
+  it('ask for less or more, and for no speed where the usual ask for none', () => {
+    const [gentle, usual, strict] = (['gentle', 'usual', 'strict'] as const).map(marksFor)
+    expect([gentle, usual, strict].map((marks) => marks!.words)).toEqual([
+      { accuracy: 0.9, speed: 7 },
+      { accuracy: 0.95, speed: 12 },
+      { accuracy: 0.97, speed: 18 },
+    ])
+    expect(strict!.essays.accuracy).toBe(0.99)
+    expect([gentle!.keys.speed, strict!.keys.speed, strict!.own.accuracy]).toEqual([0, 0, 0])
+  })
+
+  it('judge the same attempts differently', () => {
+    const attempts = { '2-words': [1, 2].map(() => ({ accuracy: 0.92, speed: 10 })) }
+    const by = (level: 'gentle' | 'usual') => ({ ...USUAL_TERMS, marks: marksFor(level) })
+    expect(isMastered(words, attempts, by('gentle'))).toBe(true)
+    expect(isMastered(words, attempts, by('usual'))).toBe(false)
   })
 })

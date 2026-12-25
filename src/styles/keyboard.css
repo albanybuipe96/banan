@@ -1,6 +1,13 @@
 /* The keyboard on the screen: slim white keys on a pale metal body, as wide as the page allows.
    Everything is measured in --u, the width of a letter's key with the gap after it. */
+/* The keyboard keeps its own colours, whatever the theme. */
 .keyboard {
+  --green: #123d30;
+  --on-green: #f6f8f2;
+  --gold: #b8954a;
+  --gold-wash: #f5e6be;
+  --slip: #a02c1f;
+  --slip-wash: #fbe3de;
   --u: clamp(40px, min(6vw, 7.6vh), 92px);
   --key-gap: calc(var(--u) * 0.09);
   padding: calc(var(--u) * 0.2);

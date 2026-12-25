@@ -79,6 +79,24 @@ export const BACKGROUNDS: readonly BackgroundId[] = [
 ]
 export const DEFAULT_BACKGROUND: BackgroundId = 'stars'
 
+export type ThemeId = 'green' | 'lapis' | 'wine' | 'night'
+export type TextSize = 'small' | 'usual' | 'large'
+/** How much mastery asks for. */
+export type MarksLevel = 'gentle' | 'usual' | 'strict'
+
+/** Smaller choices, kept together. */
+export interface Choices {
+  theme: ThemeId
+  textSize: TextSize
+  marks: MarksLevel
+}
+export const CHOICES: { readonly [Name in keyof Choices]: readonly Choices[Name][] } = {
+  theme: ['green', 'lapis', 'wine', 'night'],
+  textSize: ['small', 'usual', 'large'],
+  marks: ['gentle', 'usual', 'strict'],
+}
+export const DEFAULT_CHOICES: Choices = { theme: 'green', textSize: 'usual', marks: 'usual' }
+
 export interface Learner {
   id: string
   name: string
@@ -88,7 +106,11 @@ export interface Learner {
   fonts: Fonts
   sounds: Sounds
   background: BackgroundId
-  /** The lesson the placement test put the learner at; 1 without it. What is before is open. */
+  choices: Choices
+  /**
+   * What is before this lesson is open, whatever the attempts say: the placement test put the learner
+   * here, or the marks were made stricter when they had come so far. 1 at first.
+   */
   startsAt: number
   /** When the learner was added (ISO date and time). */
   createdAt: string
