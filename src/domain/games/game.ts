@@ -14,8 +14,8 @@ export const LIVES = 3
 export interface RoadLine {
   /** As it is typed: letters and spaces. */
   typed: string
-  /** Its place among the lines of its road. */
-  index: number
+  /** How many of its letters aren't learned yet. */
+  unknown: number
 }
 
 export interface GameSetup {
@@ -28,7 +28,7 @@ export interface GameSetup {
   random: () => number
   /** The city that the journey goes on from. */
   from?: number
-  /** What is typed on the road from a city to the next; empty where its letters aren't all learned. */
+  /** The journey's: what is typed on the road from a city to the next. */
   road?: (city: number) => readonly RoadLine[]
 }
 

@@ -23,7 +23,7 @@ import {
   wordOrder,
   type WordSources,
 } from '@/domain/games/words'
-import { charactersOf } from '@/domain/layouts/layouts'
+import { charactersOf, pressFor } from '@/domain/layouts/layouts'
 import type { KeyPress } from '@/domain/layouts/types'
 import { cityReached, paceOf, withScore } from '@/domain/learners/games'
 import { wordsOf, wordsToType } from '@/domain/own-texts/text-to-type'
@@ -88,6 +88,14 @@ export const useGameStore = defineStore('game', {
     isOver: (state): boolean => state.game !== null && isOver(state.game),
     isResting: (state): boolean =>
       state.id === 'journey' && (state.game as Journey).phase === 'resting',
+    /** The key to show: only on the journey, for a letter that hasn't been learned yet. */
+    guide(state): KeyPress | null {
+      if (state.id !== 'journey') return null
+      const { line, typed } = state.game as Journey
+      const next = line[typed]
+      if (!next || next === ' ' || this.learned.includes(next)) return null
+      return pressFor(useLearningStore().layout, next)
+    },
     /** The journey's part of the way, for a scene that changes only with the game. */
     stage: (state): string => {
       if (state.id !== 'journey') return ''
@@ -103,7 +111,11 @@ export const useGameStore = defineStore('game', {
       }
     },
     /** With the first letters only there are too few words to play with. */
-    canPlay: (): boolean => countWords(wordSources(() => 0)) >= FEWEST_WORDS,
+    hasWords: (): boolean => countWords(wordSources(() => 0)) >= FEWEST_WORDS,
+    /** The journey brings its own words. */
+    canPlay(): (id: GameId) => boolean {
+      return (id) => id === 'journey' || this.hasWords
+    },
     learned: (): string[] => keysLearnedBy(lessonKnown()),
   },
   actions: {

@@ -3,9 +3,11 @@ import type { RoadLine } from './game'
 
 const bare = (text: string) => text.replace(/[^\p{L} ]/gu, '')
 
-/** All of them or none: half a story, for want of a letter, would be no story. */
+/** @param learned the letters the learner knows: the others are counted, as they take longer to find. */
 export function roadLines(texts: readonly string[], learned: readonly string[]): RoadLine[] {
   const known = new Set([...learned, ' '])
-  const lines = texts.map((text, index) => ({ typed: bare(text), index }))
-  return lines.every(({ typed }) => [...typed].every((one) => known.has(one))) ? lines : []
+  return texts.map((text) => {
+    const typed = bare(text)
+    return { typed, unknown: [...typed].filter((one) => !known.has(one)).length }
+  })
 }

@@ -15,6 +15,8 @@ const setup = (changes: Partial<GameSetup> = {}): GameSetup => ({
   line: (count) => Array.from({ length: count }, () => 'باب').join(' '),
   pace: 2,
   random: seededRandom(5),
+  road: () =>
+    Array.from({ length: LINES_TO_A_CITY }, () => ({ typed: 'باب باب باب باب', unknown: 0 })),
   ...changes,
 })
 const type = (journey: Journey, text: string) => [...text].reduce(JOURNEY.press, journey)
@@ -64,22 +66,27 @@ describe('the journey', () => {
     expect(toNextCity(JOURNEY.start(setup())).lives).toBe(3)
   })
 
-  it('goes on from the city it is given, with longer lines, and ends in the last', () => {
+  it('goes on from the city it is given, and ends in the last', () => {
     const late = JOURNEY.start(setup({ from: LAST_CITY - 1 }))
     expect(late).toMatchObject({ city: LAST_CITY - 1, score: LAST_CITY - 1 })
-    expect(setOff(late).line.split(' ').length).toBeGreaterThan(4)
     const end = toNextCity(late)
     expect(end).toMatchObject({ city: LAST_CITY, isDone: true, phase: 'resting' })
     expect(isOver(end)).toBe(true)
     expect(setOff(end)).toEqual(end)
   })
 
-  it('has the lines of the maqāmah ahead, where there are any', () => {
-    const road = (city: number) => (city === 0 ? [{ typed: 'تين', index: 3 }] : [])
-    const going = setOff(JOURNEY.start(setup({ road })))
-    expect(going).toMatchObject({ line: 'تين', saying: 3 })
-    expect(typeLine(going)).toMatchObject({ line: 'باب باب باب باب', saying: null })
-    expect(setOff(JOURNEY.start(setup({ road, from: 1 }))).saying).toBeNull()
+  it('has the lines of the road ahead in their order', () => {
+    const road = (city: number) =>
+      ['تين', 'نور'].map((typed) => ({ typed: typed + city, unknown: 0 }))
+    const going = setOff(JOURNEY.start(setup({ road, from: 1 })))
+    expect(going.line).toBe('تين1')
+    expect(typeLine(going)).toMatchObject({ line: 'نور1', lines: 1 })
+  })
+
+  it('has more water where there are letters to look for', () => {
+    const timeWith = (unknown: number) =>
+      setOff(JOURNEY.start(setup({ road: () => [{ typed: 'باب', unknown }] }))).time
+    expect(timeWith(3)).toBeGreaterThan(timeWith(0) * 1.5)
   })
 
   it('can be finished at one’s usual pace, and not at a third of it', () => {
@@ -132,10 +139,12 @@ describe('the maqāmāt', () => {
     }
   })
 
-  it('wait until every letter in them is learned', () => {
-    expect(roadLines(texts('kufah'), EVERY_LETTER)).toHaveLength(LINES_TO_A_CITY)
-    const withoutOne = EVERY_LETTER.filter((letter) => letter !== 'ض')
-    expect(roadLines(texts('kufah'), withoutOne)).toEqual([])
+  it('count the letters not learned yet', () => {
+    const unknownIn = (learned: string[]) =>
+      roadLines(texts('kufah'), learned).map((one) => one.unknown)
+    expect(new Set(unknownIn(EVERY_LETTER))).toEqual(new Set([0]))
+    // «وشر الأضياف من سام التكليف وآذى المضيف»
+    expect(unknownIn(EVERY_LETTER.filter((letter) => letter !== 'ض')).at(-1)).toBe(2)
   })
 
   it('end with words without dots and words all dotted, in turn', () => {

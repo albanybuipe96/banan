@@ -96,7 +96,7 @@ useTypingKeys((press) => {
     <KeyboardView
       :layout="learning.layout"
       :learned="store.learned"
-      :next="null"
+      :next="store.guide"
       :wrong-code="store.wrongCode"
       :look="look"
     />

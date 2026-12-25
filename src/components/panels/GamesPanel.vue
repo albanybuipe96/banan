@@ -20,10 +20,10 @@ function play(id: GameId) {
 
 <template>
   <section>
-    <p v-if="!game.canPlay" class="font-hint">{{ t.games.tooFewWords }}</p>
+    <p v-if="!game.hasWords" class="font-hint">{{ t.games.tooFewWords }}</p>
     <ul class="games">
       <li v-for="id in GAMES" :key="id">
-        <button type="button" :disabled="!game.canPlay" @click="play(id)">
+        <button type="button" :disabled="!game.canPlay(id)" @click="play(id)">
           <AppIcon :name="id" :size="30" />
           <span>
             <b>{{ t.games.names[id] }}</b>
