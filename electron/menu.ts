@@ -1,6 +1,6 @@
 /**
- * The app's menus. There is no Edit menu: nothing in the app is edited yet, and the practice
- * screen reads the keys itself. Windows has no Services, Hide or Show All: those are Mac only.
+ * The app's menus. Without the Edit menu ⌘C, ⌘V and the like do nothing on a Mac, in any field: they
+ * are its items' shortcuts there. The practice screen leaves every shortcut alone. Windows has no Services, Hide or Show All: those are Mac only.
  */
 import type { MenuItemConstructorOptions } from 'electron'
 import { APP_NAME, mainStrings } from './strings'
@@ -34,6 +34,20 @@ function appMenu(actions: MenuActions): MenuItemConstructorOptions {
   }
 }
 
+/** Also the menu under the right button (context-menu.ts). */
+export const editItems: MenuItemConstructorOptions[] = [
+  { role: 'undo', label: m.undo },
+  { role: 'redo', label: m.redo },
+  separator,
+  { role: 'cut', label: m.cut },
+  { role: 'copy', label: m.copy },
+  { role: 'paste', label: m.paste },
+  separator,
+  { role: 'selectAll', label: m.selectAll },
+]
+
+const editMenu: MenuItemConstructorOptions = { label: m.edit, submenu: editItems }
+
 const viewMenu: MenuItemConstructorOptions = {
   label: m.view,
   submenu: [
@@ -61,6 +75,7 @@ export function buildMenuTemplate(
 ): MenuItemConstructorOptions[] {
   return [
     ...(isMac ? [appMenu(actions)] : []),
+    editMenu,
     viewMenu,
     windowMenu(isMac),
     ...(isMac ? [] : [{ label: m.help, submenu: [aboutItem(actions)] }]),

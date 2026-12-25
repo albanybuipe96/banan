@@ -50,3 +50,5 @@
   accuracy or in speed, with the same numbers in tables.
 - A placement test for those who already type: a few lines, and the path opens up to where they are. It
   is offered to a new learner, and is in the account.
+- Fixed: nothing could be pasted in the Mac app. It now has an Edit menu, and a menu under the right
+  button in the fields.

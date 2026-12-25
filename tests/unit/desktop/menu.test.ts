@@ -1,3 +1,4 @@
+import type { MenuItemConstructorOptions } from 'electron'
 import { describe, expect, it, vi } from 'vitest'
 import { buildMenuTemplate } from '../../../electron/menu'
 import { APP_NAME, mainStrings } from '../../../electron/strings'
@@ -7,9 +8,20 @@ const labels = (isMac: boolean) =>
 
 describe('the menus', () => {
   it('start with the app menu on a Mac, and end with Help on Windows', () => {
-    const { view, window, help } = mainStrings.menu
-    expect(labels(true)).toEqual([APP_NAME, view, window])
-    expect(labels(false)).toEqual([view, window, help])
+    const { edit, view, window, help } = mainStrings.menu
+    expect(labels(true)).toEqual([APP_NAME, edit, view, window])
+    expect(labels(false)).toEqual([edit, view, window, help])
+  })
+
+  it('have what a Mac needs for ⌘C, ⌘V and the like to work in a field', () => {
+    for (const isMac of [true, false]) {
+      const menu = buildMenuTemplate({ about: vi.fn() }, isMac)
+      const edit = menu.find(({ label }) => label === mainStrings.menu.edit)!
+      const roles = (edit.submenu as MenuItemConstructorOptions[]).map(({ role }) => role)
+      expect(roles).toEqual(
+        expect.arrayContaining(['undo', 'redo', 'cut', 'copy', 'paste', 'selectAll']),
+      )
+    }
   })
 
   it('keep the name of the data folder', () => {

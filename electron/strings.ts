@@ -23,6 +23,14 @@ export const mainStrings = {
     showAll: 'إظهار الكل',
     quit: 'إنهاء بَنان',
 
+    edit: 'تحرير',
+    undo: 'تراجع',
+    redo: 'إعادة',
+    cut: 'قصّ',
+    copy: 'نسخ',
+    paste: 'لصق',
+    selectAll: 'تحديد الكل',
+
     view: 'العرض',
     actualSize: 'الـحجم الأصلي',
     zoomIn: 'تكبير',
