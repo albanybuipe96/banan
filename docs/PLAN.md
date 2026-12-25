@@ -219,7 +219,8 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 7+ ✅ | **Fonts to choose, a clock** with pause and restart, and cards of a sensible size | Settings; any lesson |
 | 7+ ✅ | **Sounds:** the keys', and the learner's own music behind the pages | The sound icon in the bar |
 | 7b ✅ | **My texts:** paste any text and practise it | Your own texts |
-| 8 | **Progress page, placement test, settings, English interface** | Everything in version 1 |
+| 8a ✅ | **Progress page:** speed and accuracy by day, and every key | The first icon in the bar |
+| 8b | **Placement test, settings, English interface** | Everything in version 1 |
 | 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
 
 **After version 1:** typing games, printed certificates, class reports for a teacher, and

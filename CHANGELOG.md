@@ -46,3 +46,5 @@
   choice of its own, «ماك آبل», beside it and Windows.
 - «نصوصي»: paste any text and practise it, without its marks or with them. A long one is typed in
   sittings, and each goes on from the last.
+- «تقدّمك» shows speed and accuracy day by day, and a keyboard coloured by how each key goes, in
+  accuracy or in speed, with the same numbers in tables.

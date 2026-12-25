@@ -28,6 +28,9 @@ export const useProgressStore = defineStore('progress', {
       const learning = useLearningStore()
       return attemptsOf(learning.data.attempts, learning.learnerId)
     },
+    hasPractised(): boolean {
+      return Object.keys(this.attempts).length > 0
+    },
     current(): LessonPart | null {
       return currentPart(this.parts, this.attempts)
     },

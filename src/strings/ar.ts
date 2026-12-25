@@ -7,6 +7,7 @@ import { learners } from './ar-learners'
 import { panels } from './ar-panels'
 import { path } from './ar-path'
 import { practice, result } from './ar-practice'
+import { progress } from './ar-progress'
 import { sounds } from './ar-sounds'
 import { texts } from './ar-texts'
 
@@ -16,6 +17,7 @@ export const t = {
   panels,
   path,
   practice,
+  progress,
   result,
   sounds,
   texts,

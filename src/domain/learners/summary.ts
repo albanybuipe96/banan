@@ -1,20 +1,28 @@
 /** A learner's practices in a few numbers. */
 import type { Attempt } from '../../../shared/learning'
+import { localDay } from '../dates'
 
 export interface Summary {
   practices: number
-  /** Words a minute, in words or texts: letters alone are not a fair measure of speed. */
+  /** Words a minute, in words or texts. */
   bestSpeed: number
-  /** Null before the first practice. */
-  lastAccuracy: number | null
+  /** The mean; 0 before the first practice. */
+  accuracy: number
 }
 
-export function summaryOf(all: readonly Attempt[], learnerId: string | null): Summary {
-  const own = all.filter((attempt) => attempt.learnerId === learnerId)
-  const inWords = own.filter(({ part }) => !part.endsWith('-keys') && !part.endsWith('-review'))
+/** Letters alone are not a fair measure of speed. */
+export const isInWords = ({ part }: Attempt): boolean =>
+  !part.endsWith('-keys') && !part.endsWith('-review')
+
+/** @param since a day, as 2026-12-24; an empty text for all of them. */
+export function summaryOf(all: readonly Attempt[], learnerId: string | null, since = ''): Summary {
+  const own = all.filter(
+    (attempt) => attempt.learnerId === learnerId && localDay(new Date(attempt.at)) >= since,
+  )
+  const sum = own.reduce((total, { accuracy }) => total + accuracy, 0)
   return {
     practices: own.length,
-    bestSpeed: Math.max(0, ...inWords.map((attempt) => attempt.speed)),
-    lastAccuracy: own.at(-1)?.accuracy ?? null,
+    bestSpeed: Math.max(0, ...own.filter(isInWords).map(({ speed }) => speed)),
+    accuracy: own.length ? sum / own.length : 0,
   }
 }

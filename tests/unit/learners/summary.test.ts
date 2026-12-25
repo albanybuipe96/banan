@@ -10,6 +10,11 @@ it("sums up one learner's practices, with speed from words only", () => {
     { ...attempt, part: '2-words', speed: 18, accuracy: 0.8 },
     { ...attempt, learnerId: 'b', part: '2-words', speed: 60, accuracy: 0.5 },
   ]
-  expect(summaryOf(all, 'a')).toEqual({ practices: 3, bestSpeed: 25, lastAccuracy: 0.8 })
-  expect(summaryOf(all, 'c')).toEqual({ practices: 0, bestSpeed: 0, lastAccuracy: null })
+  expect(summaryOf(all, 'a')).toEqual({
+    practices: 3,
+    bestSpeed: 25,
+    accuracy: expect.closeTo((0.97 + 0.97 + 0.8) / 3),
+  })
+  expect(summaryOf(all, 'a', '2026-12-25').practices).toBe(0)
+  expect(summaryOf(all, 'c')).toEqual({ practices: 0, bestSpeed: 0, accuracy: 0 })
 })

@@ -95,22 +95,6 @@
   gap: 12px;
 }
 
-.panel-facts {
-  margin: 18px 0 0;
-}
-.panel-facts div {
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--glass-line);
-}
-.panel-facts dt {
-  color: var(--ink-muted);
-}
-.panel-facts dd {
-  margin: 0;
-  font-weight: 600;
-}
 .side-panel progress {
   margin-bottom: 8px;
 }

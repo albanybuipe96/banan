@@ -40,6 +40,7 @@ watch(
   <dialog
     ref="dialog"
     class="side-panel"
+    :class="{ wide: panel.open === 'progress' }"
     aria-labelledby="side-panel-title"
     @close="panel.close()"
     @click.self="panel.close()"

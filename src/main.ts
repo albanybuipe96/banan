@@ -13,6 +13,7 @@ import './styles/learners.css'
 import './styles/path.css'
 import './styles/practice.css'
 import './styles/keyboard.css'
+import './styles/progress.css'
 import './styles/hands.css'
 
 import { createApp } from 'vue'
