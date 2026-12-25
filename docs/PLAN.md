@@ -124,11 +124,12 @@ So the letters come in one order for everybody, with the fingering of the learne
 
 Everything ships inside the app, and every text carries its source.
 
-- **Sentences:** ḥikam, proverbs, short aḥādīth with their takhrīj, sentences from classical books.
-- **Paragraphs and essays:** passages from the classical adab and ʿilm books, and essays by the
-  maintainer, who chooses or approves every one.
+- **Sentences:** short aḥādīth (typed without their takhrīj), ḥikam and proverbs, sayings of the
+  Salaf, everyday modern sentences.
+- **Paragraphs and essays:** passages from the classical adab and ʿilm books, sīrah and
+  biographies. The maintainer approves every one.
 - **My texts:** the learner or teacher pastes any text and practises it.
-- **The Qur'an, with care:**
+- **The Qur'an, after version 1, with care:**
   - only whole āyāt with their references, never in drills, never cut up or shuffled
   - the āyah on screen is always the correct text; a wrong key is refused, not shown
   - it needs a standard-spelling text. The ʿUthmānī text in Curriculum Designer has signs that
@@ -207,7 +208,7 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
 
 **After version 1:** typing games, printed certificates, class reports for a teacher, sound, and
-the Qur'an texts if their source isn't settled in time for piece 7.
+the Qur'an.
 
 ## 8. Decisions
 
@@ -219,4 +220,11 @@ Settled by the maintainer (24 December 2026):
 4. The look in the mockup stands, **but the keyboard on the screen will be redrawn later to look
    more natural and real.** It is kept as a separate part (`components/keyboard/`) for that reason.
 
-Still open: which books and essays to use in stages 5 and 6 (needed for piece 7).
+Settled by the maintainer (25 December 2026), for piece 7:
+
+5. **Sentences:** short aḥādīth, ḥikam and proverbs, sayings of the Salaf, and everyday modern
+   sentences. The aḥādīth are typed without their takhrīj.
+6. **Paragraphs and essays:** from the classical adab books, the books of ʿilm and its etiquette,
+   and sīrah and biographies.
+7. **The Qur'an** comes after version 1, not in piece 7.
+8. **The keyboard** is redrawn after the sentences and essays, before piece 8.
