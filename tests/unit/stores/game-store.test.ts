@@ -142,6 +142,12 @@ describe('the games', () => {
     expect(usePracticeStore().part).toEqual({ lesson: 3, kind: 'keys' })
   })
 
+  it('show the vowels as learned in the reward of their lesson', async () => {
+    await startAt(26)
+    useGameStore().startReward({ lesson: 24, kind: 'words' }, 1)
+    expect(useGameStore().learned).toContain('\u064e')
+  })
+
   it('from the panel have every key learned, and begin again when they end', async () => {
     await startAt(16)
     const game = useGameStore()

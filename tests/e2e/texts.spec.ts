@@ -14,7 +14,7 @@ test('after the signs come sentences, typed with their source in sight', async (
   await openAsLearner(page, before(27))
   // the path opens on the page where the learner is
   await expect(page.locator('.chapter h2').first()).toHaveText('الـجمل')
-  await page.locator('.next-step .primary').click()
+  await page.locator('.next-step section:has(.next-name) button').click()
   await expect(page.locator('.practice-source')).toContainText('الأدب الصغير')
   await typeToTheEnd(page)
   await expect(page.locator('h1')).toHaveText('أحسنتَ! مرّة أخرى وتُتقنه')
@@ -42,7 +42,7 @@ test('an essay left in the middle goes on from there', async ({ page }) => {
   const typed = await page.locator('.run-typed').textContent()
   await page.keyboard.press('Escape')
   await expect(page.locator('.lesson-part.current')).toContainText('أكمِل')
-  await page.locator('.next-step .primary').click()
+  await page.locator('.next-step section:has(.next-name) button').click()
   await expect(page.locator('.run-typed')).toHaveText(typed!)
 })
 

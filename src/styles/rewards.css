@@ -13,3 +13,9 @@
 .game-over .enter-hint {
   color: rgb(255 250 240 / 88%);
 }
+/* the keys that need care can wait for the game where there is no room for both */
+@media (max-height: 760px) {
+  .next-step:has(.path-reward) .review {
+    display: none;
+  }
+}

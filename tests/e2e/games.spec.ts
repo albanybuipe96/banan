@@ -72,11 +72,19 @@ test('a finished lesson brings a game of its keys, and the game leads to the nex
 test('the path has room for a reward in a small window', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 670 })
   await openAsLearner(page, before(6), 'mac', ['ل', 'ن'])
-  await expect(page.locator('.path-reward')).toBeVisible()
-  const isCut = await page
-    .locator('.next-step')
-    .evaluate((column) => column.scrollHeight > column.clientHeight)
-  expect(isCut).toBe(false)
+  for (const language of ['ar', 'en']) {
+    await page.evaluate((language) => {
+      const saved = JSON.parse(localStorage.getItem('banan-v1')!)
+      saved.learners[0].choices.language = language
+      localStorage.setItem('banan-v1', JSON.stringify(saved))
+    }, language)
+    await page.reload()
+    await expect(page.locator('.path-reward')).toBeVisible()
+    const isCut = await page
+      .locator('.next-step')
+      .evaluate((column) => column.scrollHeight > column.clientHeight)
+    expect(isCut, language).toBe(false)
+  }
 })
 
 test('rain: a word is typed as it falls', async ({ page }) => {
