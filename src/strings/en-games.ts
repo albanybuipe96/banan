@@ -31,9 +31,9 @@ export const games = {
   best: (id: GameId): string => (id === 'journey' ? 'Furthest city' : 'Best'),
   lives: (left: number) => `${left} of three lives left`,
   wordsFrom:
-    'The words are from the lessons you have reached and from your own texts, with more of the letters you often miss.',
+    'The words are from the lessons you have reached and from your own texts, with more of the letters you often miss. Every line of the journey is from al-Ḥarīrī’s maqāmāt.',
   tooFewWords:
-    'The games open when you have learned the keys of lesson 3: then there are words enough to play with.',
+    'The other games open when you have learned the keys of lesson 3: then there are words enough to play with.',
 
   chainBegins: 'Type the word to begin the chain',
   memory: {

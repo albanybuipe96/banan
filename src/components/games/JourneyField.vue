@@ -31,8 +31,8 @@ const stop = computed(() => {
 const go = () => (store.isOver ? store.start('journey') : store.setOff())
 
 const said = computed(() => {
-  const { city, saying } = props.game
-  return saying === null ? null : linesOf(city + 1)[saying]!
+  const { city, lines } = props.game
+  return linesOf(city + 1)[lines]
 })
 </script>
 

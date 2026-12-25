@@ -1,6 +1,7 @@
 /**
- * The journey: a road from city to city, as in al-Ḥarīrī's maqāmāt. Every line typed is a part of the
- * way, from the maqāmah of the city ahead, and is to be typed while the water lasts. It goes on from the last city reached, today or another day.
+ * The journey: a road from city to city, along al-Ḥarīrī's maqāmāt. Every line typed is a part of the way,
+ * always from the maqāmah of the city ahead, and is to be typed while the water lasts. It goes on from the
+ * last city reached, today or another day.
  */
 import { LAST_CITY } from './cities'
 import { harder, isNext, isOver, LIVES, newGame, type GameBase, type GameRules } from './game'
@@ -10,11 +11,9 @@ export interface Journey extends GameBase {
   phase: 'resting' | 'road'
   /** The last city reached: its place in `CITIES`. It is the score too. */
   city: number
-  /** Lines typed since that city. */
+  /** Lines typed since that city: the place, too, of the one being typed. */
   lines: number
   line: string
-  /** Its place among the lines of the maqāmah; null where other words stand in for it. */
-  saying: number | null
   typed: number
   /** How long the water lasts, and what is left of it, in milliseconds. It runs from the first key on. */
   time: number
@@ -23,12 +22,10 @@ export interface Journey extends GameBase {
 }
 
 export const LINES_TO_A_CITY = 6
-const FIRST_WORDS = 4
-const MOST_WORDS = 7
-/** A longer line every so many cities. */
-const CITIES_A_LENGTH = 3
 /** Time to read the line, counted as characters. */
 const TO_READ = 6
+/** A letter not learned yet has to be found on the keyboard first, which takes as long as so many more. */
+const TO_FIND = 2
 /** Each slip spills this much of the water. */
 const SPILT = 0.05
 
@@ -38,11 +35,10 @@ export const wayGone = ({ phase, lines, typed, line }: Journey): number =>
 
 function withLine(journey: Journey): Journey {
   const { setup, city, lines } = journey
-  const said = setup.road?.(city)[lines]
-  const words = FIRST_WORDS + Math.floor(city / CITIES_A_LENGTH)
-  const line = said?.typed ?? setup.line(Math.min(words, MOST_WORDS))
-  const time = ((line.length + TO_READ) / harder(setup.pace, 0.55, 1.06, city)) * 1000
-  return { ...journey, line, saying: said?.index ?? null, typed: 0, time, left: time }
+  const { typed: line, unknown } = setup.road!(city)[lines]!
+  const characters = line.length + TO_READ + unknown * TO_FIND
+  const time = (characters / harder(setup.pace, 0.55, 1.06, city)) * 1000
+  return { ...journey, line, typed: 0, time, left: time }
 }
 
 /** Leaves the city for the next. */
@@ -56,7 +52,7 @@ function arrived(journey: Journey): Journey {
   const city = journey.city + 1
   return {
     ...journey,
-    ...{ phase: 'resting', city, score: city, lines: 0, line: '', saying: null, typed: 0 },
+    ...{ phase: 'resting', city, score: city, lines: 0, line: '', typed: 0 },
     lives: Math.min(journey.lives + 1, LIVES),
     isDone: city === LAST_CITY,
   }
@@ -88,7 +84,7 @@ export const JOURNEY: GameRules<Journey> = {
     const city = setup.from ?? 0
     return {
       ...newGame(setup),
-      ...{ phase: 'resting', city, score: city, lines: 0, line: '', saying: null, typed: 0 },
+      ...{ phase: 'resting', city, score: city, lines: 0, line: '', typed: 0 },
       ...{ time: 0, left: 0, hasBegun: false },
     }
   },

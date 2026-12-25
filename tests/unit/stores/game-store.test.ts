@@ -34,9 +34,9 @@ const lose = () => {
 describe('the games', () => {
   it('wait for enough words, and use only the letters learned', async () => {
     const game = useGameStore()
-    expect(game.canPlay).toBe(false)
+    expect([game.canPlay('chain'), game.canPlay('journey')]).toEqual([false, true])
     await startAt(4)
-    expect(game.canPlay).toBe(true)
+    expect(game.canPlay('chain')).toBe(true)
     game.start('chain', 1)
     const letters = new Set(game.game!.setup.words.join(''))
     expect([...letters].filter((one) => !'بتالين'.includes(one))).toEqual([])
@@ -79,8 +79,6 @@ describe('the games', () => {
     game.start('journey', 1)
     expect([game.isResting, game.stage]).toEqual([true, 'resting 0 0'])
     game.setOff()
-    // lesson 16 lacks some of the letters of the maqāmah, so words of the lessons stand in
-    expect((game.game as Journey).saying).toBeNull()
     typeOn(5)
     expect([game.isResting, game.stage]).toEqual([false, 'road 0 5'])
     expect(useLearningStore().data.scores).toEqual([])
@@ -102,13 +100,21 @@ describe('the games', () => {
     expect(calls.filter((call) => call === 'score')).toHaveLength(1)
   })
 
-  it('take the journey along the maqāmāt when every letter is learned', async () => {
-    await startAt(26)
+  it('take the journey along the maqāmāt from the first day, showing the keys not learned', async () => {
     const game = useGameStore()
     game.start('journey', 1)
+    expect(game.guide).toBeNull()
     game.setOff()
-    expect(game.game).toMatchObject({ saying: 0 })
     expect((game.game as Journey).line).toBe('اقتعدت غارب الاغتراب وأنأتني المتربة عن الأتراب')
+    const time = (game.game as Journey).time
+    expect(game.guide).toMatchObject({ code: 'KeyH' })
+    await startAt(26)
+    expect(game.guide).toBeNull()
+    game.start('journey', 1)
+    game.setOff()
+    expect((game.game as Journey).time).toBeLessThan(time)
+    game.start('chain', 1)
+    expect(game.guide).toBeNull()
   })
 
   it('stand still while paused, for the keys too', async () => {

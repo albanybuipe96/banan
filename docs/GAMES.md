@@ -35,8 +35,9 @@ Built around the maqāmāt of al-Ḥarīrī (the maintainer's idea), whose place
   Ḥulwān, Dimyāṭ, al-Kūfah and al-Marāghah. **More are added at the end**, as the book goes on (next:
   البرقعيدية، المعرية، الإسكندرية). Never change their order: a saved score is a place in it.
 - **A road** is six lines of the maqāmah of the city ahead (`content/maqamat.ts`), typed bare, with
-  their vowels underneath and one word explained; in the city, all six words are gathered. A learner who
-  doesn't know every letter in them yet types words of the lessons instead (`road-lines.ts`).
+  their vowels underneath and one word explained; in the city, all six words are gathered. **Always
+  the maqāmāt, for every learner**: the journey is open from the first day. Where a letter isn't learned
+  yet its key is lit (`guide` in `game-store.ts`), and the line has more water.
 - **The water** is for one line and runs from the first key on, a little less in each city. A slip
   spills some. Without water a life is lost, but not the place in the line; a city gives a life back.
 - **A city** is kept as a score the moment it is reached (`game-store.ts`), so nothing is lost by
@@ -55,7 +56,7 @@ look in `city-plans.ts` and its land in `road-lands.ts`; TypeScript and the test
 - none comes again until all have come;
 - they begin short, and more of them have the letters often missed.
 
-The lines of الـحفظ, السباق and الرحلة are stretches of the learner's texts and of the app's, each once; before
+The lines of الـحفظ and السباق are stretches of the learner's texts and of the app's, each once; before
 enough letters are known, words in a row.
 
 Typing in a game isn't recorded for the weak keys or the progress: haste would make them look worse

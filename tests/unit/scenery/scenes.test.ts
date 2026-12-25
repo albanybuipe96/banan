@@ -17,6 +17,7 @@ const setup: GameSetup = {
   line: () => 'باب تين',
   pace: 2,
   random: seededRandom(5),
+  road: () => [{ typed: 'باب تين', unknown: 0 }],
 }
 const SIZE = { width: 300, height: 200 }
 

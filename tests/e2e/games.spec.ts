@@ -127,6 +127,20 @@ test('the journey: along a maqāmah to its city, and on another day from there',
   await expect(page.locator('.game-line')).toBeVisible()
 })
 
+test('the journey is along the maqāmāt for a beginner too, who is shown the new keys', async ({
+  page,
+}) => {
+  await openAsLearner(page, ['1-keys'])
+  await play(page, NAMES[4]!)
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.journey-vowels')).toContainText('غارِبَ الاغتِرابِ')
+  // ا isn't learned yet, so its key is lit; ت is, so it isn't
+  await expect(page.locator('.key.next')).toHaveAttribute('data-code', 'KeyH')
+  await type(page, 'اق')
+  await expect(page.locator('.game-line .run-typed')).toHaveText('اق')
+  await expect(page.locator('.key.next')).toHaveCount(0)
+})
+
 test('every game fits its window', async ({ page }) => {
   await openAsLearner(page, before(16))
   for (const size of [
