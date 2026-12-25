@@ -123,6 +123,7 @@ test("the learner's own music plays behind every page, and stays after a restart
   await page.getByRole('switch', { name: 'تشغيل الـخلفية' }).click()
   expect((await playing(page)).isPlaying).toBe(false)
   await page.getByRole('button', { name: 'إزالة one two' }).click()
+  await expect(tracks).toHaveCount(1)
   await page.reload()
   await openSounds(page)
   await expect(tracks).toHaveCount(1)

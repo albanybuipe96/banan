@@ -68,10 +68,11 @@ export const useMusicStore = defineStore('music', {
     },
 
     async remove(id: string) {
+      // first the file: once it has left the list, it is gone for good
+      await storage?.remove(id).catch(() => {})
       if (this.current?.id === id) this.next()
       this.tracks = this.tracks.filter((track) => track.id !== id)
       if (!this.tracks.length) this.currentId = null
-      await storage?.remove(id).catch(() => {})
     },
 
     play(id: string) {
