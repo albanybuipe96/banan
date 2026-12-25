@@ -81,3 +81,22 @@ export async function openPart(page: Page, lesson: number, part: number): Promis
     .nth(part)
     .click()
 }
+
+/**
+ * What doesn't fit on the practice page. It never scrolls, so what is too much would be cut off:
+ * everything must be inside the window, one thing under another.
+ */
+export const practiceOverflow = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const { scrollHeight, clientHeight, scrollWidth, clientWidth } = document.documentElement
+    const problems = scrollHeight > clientHeight || scrollWidth > clientWidth ? ['scrolls'] : []
+    const parts = ['.stage-ribbon', '.glass-pane', '.practice-stats', '.finger-tip', '.keyboard']
+    let above = 0
+    for (const part of parts) {
+      const { top, bottom } = document.querySelector(part)!.getBoundingClientRect()
+      if (top < above - 1) problems.push(`${part} runs into what is above it`)
+      above = bottom
+    }
+    if (above > clientHeight) problems.push('.keyboard is cut off')
+    return problems
+  })

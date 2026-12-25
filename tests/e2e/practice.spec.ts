@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openAsLearner, openPart, pressNext, typeToTheEnd } from './support'
+import { openAsLearner, openPart, practiceOverflow, pressNext, typeToTheEnd } from './support'
 
 test.beforeEach(async ({ page }) => {
   await openAsLearner(page)
@@ -120,4 +120,50 @@ test('what is written on the keys stays on them, on both keyboards', async ({ pa
       expect(outside, `${layout} ${size.width}`).toEqual([])
     }
   }
+})
+
+test('the keyboard lies at the bottom of the window, however tall it is', async ({ page }) => {
+  await openPart(page, 1, 0)
+  for (const height of [700, 1000, 1700]) {
+    await page.setViewportSize({ width: 1440, height })
+    const below = await page.locator('.keyboard').evaluate((keyboard) => {
+      const { bottom, width } = keyboard.getBoundingClientRect()
+      // in keys, of which there are fifteen in a row
+      return (innerHeight - bottom) / (width / 15)
+    })
+    expect(below, `${height}`).toBeGreaterThan(0.2)
+    expect(below, `${height}`).toBeLessThan(1)
+    expect(await practiceOverflow(page), `${height}`).toEqual([])
+  }
+})
+
+test('the text is on a lens of glass that keeps to its size', async ({ page }) => {
+  await openPart(page, 1, 0)
+  const fits = () =>
+    page.evaluate(() => {
+      const pane = document.querySelector<HTMLElement>('.glass-pane')!
+      const filter = pane.querySelector('filter')!
+      const glass = getComputedStyle(pane.querySelector('.glass-body')!).backdropFilter
+      return (
+        glass.includes(filter.id) &&
+        Number(filter.getAttribute('width')) === pane.offsetWidth &&
+        Number(filter.getAttribute('height')) === pane.offsetHeight
+      )
+    })
+  await expect.poll(fits).toBe(true)
+  await page.setViewportSize({ width: 1050, height: 700 })
+  await expect.poll(fits).toBe(true)
+})
+
+test.describe('in a browser that cannot bend what is behind', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (Macintosh) AppleWebKit/605 Version/18.0 Safari/605' })
+  test('the glass is frosted', async ({ page }) => {
+    await openPart(page, 1, 0)
+    await expect(page.locator('.glass-pane')).toBeVisible()
+    await expect(page.locator('.glass-lens')).toHaveCount(0)
+    const glass = await page
+      .locator('.glass-body')
+      .evaluate((body) => getComputedStyle(body).backdropFilter)
+    expect(glass).toContain('blur')
+  })
 })

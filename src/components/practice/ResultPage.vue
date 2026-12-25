@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // The end of a practice: how it went, what to watch, and what to do now.
 import { computed } from 'vue'
+import GlassPane from '@/components/glass/GlassPane.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
 import { shownAlone } from '@/domain/arabic-marks'
 import type { LessonPart } from '@/domain/path/lessons'
@@ -59,7 +60,7 @@ useTypingKeys((press) => {
 
 <template>
   <main class="result-page">
-    <section class="glass-page">
+    <GlassPane>
       <h1>{{ title }}</h1>
       <p class="result-advice">{{ advice }}</p>
       <dl class="practice-stats">
@@ -88,6 +89,6 @@ useTypingKeys((press) => {
         </button>
       </div>
       <p class="enter-hint">{{ t.result.enterHint }}</p>
-    </section>
+    </GlassPane>
   </main>
 </template>
