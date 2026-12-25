@@ -73,4 +73,5 @@ isnaadinstitute.org).
 | Learners and saving: SQLite, the browser, safety copies | `docs/SAVING.md` |
 | The keys' sounds, and the learner's music | `docs/SOUNDS.md` |
 | The games: their rules, how hard, their words | `docs/GAMES.md` |
+| The certificates: when one comes, printing, the logo | `docs/CERTIFICATES.md` |
 | The look, the bar and the side panel | `docs/INTERFACE.md` |

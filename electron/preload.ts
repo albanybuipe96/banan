@@ -15,6 +15,7 @@ const bridge: DesktopBridge = {
   saveText: (text) => ipcRenderer.invoke(CHANNELS.saveText, text),
   removeText: (id) => ipcRenderer.invoke(CHANNELS.removeText, id),
   saveScore: (score) => ipcRenderer.invoke(CHANNELS.saveScore, score),
+  savePdf: (name) => ipcRenderer.invoke(CHANNELS.savePdf, name),
 }
 
 contextBridge.exposeInMainWorld(BRIDGE_NAME, bridge)

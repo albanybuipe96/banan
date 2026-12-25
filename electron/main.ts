@@ -9,6 +9,7 @@ import { readLearning } from './library/learning'
 import { openDatabaseFile, type DatabaseFile } from './library/database-file'
 import { createMainWindow } from './main-window'
 import { buildMenuTemplate } from './menu'
+import { handlePdfRequests } from './pdf-ipc'
 import { APP_NAME, mainStrings, speak } from './strings'
 
 let databaseFile: DatabaseFile | null = null
@@ -66,6 +67,7 @@ async function start(): Promise<void> {
   }
   const isMac = process.platform === 'darwin'
   Menu.setApplicationMenu(Menu.buildFromTemplate(buildMenuTemplate({ about: showAbout }, isMac)))
+  handlePdfRequests(ipcMain)
   createMainWindow()
   // macOS: clicking the Dock icon with no window open opens a new one
   app.on('activate', () => {

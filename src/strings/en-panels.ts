@@ -13,10 +13,6 @@ export const panels = {
     settings: 'Settings',
     account: 'Learner',
   },
-  inPreparation: 'Being prepared',
-  coming: {
-    certificates: 'A certificate printed with your name for every stage you complete.',
-  },
 
   keyboardLooks: { hands: 'Show the hands', latin: 'Latin letters on the keys' },
   handsFaintness: 'How see-through the hands are',

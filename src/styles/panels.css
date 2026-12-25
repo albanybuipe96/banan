@@ -69,33 +69,6 @@
   background: color-mix(in srgb, var(--shade) 16%, transparent);
 }
 
-.coming-tag {
-  width: fit-content;
-  margin: 26px 0 8px;
-  padding: 1px 14px;
-  background: var(--gold-wash);
-  border-radius: 99px;
-  font-size: 0.92rem;
-  color: var(--gold-text);
-}
-.coming-tag:first-child {
-  margin-top: 0;
-}
-.coming-settings {
-  display: grid;
-  gap: 12px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--ink-muted);
-}
-.coming-settings li,
-.panel-actions button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .side-panel progress {
   margin-bottom: 8px;
 }

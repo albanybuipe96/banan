@@ -54,3 +54,10 @@
   font-weight: 600;
   src: url('../assets/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
 }
+/* ā, ṣ and the like, for names in Latin letters on a certificate */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-weight: 600;
+  src: url('../assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BF, U+1E00-1EFF;
+}

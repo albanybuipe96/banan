@@ -2,6 +2,7 @@
 // The window: the backdrop, the bar, and the page that fits what is going on.
 import AppBackdrop from '@/components/common/AppBackdrop.vue'
 import AppHeader from '@/components/common/AppHeader.vue'
+import CertificatePage from '@/components/certificates/CertificatePage.vue'
 import GamePage from '@/components/games/GamePage.vue'
 import LearnersPage from '@/components/learners/LearnersPage.vue'
 import SidePanel from '@/components/panels/SidePanel.vue'
@@ -12,11 +13,13 @@ import ResultPage from '@/components/practice/ResultPage.vue'
 import { useFonts } from '@/composables/use-fonts'
 import { useLook } from '@/composables/use-look'
 import { useMusic } from '@/composables/use-music'
+import { useCertificatesStore } from '@/stores/certificates-store'
 import { useGameStore } from '@/stores/game-store'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { t } from '@/strings'
 
+const certificates = useCertificatesStore()
 const learning = useLearningStore()
 const game = useGameStore()
 const practice = usePracticeStore()
@@ -30,6 +33,7 @@ useMusic()
   <AppHeader />
   <p v-if="learning.notSaved" class="not-saved" role="alert">{{ t.learners.notSaved }}</p>
   <LearnersPage v-if="!learning.learner" />
+  <CertificatePage v-else-if="certificates.shown" :certificate="certificates.shown" />
   <GamePage v-else-if="game.id" :id="game.id" />
   <PathPage v-else-if="!practice.part" />
   <PlacementResult

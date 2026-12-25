@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // The end of a practice: how it went, what to watch, and what to do now.
 import { computed } from 'vue'
+import AppIcon from '@/components/common/AppIcon.vue'
 import GlassPane from '@/components/glass/GlassPane.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
 import { shownAlone } from '@/domain/arabic-marks'
@@ -9,6 +10,7 @@ import { isPass } from '@/domain/path/mastery'
 import type { TypingResult } from '@/domain/typing/results'
 import { clockFace } from '@/domain/typing/stopwatch'
 import { rewardGame } from '@/domain/games/reward'
+import { useCertificatesStore } from '@/stores/certificates-store'
 import { useGameStore } from '@/stores/game-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
@@ -34,6 +36,7 @@ const nextPart = computed(() => {
 })
 
 const game = useGameStore()
+const certificates = useCertificatesStore()
 /** Set when this practice finished a lesson: a game comes before the next one. */
 const reward = computed(() => game.rewardWaiting)
 
@@ -87,6 +90,13 @@ useTypingKeys((press) => {
     <GlassPane>
       <h1>{{ title }}</h1>
       <p class="result-advice">{{ advice }}</p>
+      <p v-if="certificates.justEarned" class="result-certificate">
+        {{ t.certificates.earned(certificates.justEarned.stage) }}
+        <button type="button" @click="certificates.show(certificates.justEarned.stage)">
+          <AppIcon name="certificates" :size="20" />
+          {{ t.certificates.show }}
+        </button>
+      </p>
       <dl class="practice-stats">
         <div>
           <dt>{{ t.practice.accuracy }}</dt>

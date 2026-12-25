@@ -162,8 +162,7 @@ own, stand still behind the page like a window, and panels of frosted glass move
 | Less transparency | When the computer asks for it, the glass becomes plain paper |
 
 **The icons in the bar:** progress, my texts, games, certificates; help, settings; and the learner.
-Help, the learner, the keyboard's setting and a short summary of progress work now. The rest says
-what it will do and that it is being prepared (`components/panels/ComingPanel.vue`).
+All of them are built.
 
 One technical risk was tested for this plan: Arabic letters join, and colouring them one at a time
 could have broken the joins. In Chromium, with Amiri, words coloured letter by letter kept the same
@@ -223,12 +222,13 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 8b ✅ | **Placement test** | On a new learner's path, or in the account |
 | 8+ ✅ | **Four games** | The third icon in the bar |
 | 8+ ✅ | **The journey** | A fifth game, along al-Ḥarīrī's maqāmāt: five cities so far, more in the book's order |
+| 8+ ✅ | **Certificates** | One for each stage, from معهد الإسناد, to save or print |
 | 8+ ✅ | **Rewards** | A game of the lesson's keys after every finished lesson |
 | 8+ ✅ | **A living background, themes, size of text, marks of mastery** | Settings |
 | 8c ✅ | **English interface** | Everything in version 1 |
 | 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
 
-**After version 1:** printed certificates, class reports for a teacher, and
+**After version 1:** class reports for a teacher, and
 the Qur'an.
 
 ## 8. Decisions

@@ -69,8 +69,8 @@ nothing to a screen reader, so its button needs a name.
 `stores/panel-store.ts` knows which panel is open; `components/panels/SidePanel.vue` shows it in a
 `<dialog>`. While it is open the practice hears no keys (`use-typing-keys.ts`).
 
-To build one of the parts still to come: write its component in `components/panels/`, and put it in
-the place of `ComingPanel` in `SidePanel.vue`.
+To add a panel: write its component in `components/panels/`, and name it in `SidePanel.vue`,
+`panel-store.ts` and `AppHeader.vue`.
 
 **Progress** (`components/progress/`, rules in `domain/progress/`) is the wide panel. It has the mean
 speed and accuracy of each day, and the learner's keyboard with every key coloured by how it goes.

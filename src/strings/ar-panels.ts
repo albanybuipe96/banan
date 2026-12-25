@@ -14,10 +14,6 @@ export const panels = {
     settings: 'الإعدادات',
     account: 'الـمتعلّم',
   },
-  inPreparation: 'قيد الإعداد',
-  coming: {
-    certificates: 'شهادة تُطبع باسمك كلما أتممتَ مرحلة.',
-  },
 
   keyboardLooks: {
     hands: 'إظهار اليدين',

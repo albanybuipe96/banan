@@ -16,7 +16,10 @@ export const CHANNELS = {
   saveText: 'learning:save-text',
   removeText: 'learning:remove-text',
   saveScore: 'learning:save-score',
+  savePdf: 'page:save-pdf',
 } as const
+
+export type SaveOutcome = 'saved' | 'cancelled' | 'failed'
 
 /** Each save says whether it worked. */
 export interface DesktopBridge {
@@ -34,6 +37,8 @@ export interface DesktopBridge {
   saveText(text: OwnText): Promise<boolean>
   removeText(id: string): Promise<boolean>
   saveScore(score: GameScore): Promise<boolean>
+  /** The page as it prints, in a PDF with this name, where the learner chooses. */
+  savePdf(name: string): Promise<SaveOutcome>
 }
 
 /** The bridge's name on the page's `window`. */
