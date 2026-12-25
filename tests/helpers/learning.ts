@@ -9,6 +9,7 @@ export const learner = (id: string, name = id, layout: Learner['layout'] = 'mac'
   keyboard: { hands: true, faintness: 0, latin: true },
   fonts: { texts: 'amiri', interface: 'own' },
   sounds: { keys: 'soft', keysVolume: 70, music: true, musicVolume: 50 },
+  startsAt: 1,
   createdAt: `2026-12-24T10:00:0${id.length}.000Z`,
 })
 

@@ -28,23 +28,25 @@ export const useProgressStore = defineStore('progress', {
       const learning = useLearningStore()
       return attemptsOf(learning.data.attempts, learning.learnerId)
     },
+    startsAt: (): number => useLearningStore().learner?.startsAt ?? 1,
     hasPractised(): boolean {
       return Object.keys(this.attempts).length > 0
     },
     current(): LessonPart | null {
-      return currentPart(this.parts, this.attempts)
+      return currentPart(this.parts, this.attempts, this.startsAt)
     },
     isMastered(): (part: LessonPart) => boolean {
-      return (part) => isMastered(part, this.attempts)
+      return (part) => isMastered(part, this.attempts, this.startsAt)
     },
     isOpen(): (part: LessonPart) => boolean {
       // the branch waits for every key of the main path
-      const isBranchOpen = currentPart(KEY_PARTS, this.attempts) === null
+      const isBranchOpen = currentPart(KEY_PARTS, this.attempts, this.startsAt) === null
       return (part) =>
-        (!isOptional(part) || isBranchOpen) && isOpen(part, pathOf(part), this.attempts)
+        (!isOptional(part) || isBranchOpen) &&
+        isOpen(part, pathOf(part), this.attempts, this.startsAt)
     },
     passes(): (part: LessonPart) => number {
-      return (part) => passesOf(part, this.attempts)
+      return (part) => passesOf(part, this.attempts, this.startsAt)
     },
     /** The letters to take care of, worst first; none when all goes well. */
     weakKeys(): string[] {
@@ -68,12 +70,21 @@ export const useProgressStore = defineStore('progress', {
     /** How many parts a learner has mastered, for the list of learners. */
     masteredBy(): (learnerId: string) => number {
       return (learnerId) => {
-        const attempts = attemptsOf(useLearningStore().data.attempts, learnerId)
-        return this.parts.filter((part) => isMastered(part, attempts)).length
+        const { data, learners } = useLearningStore()
+        const attempts = attemptsOf(data.attempts, learnerId)
+        const startsAt = learners.find(({ id }) => id === learnerId)?.startsAt
+        return this.parts.filter((part) => isMastered(part, attempts, startsAt)).length
       }
     },
   },
   actions: {
+    /** Takes the place the test found. A place once reached is never lost by a worse day. */
+    async startFrom(lesson: number) {
+      const { learner, changeLearner } = useLearningStore()
+      if (learner && lesson > learner.startsAt)
+        await changeLearner(learner.id, { startsAt: lesson })
+    },
+
     async record(
       part: LessonPart,
       result: TypingResult,

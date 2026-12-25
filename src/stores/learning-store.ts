@@ -84,6 +84,7 @@ export const useLearningStore = defineStore('learning', {
         keyboard: { ...DEFAULT_KEYBOARD_LOOK },
         fonts: { ...DEFAULT_FONTS },
         sounds: { ...DEFAULT_SOUNDS },
+        startsAt: 1,
         createdAt: now.toISOString(),
       }
       this.data = withLearner(this.data, learner)

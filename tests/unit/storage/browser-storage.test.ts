@@ -84,6 +84,17 @@ describe('the browser storage', () => {
     expect(saved.learners.map((one) => one.layout)).toEqual(['mac', 'mac-apple', 'windows'])
   })
 
+  it('starts from the first lesson where no other makes sense', async () => {
+    const { startsAt, ...before } = learner('l0')
+    const others = [16, 900, 0, 'ten', 2.5].map((at, i) => ({
+      ...learner(`l${i + 1}`),
+      startsAt: at,
+    }))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners: [before, ...others] }))
+    const { learners } = await new BrowserStorage().load()
+    expect(learners.map((one) => one.startsAt)).toEqual([startsAt, 16, 35, 1, 1, 1])
+  })
+
   it('gives the usual sounds where none, or an unknown one, was saved', async () => {
     const { sounds, ...before } = learner('a')
     const strange = { keys: 'bang', keysVolume: 900, music: 'yes', musicVolume: -1 }

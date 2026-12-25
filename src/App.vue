@@ -5,6 +5,7 @@ import AppHeader from '@/components/common/AppHeader.vue'
 import LearnersPage from '@/components/learners/LearnersPage.vue'
 import SidePanel from '@/components/panels/SidePanel.vue'
 import PathPage from '@/components/path/PathPage.vue'
+import PlacementResult from '@/components/practice/PlacementResult.vue'
 import PracticePage from '@/components/practice/PracticePage.vue'
 import ResultPage from '@/components/practice/ResultPage.vue'
 import { useFonts } from '@/composables/use-fonts'
@@ -25,6 +26,10 @@ useMusic()
   <p v-if="learning.notSaved" class="not-saved" role="alert">{{ t.learners.notSaved }}</p>
   <LearnersPage v-if="!learning.learner" />
   <PathPage v-else-if="!practice.part" />
+  <PlacementResult
+    v-else-if="practice.result && practice.part.kind === 'placement'"
+    :result="practice.result"
+  />
   <ResultPage v-else-if="practice.result" :part="practice.part" :result="practice.result" />
   <PracticePage v-else :part="practice.part" />
   <SidePanel />

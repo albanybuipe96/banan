@@ -226,3 +226,48 @@ describe('a practice', () => {
     expect(practice.sessions).toHaveLength(1)
   })
 })
+
+describe('the placement test', () => {
+  const type = (press: (practice: ReturnType<typeof usePracticeStore>) => void) => {
+    const practice = usePracticeStore()
+    practice.startPlacement(3)
+    for (let steps = 0; !practice.result && steps < 5000; steps++) press(practice)
+    return practice
+  }
+
+  it('goes on while the steps are passed, and opens what is before the place', async () => {
+    let now = 0
+    const practice = type((it) => it.press(it.nextPress!, (now += 200)))
+    expect([practice.sessions.length, practice.lessonToStart]).toEqual([7, 34])
+    const progress = useProgressStore()
+    await progress.startFrom(34)
+    expect(progress.current).toEqual({ lesson: 34, kind: 'essays' })
+    expect(progress.isOpen({ lesson: 30, kind: 'sentences' })).toBe(true)
+    expect(progress.isOpen({ lesson: 35, kind: 'essays' })).toBe(false)
+    // the tashkīl was not asked about, but its keys are
+    expect(progress.isMastered({ lesson: 24, kind: 'keys' })).toBe(false)
+    expect(progress.isOpen({ lesson: 24, kind: 'keys' })).toBe(true)
+    // a worse day takes nothing back
+    await progress.startFrom(5)
+    expect(progress.startsAt).toBe(34)
+  })
+
+  it('stops at the first step that is not passed', () => {
+    let now = 0
+    const practice = type((it) => it.press(it.nextPress!, (now += 4000)))
+    expect([practice.sessions.length, practice.lessonToStart]).toEqual([1, 1])
+    expect(useProgressStore().masteredCount).toBe(0)
+  })
+
+  it('is ended by the learner, who is placed by what was typed', () => {
+    const practice = usePracticeStore()
+    practice.startPlacement(3)
+    practice.endPlacement(0)
+    expect([practice.part, practice.result]).toEqual([null, null])
+    practice.startPlacement(3)
+    practice.press(practice.nextPress!, 0)
+    practice.endPlacement(300)
+    expect(practice.result).not.toBeNull()
+    expect(practice.lessonToStart).toBeLessThanOrEqual(5)
+  })
+})

@@ -42,4 +42,8 @@ export const MIGRATIONS: string[] = [
     place INTEGER NOT NULL, created_at TEXT NOT NULL);
   CREATE INDEX ix_own_texts_learner ON own_texts(learner_id);
   `,
+  // 6: the lesson the placement test put each learner at
+  `
+  ALTER TABLE learners ADD COLUMN starts_at INTEGER NOT NULL DEFAULT 1;
+  `,
 ]

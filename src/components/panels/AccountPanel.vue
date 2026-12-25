@@ -15,6 +15,11 @@ const practice = usePracticeStore()
 const progress = useProgressStore()
 const editing = ref(false)
 
+function testLevel() {
+  practice.startPlacement()
+  panel.close()
+}
+
 // The learner may leave from here, or be removed in the form: either way the panel and any
 // practice under way go too.
 watch(
@@ -39,6 +44,10 @@ watch(
         <button type="button" @click="editing = true">
           <AppIcon name="edit" :size="20" />
           {{ t.learners.edit }}
+        </button>
+        <button type="button" @click="testLevel">
+          <AppIcon name="certificates" :size="20" />
+          {{ t.placement.title }}
         </button>
         <button type="button" @click="learning.leave()">
           <AppIcon name="switch" :size="20" />

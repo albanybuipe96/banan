@@ -53,6 +53,11 @@ const progress = useProgressStore()
       <p>{{ t.path.allMasteredHint }}</p>
     </section>
 
+    <section v-if="!progress.hasPractised && progress.startsAt === 1" class="placement-offer">
+      <p>{{ t.placement.offer }}</p>
+      <button type="button" @click="practice.startPlacement()">{{ t.placement.start }}</button>
+    </section>
+
     <section class="next-progress">
       <progress :value="progress.masteredCount" :max="progress.parts.length" aria-hidden="true" />
       <p>{{ t.learners.progress(progress.masteredCount, progress.parts.length) }}</p>
