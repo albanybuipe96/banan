@@ -170,6 +170,9 @@
   font-weight: 600;
   color: var(--green);
 }
+.key.next .key-name {
+  color: #fff;
+}
 .key.wrong {
   background: var(--slip-wash);
   box-shadow: 0 0 0 calc(var(--u) * 0.035) var(--slip);

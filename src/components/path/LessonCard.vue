@@ -6,7 +6,14 @@ import { partName } from './part-name'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { arabicDigits } from '@/domain/arabic-digits'
 import { shownAlone } from '@/domain/arabic-marks'
-import { isOptional, newKeysOf, partId, partsOf, type LessonPart } from '@/domain/path/lessons'
+import {
+  isOptional,
+  isText,
+  newKeysOf,
+  partId,
+  partsOf,
+  type LessonPart,
+} from '@/domain/path/lessons'
 import { PASSES_NEEDED } from '@/domain/path/mastery'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
@@ -18,6 +25,7 @@ const practice = usePracticeStore()
 const progress = useProgressStore()
 
 const parts = computed(() => partsOf(props.lesson))
+const isWholeText = computed(() => isText(parts.value[0]!.kind))
 const isLocked = computed(() => !progress.isOpen(parts.value[0]!))
 
 /** What a click on the card starts: the open part not mastered yet, or else the first again. */
@@ -41,7 +49,7 @@ function status(part: LessonPart): string {
 <template>
   <section
     class="lesson-card"
-    :class="{ locked: isLocked }"
+    :class="{ locked: isLocked, 'whole-text': isWholeText }"
     :title="isLocked ? status(parts[0]!) : undefined"
     @click="target && practice.start(target)"
   >
@@ -49,7 +57,8 @@ function status(part: LessonPart): string {
       <AppIcon v-if="isLocked" name="lock" :size="12" />
       {{ arabicDigits(lesson) }}
     </h3>
-    <p class="lesson-keys" :class="{ many: newKeysOf(lesson).length > 2 }">
+    <p v-if="isWholeText" class="lesson-title">{{ t.path.texts[lesson] }}</p>
+    <p v-else class="lesson-keys" :class="{ many: newKeysOf(lesson).length > 2 }">
       <span v-for="key in newKeysOf(lesson)" :key="key">{{ shownAlone(key) }}</span>
     </p>
     <div class="lesson-parts">
@@ -67,7 +76,7 @@ function status(part: LessonPart): string {
         :title="status(part)"
         @click.stop="practice.start(part)"
       >
-        {{ partName(part) }}
+        {{ practice.isKept(part) ? t.path.goOn : partName(part) }}
         <span class="passes" role="img" :aria-label="status(part)">
           <i
             v-for="pass in PASSES_NEEDED"

@@ -9,7 +9,14 @@ export const practice = {
     paragraphs: 'الفِقرات',
     essays: 'الـمقالات',
   },
-  parts: { keys: 'الـمفاتيح', words: 'الكلمات', phrases: 'العبارات' },
+  parts: {
+    keys: 'الـمفاتيح',
+    words: 'الكلمات',
+    phrases: 'العبارات',
+    sentences: 'خمس جمل',
+    paragraphs: 'فِقرة',
+    essays: 'مقالة',
+  },
   headings: {
     keys: 'الـمفاتيح الـجديدة',
     words: 'كلمات من الـحروف التي تعلّمتها',
@@ -21,11 +28,14 @@ export const practice = {
   accuracy: 'الدقّة',
   speed: 'السرعة',
   line: 'السطر',
+  sentence: 'الـجملة',
+  page: 'الصفحة',
   // rounded down, so a mark just missed never looks met (the tiny sum is for 0.29 * 100 = 28.99…)
   percent: (share: number) => `${arabicDigits(Math.floor(share * 100 + 1e-9))}٪`,
   wordsPerMinute: (speed: number) => `${arabicDigits(Math.floor(speed + 1e-9))} كلمة/د`,
   lineOf: (line: number, lines: number) => `${arabicDigits(line)} من ${arabicDigits(lines)}`,
 
+  correct: 'احذف الـخطأ بمفتاح الـحذف',
   nextLetter: 'الـحرف التالي',
   nextKey: 'التالي',
   /** Signs are called by their names; letters are known by sight. */

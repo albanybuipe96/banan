@@ -66,5 +66,6 @@ isnaadinstitute.org).
 | Layouts, typing sessions, accuracy, speed, mastery, drills | `docs/TYPING.md` |
 | The practice screen, and replacing its keyboard | `docs/PRACTICE.md` |
 | The typing hands and rendering their pictures | `docs/HANDS.md` |
+| The sentences, paragraphs and essays: sources and spelling | `docs/TEXTS.md` |
 | Learners and saving: SQLite, the browser, safety copies | `docs/SAVING.md` |
 | The look, the bar and the side panel | `docs/INTERFACE.md` |

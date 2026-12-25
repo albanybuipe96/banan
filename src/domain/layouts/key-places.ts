@@ -31,6 +31,14 @@ const row = (name: RowName, codes: string[]): KeyPlace[] =>
 const BACKQUOTE: KeyPlace = { code: 'Backquote', row: 'number', hand: 'left', finger: 'little' }
 const SPACE: KeyPlace = { code: 'Space', row: 'space', hand: 'right', finger: 'thumb' }
 
+/** It types nothing, but mistakes are corrected with it. */
+export const BACKSPACE_PLACE: KeyPlace = {
+  code: 'Backspace',
+  row: 'number',
+  hand: 'right',
+  finger: 'little',
+}
+
 export const KEY_PLACES: readonly KeyPlace[] = [
   BACKQUOTE,
   ...row('number', [...digitCodes, 'Minus', 'Equal']),
@@ -40,6 +48,6 @@ export const KEY_PLACES: readonly KeyPlace[] = [
   SPACE,
 ]
 
-const placesByCode = new Map(KEY_PLACES.map((place) => [place.code, place]))
+const placesByCode = new Map([...KEY_PLACES, BACKSPACE_PLACE].map((place) => [place.code, place]))
 
 export const placeOf = (code: string): KeyPlace | undefined => placesByCode.get(code)

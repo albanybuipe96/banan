@@ -153,7 +153,7 @@ own, stand still behind the page like a window, and panels of frosted glass move
 | The bar | Stays in place while the page scrolls. Its icons open a side panel |
 | Practice text | Large. Green for typed, red where there was a slip, gold for the next letter |
 | Keyboard | A whole one, slim white keys on pale metal, with see-through hands. What isn't learned yet is written faintly |
-| One screen | The whole path is seen at once: what to do next in a column, and the lessons beside it. No page scrolls in the desktop window |
+| One screen | What to do next is in a column, and the lessons beside it, on two pages: the letters and signs, then the texts. Each page is seen at once. No page scrolls in the desktop window |
 | Motion | Only the side panel sliding in and a lesson's card rising a little under the mouse, and none when the computer asks for reduced motion |
 | Less transparency | When the computer asks for it, the glass becomes plain paper |
 
@@ -211,7 +211,8 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 4 ✅ | **Learners and saving** | Close the app, reopen it, carry on |
 | 5 ✅ | **All keys and words,** the path page, weak-key practice | Stages 1 and 2 |
 | 6 ✅ | **Signs:** hamza, punctuation, digits, taṭwīl, the tashkīl branch | Stage 3 |
-| 7 | **Sentences, paragraphs, essays,** My texts | The full path |
+| 7a ✅ | **Sentences, paragraphs, essays** | The full path |
+| 7b | **My texts:** paste any text and practise it | Your own texts |
 | 8 | **Progress page, placement test, settings, English interface** | Everything in version 1 |
 | 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
 

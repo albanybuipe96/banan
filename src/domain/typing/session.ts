@@ -1,7 +1,6 @@
 /**
- * Typing one text, from its first key to its last. The text waits: a wrong key is counted and
- * the same letter is asked for again (stages 1 to 3; from sentences on, mistakes will stay and be
- * corrected with Backspace).
+ * Typing one text, from its first key to its last. Here the text waits: a wrong key is counted and
+ * the same letter is asked for again. In whole texts mistakes stay instead: see `correcting.ts`.
  *
  * A session is plain data; every press returns a new one.
  */
@@ -15,6 +14,8 @@ export interface TypingSession {
   position: number
   /** The places where a wrong key was pressed at least once. */
   slips: ReadonlySet<number>
+  /** Set for whole texts: the places typed wrong and not corrected yet. */
+  mistakes: ReadonlySet<number> | null
   rightPresses: number
   wrongPresses: number
   /** Time spent typing, in milliseconds, from the first press. */
@@ -26,11 +27,13 @@ export interface TypingSession {
 /** A longer wait than this is a rest, not typing: only this much of it is counted. */
 export const LONGEST_COUNTED_WAIT = 5000
 
-export function startSession(text: string): TypingSession {
+/** @param keepsMistakes whether a mistake stays until it is corrected (whole texts). */
+export function startSession(text: string, keepsMistakes = false): TypingSession {
   return {
     characters: [...shaddaFirst(text)],
     position: 0,
     slips: new Set(),
+    mistakes: keepsMistakes ? new Set() : null,
     rightPresses: 0,
     wrongPresses: 0,
     time: 0,
@@ -40,7 +43,7 @@ export function startSession(text: string): TypingSession {
 }
 
 export const isFinished = (session: TypingSession): boolean =>
-  session.position >= session.characters.length
+  session.position >= session.characters.length && !session.mistakes?.size
 
 /** Whether `typed` (two letters, for the لا key) is what the text asks for next. */
 function isExpected(session: TypingSession, typed: string): boolean {
@@ -66,7 +69,7 @@ function withMarkFirst(session: TypingSession, typed: string): TypingSession {
   return { ...session, characters: reordered }
 }
 
-function withPress(
+export function withPress(
   keys: TypingSession['keys'],
   character: string,
   wait: number,
@@ -81,14 +84,15 @@ function withPress(
   return { ...keys, [character]: after }
 }
 
+/** The time a press took, as far as it counts. */
+export const waitUntil = (now: number, { lastPressAt }: TypingSession): number =>
+  lastPressAt === null ? 0 : Math.min(Math.max(now - lastPressAt, 0), LONGEST_COUNTED_WAIT)
+
 /** @param now the time of the press, in milliseconds. */
 export function typeCharacters(before: TypingSession, typed: string, now: number): TypingSession {
   if (isFinished(before) || !typed) return before
   const session = withMarkFirst(before, typed)
-  const wait =
-    session.lastPressAt === null
-      ? 0
-      : Math.min(Math.max(now - session.lastPressAt, 0), LONGEST_COUNTED_WAIT)
+  const wait = waitUntil(now, session)
   const right = isExpected(session, typed)
   const pressed = {
     ...session,

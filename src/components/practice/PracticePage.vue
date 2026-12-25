@@ -7,7 +7,7 @@ import PracticeText from './PracticeText.vue'
 import StageRibbon from './StageRibbon.vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
-import { keysLearnedBy, textKind, topicOf, type LessonPart } from '@/domain/path/lessons'
+import { isText, keysLearnedBy, textKind, topicOf, type LessonPart } from '@/domain/path/lessons'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { t } from '@/strings/ar'
@@ -20,13 +20,15 @@ const learned = computed(() => keysLearnedBy(props.part.lesson))
 
 const stage = computed(() => {
   const { lesson, kind } = props.part
+  if (isText(kind)) return kind
   if (topicOf(lesson) !== 'letters') return 'signs'
   return kind === 'words' ? 'words' : 'keys'
 })
 
 const heading = computed(() => {
   const { lesson, kind } = props.part
-  const about = t.practice.headings[textKind(props.part)]
+  if (isText(kind)) return `${t.path.lesson(lesson)}: ${t.path.texts[lesson]}`
+  const about = t.practice.headings[textKind(props.part) as keyof typeof t.practice.headings]
   return kind === 'review' ? about : `${t.path.lesson(lesson)}: ${about}`
 })
 
@@ -48,6 +50,7 @@ useTypingKeys((press, now) => {
         v-if="practice.session"
         :session="practice.session"
         :next-line="practice.nextLine"
+        :source="practice.source"
       />
     </section>
     <PracticeStats />
@@ -59,8 +62,8 @@ useTypingKeys((press, now) => {
       :look="learning.keyboardLook"
     />
     <FingerTip
-      v-if="practice.nextCharacter"
       :character="practice.nextCharacter"
+      :is-wrong="practice.isWrong"
       :press="practice.nextPress"
     />
   </main>

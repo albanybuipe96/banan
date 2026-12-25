@@ -40,7 +40,7 @@ test('several learners share the computer; removing one asks first', async ({ pa
   // with two learners, the app asks who is learning
   await page.reload()
   await expect(page.locator('.learner')).toHaveCount(2)
-  await expect(page.locator('.learner').first()).toContainText('أتقن ١ من ٤٥')
+  await expect(page.locator('.learner').first()).toContainText('أتقن ١ من ٥٥')
   await page.getByRole('button', { name: 'تعديل' }).first().click()
   await page.getByRole('button', { name: 'حذف' }).click()
   await page.getByRole('button', { name: 'لا، أبقِه' }).click()

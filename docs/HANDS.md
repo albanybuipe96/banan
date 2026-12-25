@@ -1,8 +1,8 @@
 # The typing hands
 
 The hands over the keyboard are pictures of a hand modelled in three dimensions: ours, made by a
-small program in `tools/hands`. There is one for each key, for each Shift, and for each hand at rest
-(51 in `src/assets/hands`, about 1 MB together), and the app shows the two it needs.
+small program in `tools/hands`. There is one for each key, for each Shift, for Backspace, and for each hand at rest
+(52 in `src/assets/hands`, about 1 MB together), and the app shows the two it needs.
 
 ## How they are made
 
