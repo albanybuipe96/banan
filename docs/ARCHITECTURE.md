@@ -27,6 +27,7 @@ src/
   strings/       every word of the interface, in Arabic (ar-*) and English (en-*)
   styles/        one stylesheet per area; the colours and type are in base.css
   assets/        fonts (with their licences) and the star pattern
+tools/           drawing the hands and the icon; trying the installed Windows app
 tests/           unit/ (Vitest), e2e/ (Playwright)
 ```
 

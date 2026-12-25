@@ -1,7 +1,7 @@
 {
   "name": "banan",
   "productName": "Banan",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Banan (بَنان): learn to type in Arabic step by step, from the first keys to whole essays. Offline desktop app, and a single-file web version.",
   "main": "out/main/main.js",
   "private": true,
@@ -21,8 +21,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run format:check && npm run typecheck && npm test",
-    "dist": "electron-vite build && electron-builder --mac dmg --arm64",
-    "dist:universal": "electron-vite build && electron-builder --mac dmg --universal",
+    "dist": "electron-vite build && electron-builder --mac dmg --arm64 --publish never",
+    "dist:universal": "electron-vite build && electron-builder --mac dmg --universal --publish never",
     "dist:win": "electron-vite build && electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
@@ -65,9 +65,9 @@
       "package.json"
     ],
     "mac": {
-      "icon": "assets/icon-1024.png",
+      "icon": "assets/icon.icns",
       "category": "public.app-category.education",
-      "minimumSystemVersion": "12.0",
+      "minimumSystemVersion": "13.0",
       "target": [
         {
           "target": "dmg",
@@ -101,7 +101,7 @@
       ]
     },
     "win": {
-      "icon": "assets/icon-1024.png",
+      "icon": "assets/icon.ico",
       "executableName": "Banan",
       "artifactName": "Banan-Setup-${version}-${arch}.${ext}",
       "target": [

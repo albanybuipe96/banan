@@ -19,7 +19,8 @@ isnaadinstitute.org).
 - **One pull request per piece of work**, reviewed and merged by the maintainer; never merge one
   yourself. Before pushing more to a branch, check that its pull request is still open; if it was
   merged, branch again from `dev`.
-- **Don't build the .dmg.** The maintainer runs `npm run dist` on his Mac.
+- **Don't build the .dmg.** The maintainer runs `npm run dist` on his Mac. The Windows installer is built
+  and tried by the Windows installer workflow on GitHub (`docs/BUILDING.md`).
 - **Questions to the maintainer** are asked as choices he can click, not as a list to answer in
   writing.
 
@@ -74,4 +75,5 @@ isnaadinstitute.org).
 | The keys' sounds, and the learner's music | `docs/SOUNDS.md` |
 | The games: their rules, how hard, their words | `docs/GAMES.md` |
 | The certificates: when one comes, printing, the logo | `docs/CERTIFICATES.md` |
+| The Mac app, the Windows installer, the icon, a new version | `docs/BUILDING.md` |
 | The look, the bar and the side panel | `docs/INTERFACE.md` |

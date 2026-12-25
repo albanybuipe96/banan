@@ -152,3 +152,14 @@ test('the marks of mastery are said where they are chosen, and in the help', asy
   await page.getByRole('button', { name: 'الـمساعدة' }).click()
   await expect(page.getByRole('dialog')).toContainText('تبلغ دقّة ٩٧٪ مرّتين، وفي الكلمات سرعة ١٨')
 })
+
+test('the web version is one file, with its icon inside it', async ({ page }) => {
+  await openAsLearner(page)
+  const outside = await page.evaluate(() =>
+    [...document.querySelectorAll('[href], [src]')]
+      .map((one) => one.getAttribute('href') ?? one.getAttribute('src')!)
+      .filter((address) => !/^(data:|blob:|#|https?:|mailto:)/.test(address)),
+  )
+  expect(outside).toEqual([])
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /^data:image\/png/)
+})

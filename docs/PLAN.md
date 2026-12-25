@@ -226,7 +226,7 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 8+ ✅ | **Rewards** | A game of the lesson's keys after every finished lesson |
 | 8+ ✅ | **A living background, themes, size of text, marks of mastery** | Settings |
 | 8c ✅ | **English interface** | Everything in version 1 |
-| 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
+| 9 ✅ | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
 
 **After version 1:** class reports for a teacher, and
 the Qur'an.
