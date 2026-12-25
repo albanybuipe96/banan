@@ -1,7 +1,7 @@
 /** The page's requests: read what is saved, and save what changed. */
 import type { IpcMain } from 'electron'
 import { CHANNELS } from '../shared/desktop-bridge'
-import type { FinishedPractice, Learner, OwnText } from '../shared/learning'
+import type { FinishedPractice, GameScore, Learner, OwnText } from '../shared/learning'
 import {
   deleteLearner,
   deleteText,
@@ -9,6 +9,7 @@ import {
   writeLastLearner,
   writeLearner,
   writePractice,
+  writeScore,
   writeText,
 } from './library/learning'
 import type { SqliteConnection } from './library/sqlite-connection'
@@ -33,4 +34,5 @@ export function handleLearningRequests(ipc: IpcMain, db: SqliteConnection): void
   handleSave(CHANNELS.saveLastLearner, (id: string | null) => writeLastLearner(db, id))
   handleSave(CHANNELS.saveText, (text: OwnText) => writeText(db, text))
   handleSave(CHANNELS.removeText, (id: string) => deleteText(db, id))
+  handleSave(CHANNELS.saveScore, (score: GameScore) => writeScore(db, score))
 }

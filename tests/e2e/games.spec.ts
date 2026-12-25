@@ -1,0 +1,134 @@
+import { expect, test, type Page } from '@playwright/test'
+import { openAsLearner } from './support'
+
+/** Every part before a lesson of letters. */
+const before = (lesson: number) =>
+  Array.from({ length: lesson - 1 }, (_, i) => [`${i + 1}-keys`, `${i + 1}-words`]).flat()
+
+const NAMES = ['الـمطر', 'السلسلة', 'الـحفظ', 'السباق']
+async function play(page: Page, name: string) {
+  await page.getByRole('button', { name: 'الألعاب' }).click()
+  await page.getByRole('dialog').getByRole('button', { name }).click()
+  await expect(page.locator('.game-bar h1')).toHaveText(name)
+}
+
+/** Types by what is written on the keys. */
+async function type(page: Page, text: string) {
+  for (const letter of text) {
+    const code =
+      letter === ' '
+        ? 'Space'
+        : await page.evaluate((one) => {
+            for (const key of document.querySelectorAll('.key[data-code]')) {
+              const written = (part: string) =>
+                key.querySelector(`.key-${part}`)?.textContent.trim()
+              const code = key.getAttribute('data-code')!
+              if (written('main') === one) return code
+              if (written('shift') === one) return `Shift+${code}`
+            }
+            return ''
+          }, letter)
+    await page.keyboard.press(code)
+  }
+}
+
+test('the games open with the third lesson, and are left with Esc', async ({ page }) => {
+  await openAsLearner(page)
+  await page.getByRole('button', { name: 'الألعاب' }).click()
+  await expect(page.locator('.games button').first()).toBeDisabled()
+  await openAsLearner(page, before(4))
+  await play(page, NAMES[0]!)
+  // the icon that opened the panel has let go of the keys
+  expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('BODY')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.path-page')).toBeVisible()
+})
+
+test('rain: a word is typed as it falls', async ({ page }) => {
+  await openAsLearner(page, before(16))
+  await play(page, NAMES[0]!)
+  const drop = page.locator('.drop').first()
+  const word = await drop.innerText()
+  const high = (await drop.boundingBox())!.y
+  await expect.poll(async () => (await drop.boundingBox())!.y).toBeGreaterThan(high + 4)
+  await type(page, word.slice(0, 1))
+  await expect(page.locator('.drop.target')).toHaveText(word)
+  await type(page, word.slice(1))
+  await expect(page.locator('.game-bar-score')).toHaveText('كلمة واحدة')
+})
+
+test('the chain: a slip breaks it, three end the game, and the best is kept', async ({ page }) => {
+  await openAsLearner(page, before(16))
+  await play(page, NAMES[1]!)
+  for (let i = 0; i < 3; i++) await type(page, await page.locator('.game-word').innerText())
+  await expect(page.locator('.chain i')).toHaveCount(3)
+  await page.keyboard.press('Space')
+  await expect(page.locator('.lives .lost')).toHaveCount(1)
+  await expect(page.locator('.key.wrong')).toHaveCount(1)
+  await page.keyboard.press('Space')
+  await page.keyboard.press('Space')
+  await expect(page.locator('.game-over h2')).toHaveText('هٰذه أفضل نتائجك!')
+  await expect(page.locator('.game-score')).toHaveText('٣ حلقات')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.game-word')).toBeVisible()
+  await page.reload()
+  await page.getByRole('button', { name: 'الألعاب' }).click()
+  await expect(page.getByRole('dialog')).toContainText('أفضل نتيجة: ٣ حلقات')
+})
+
+test('from memory: the line hides, and is typed without it', async ({ page }) => {
+  await openAsLearner(page, before(16))
+  await play(page, NAMES[2]!)
+  const line = await page.locator('.game-line').innerText()
+  expect(line.split(' ')).toHaveLength(2)
+  await type(page, line.slice(0, 2))
+  await expect(page.locator('.game-line')).toHaveText(line.slice(0, 2))
+  await type(page, line.slice(2))
+  await expect(page.locator('.game-bar-score')).toHaveText('كلمتان')
+})
+
+test('the race: it waits for the first key, and stands still while paused', async ({ page }) => {
+  await openAsLearner(page, before(16))
+  await play(page, NAMES[3]!)
+  const other = page.locator('.track:not(.own) b')
+  const place = async () => (await other.boundingBox())!.x
+  const start = await place()
+  await page.waitForTimeout(400)
+  expect(await place()).toBe(start)
+  await type(page, (await page.locator('.game-line').innerText())[0]!)
+  await expect.poll(place).toBeLessThan(start - 5)
+  await page.getByRole('button', { name: 'إيقاف مؤقت' }).click()
+  const paused = await place()
+  await page.waitForTimeout(400)
+  expect(await place()).toBe(paused)
+  await page.keyboard.press('Enter')
+  await expect.poll(place).toBeLessThan(paused - 5)
+})
+
+test('every game fits its window', async ({ page }) => {
+  await openAsLearner(page, before(16))
+  for (const size of [
+    { width: 1440, height: 820 },
+    { width: 1000, height: 670 },
+  ]) {
+    await page.setViewportSize(size)
+    for (const name of NAMES) {
+      await play(page, name)
+      const problems = await page.evaluate(() => {
+        const field = document.querySelector('.game-field')!
+        const inside = field.firstElementChild!
+        const bottom = document.querySelector('.keyboard')!.getBoundingClientRect().bottom
+        return {
+          field: field.clientHeight < 180,
+          cutOff: inside.scrollHeight > field.clientHeight + 1,
+          keyboard: bottom > innerHeight,
+          scrolls: document.documentElement.scrollHeight > innerHeight,
+        }
+      })
+      expect(problems, `${name} ${size.width}`).toEqual({
+        ...{ field: false, cutOff: false, keyboard: false, scrolls: false },
+      })
+      await page.keyboard.press('Escape')
+    }
+  }
+})

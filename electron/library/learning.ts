@@ -5,6 +5,7 @@ import {
   DEFAULT_SOUNDS,
   type Attempt,
   type FinishedPractice,
+  type GameScore,
   type KeyDay,
   type Learner,
   type LearningData,
@@ -59,6 +60,9 @@ export function readLearning(db: SqliteConnection): LearningData {
          FROM own_texts ORDER BY rowid`,
       )
       .map((row) => ({ ...row, withMarks: row.withMarks === 1 })),
+    scores: db.all<GameScore>(
+      'SELECT learner_id AS learnerId, game, score, at FROM game_scores ORDER BY id',
+    ),
     lastLearnerId: last?.value ?? null,
   }
 }
@@ -143,4 +147,15 @@ export function writeText(db: SqliteConnection, text: OwnText): void {
 
 export function deleteText(db: SqliteConnection, id: string): void {
   db.transaction(() => db.run('DELETE FROM own_texts WHERE id = ?', [id]))
+}
+
+export function writeScore(db: SqliteConnection, { learnerId, game, score, at }: GameScore): void {
+  db.transaction(() =>
+    db.run('INSERT INTO game_scores (learner_id, game, score, at) VALUES (?, ?, ?, ?)', [
+      learnerId,
+      game,
+      score,
+      at,
+    ]),
+  )
 }

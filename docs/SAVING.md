@@ -12,6 +12,7 @@
   weakness that has been overcome can be left behind
 - **own texts**: what the learner pasted, with its title, whether its marks are typed, and the place
   reached
+- **scores**: every game played to its end
 - who was here last
 
 The learner's own music is kept apart, in IndexedDB (`docs/SOUNDS.md`).

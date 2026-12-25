@@ -14,6 +14,7 @@ const bridge: DesktopBridge = {
   saveLastLearner: (id) => ipcRenderer.invoke(CHANNELS.saveLastLearner, id),
   saveText: (text) => ipcRenderer.invoke(CHANNELS.saveText, text),
   removeText: (id) => ipcRenderer.invoke(CHANNELS.removeText, id),
+  saveScore: (score) => ipcRenderer.invoke(CHANNELS.saveScore, score),
 }
 
 contextBridge.exposeInMainWorld(BRIDGE_NAME, bridge)

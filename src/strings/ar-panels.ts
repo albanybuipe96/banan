@@ -20,7 +20,6 @@ export const panels = {
   },
   inPreparation: 'قيد الإعداد',
   coming: {
-    games: 'ألعاب قصيرة تزيد سرعتك وتثبّت مواضع الـمفاتيح.',
     certificates: 'شهادة تُطبع باسمك كلما أتممتَ مرحلة.',
   },
 

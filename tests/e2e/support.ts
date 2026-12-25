@@ -36,6 +36,7 @@ export async function openAsLearner(
       time: 0,
     })),
     texts: [],
+    scores: [],
     lastLearnerId: 'a',
   }
   await page.goto('/')

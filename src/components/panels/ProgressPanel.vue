@@ -13,6 +13,7 @@ import { accuracyTicks, span, speedTicks } from '@/domain/progress/chart'
 import { totalsSince } from '@/domain/progress/key-state'
 import { firstDayOf, type Period } from '@/domain/progress/periods'
 import { summaryOf } from '@/domain/learners/summary'
+import { useGameStore } from '@/stores/game-store'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePanelStore } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
@@ -22,6 +23,7 @@ import { t } from '@/strings/ar'
 const learning = useLearningStore()
 const progress = useProgressStore()
 const practice = usePracticeStore()
+const game = useGameStore()
 const panel = usePanelStore()
 
 const period = ref<Period>('fortnight')
@@ -43,6 +45,7 @@ const mastery = { value: MASTERY_MARKS.keys.accuracy, name: t.progress.masteryMa
 
 function practiseWeakKeys() {
   practice.leave()
+  game.leave()
   practice.review()
   panel.close()
 }

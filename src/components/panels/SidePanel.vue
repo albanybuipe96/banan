@@ -4,19 +4,22 @@
 import { computed, useTemplateRef, watch, type Component } from 'vue'
 import AccountPanel from './AccountPanel.vue'
 import ComingPanel from './ComingPanel.vue'
+import GamesPanel from './GamesPanel.vue'
 import HelpPanel from './HelpPanel.vue'
 import ProgressPanel from './ProgressPanel.vue'
 import SettingsPanel from './SettingsPanel.vue'
 import SoundPanel from './SoundPanel.vue'
 import TextsPanel from './TextsPanel.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
+import { useGameStore } from '@/stores/game-store'
 import { usePanelStore, type PanelId } from '@/stores/panel-store'
+import { usePracticeStore } from '@/stores/practice-store'
 import { t } from '@/strings/ar'
 
 const PANELS: Record<PanelId, Component> = {
   progress: ProgressPanel,
   texts: TextsPanel,
-  games: ComingPanel,
+  games: GamesPanel,
   certificates: ComingPanel,
   help: HelpPanel,
   sound: SoundPanel,
@@ -25,12 +28,20 @@ const PANELS: Record<PanelId, Component> = {
 }
 
 const panel = usePanelStore()
+const practice = usePracticeStore()
+const game = useGameStore()
 const dialog = useTemplateRef('dialog')
 const content = computed(() => (panel.open ? PANELS[panel.open] : null))
 
 watch(
   () => panel.open,
-  (open) => (open ? dialog.value?.showModal() : dialog.value?.close()),
+  (open) => {
+    if (open) return dialog.value?.showModal()
+    dialog.value?.close()
+    // the focus goes back to the icon; but where one types, Enter would press it again
+    const isTyping = practice.part !== null || game.id !== null
+    if (isTyping && document.activeElement instanceof HTMLElement) document.activeElement.blur()
+  },
   { flush: 'post' },
 )
 </script>

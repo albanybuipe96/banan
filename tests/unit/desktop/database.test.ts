@@ -11,6 +11,7 @@ import {
   writeLastLearner,
   writeLearner,
   writePractice,
+  writeScore,
   writeText,
 } from '../../../electron/library/learning'
 import { MIGRATIONS } from '../../../electron/library/schema'
@@ -31,7 +32,8 @@ import {
   withPractice,
   withText,
 } from '@/domain/learners/change-saved'
-import { learner, ownText, practice } from '../../helpers/learning'
+import { withScore } from '@/domain/learners/games'
+import { learner, ownText, practice, score } from '../../helpers/learning'
 
 let SQL: SqlJsStatic
 beforeAll(async () => {
@@ -95,6 +97,10 @@ describe('the database', () => {
     }
     deleteText(db, '3')
     step(withoutText(page, '3'))
+    for (const played of [score('a', 7), score('bb', 9), score('bb', 3)]) {
+      writeScore(db, played)
+      step(withScore(page, played))
+    }
     writeLastLearner(db, 'a')
     step({ ...page, lastLearnerId: 'a' })
     deleteLearner(db, 'a')

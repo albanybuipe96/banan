@@ -1,12 +1,7 @@
 import { arabicDigits } from '@/domain/arabic-digits'
+import { countOf } from './ar-count'
 
-/** ٣ كلمات, but ١١ كلمة. */
-function words(count: number): string {
-  if (count === 1) return 'كلمة واحدة'
-  if (count === 2) return 'كلمتان'
-  const isFew = count % 100 >= 3 && count % 100 <= 10
-  return `${arabicDigits(count)} ${isFew ? 'كلمات' : 'كلمة'}`
-}
+const words = countOf('كلمة واحدة', 'كلمتان', 'كلمات', 'كلمة')
 
 export const texts = {
   add: 'إضافة نص',

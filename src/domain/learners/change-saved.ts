@@ -40,6 +40,7 @@ export function withoutLearner(data: LearningData, id: string): LearningData {
     attempts: data.attempts.filter(isOther),
     keyDays: data.keyDays.filter(isOther),
     texts: data.texts.filter(isOther),
+    scores: data.scores.filter(isOther),
     lastLearnerId: data.lastLearnerId === id ? null : data.lastLearnerId,
   }
 }

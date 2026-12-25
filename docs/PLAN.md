@@ -221,10 +221,11 @@ and key), `my_texts`, `settings`. Tables change only by adding migrations. The d
 | 7b ✅ | **My texts:** paste any text and practise it | Your own texts |
 | 8a ✅ | **Progress page:** speed and accuracy by day, and every key | The first icon in the bar |
 | 8b ✅ | **Placement test** | On a new learner's path, or in the account |
+| 8+ ✅ | **Four games** | The third icon in the bar |
 | 8c | **Settings, English interface** | Everything in version 1 |
 | 9 | **Finish:** icon, Mac and Windows builds, version 1.0.0 | Install it |
 
-**After version 1:** typing games, printed certificates, class reports for a teacher, and
+**After version 1:** printed certificates, class reports for a teacher, and
 the Qur'an.
 
 ## 8. Decisions

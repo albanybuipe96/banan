@@ -124,11 +124,24 @@ export interface OwnText {
   createdAt: string
 }
 
+export type GameId = 'rain' | 'chain' | 'memory' | 'race'
+
+/** A game played to its end. */
+export interface GameScore {
+  learnerId: string
+  game: GameId
+  /** What it counts differs from game to game. */
+  score: number
+  /** When it ended (ISO date and time). */
+  at: string
+}
+
 export interface LearningData {
   learners: Learner[]
   attempts: Attempt[]
   keyDays: KeyDay[]
   texts: OwnText[]
+  scores: GameScore[]
   /** The learner to welcome back when the app opens. */
   lastLearnerId: string | null
 }
@@ -144,5 +157,6 @@ export const nothingSaved = (): LearningData => ({
   attempts: [],
   keyDays: [],
   texts: [],
+  scores: [],
   lastLearnerId: null,
 })

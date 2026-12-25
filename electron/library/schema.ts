@@ -46,4 +46,12 @@ export const MIGRATIONS: string[] = [
   `
   ALTER TABLE learners ADD COLUMN starts_at INTEGER NOT NULL DEFAULT 1;
   `,
+  // 7: the games played
+  `
+  CREATE TABLE game_scores (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+    game TEXT NOT NULL, score INTEGER NOT NULL, at TEXT NOT NULL);
+  CREATE INDEX ix_game_scores_learner ON game_scores(learner_id);
+  `,
 ]
