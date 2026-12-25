@@ -1,0 +1,52 @@
+/* Choosing a font (FontPicker.vue): each row a sample in the font, and its name. */
+.font-label {
+  margin: 8px 0 4px;
+  color: var(--ink-muted);
+}
+.font-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-align: start;
+}
+.font-current {
+  background: var(--glass-tile);
+  border-color: var(--glass-line);
+}
+.font-row:hover {
+  border-color: var(--gold);
+}
+.font-row[aria-selected='true'] {
+  background: var(--gold-wash);
+}
+.font-sample {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.font-name {
+  font: 0.82rem/1.4 var(--font-key-names);
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+.font-list {
+  max-height: 290px;
+  margin-top: 6px;
+  padding: 4px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--glass-line);
+  border-radius: 16px;
+}
+.font-hint {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}

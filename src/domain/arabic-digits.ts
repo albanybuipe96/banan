@@ -9,3 +9,7 @@ export function otherDigit(character: string): string {
   const value = DIGITS.indexOf(character)
   return value >= 0 ? String(value) : (DIGITS[Number.parseInt(character, 10)] ?? character)
 }
+
+/** The digits of a text, as a clock's 02:05, which keeps its zeros. */
+export const withArabicDigits = (text: string): string =>
+  text.replace(/\d/g, (digit) => arabicDigits(Number(digit)))

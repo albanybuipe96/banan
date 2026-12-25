@@ -116,7 +116,7 @@
 }
 
 .account-name {
-  font: 700 2.2rem/1.5 var(--font-letters);
+  font: 700 2.2rem/1.5 var(--font-title);
   overflow-wrap: anywhere;
   color: var(--green);
 }

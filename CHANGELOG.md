@@ -32,3 +32,8 @@
 - The path has two pages: the letters and signs, and the texts.
 - The keyboard lies at the bottom of the window, larger where there is room, and the text stands above
   it on a pane of clear glass that bends what is behind it at its edges.
+- The fonts of the texts and of the interface are chosen in the settings, from the twelve that Madar
+  has. The keyboard keeps its own.
+- A clock in the practice starts with the first key, with buttons to pause it and to begin again. The
+  time is shown in the result too.
+- The lesson cards no longer stretch in a tall window.

@@ -2,11 +2,13 @@
    with its margin), and everything in it shares that out. Sizes follow the tiles, not the text. */
 .path-page {
   --gap: clamp(8px, 1.5vh, 14px);
+  --room: calc(100vh - 72px - 2 * var(--gap));
   display: grid;
   grid-template-columns: clamp(220px, 21vw, 320px) minmax(0, 1fr);
   gap: var(--gap);
+  align-items: start;
   width: var(--page);
-  height: calc(100vh - 72px - 2 * var(--gap));
+  max-height: var(--room);
   margin: var(--gap) auto;
 }
 
@@ -16,7 +18,8 @@
   flex-direction: column;
   gap: clamp(8px, 2vh, 22px);
   width: auto;
-  min-height: 0;
+  max-height: var(--room);
+  min-height: 100%;
   padding: clamp(10px, 2.4vh, 26px) 20px;
   overflow: hidden;
 }
@@ -34,7 +37,7 @@
   color: var(--green);
 }
 .next-title {
-  font: 700 clamp(2rem, 7vh, 3.8rem) / 1.7 var(--font-letters);
+  font: 700 clamp(2rem, 7vh, 3.8rem) / 1.7 var(--font-title);
   color: var(--green);
 }
 /* five digits, or marks: more to show in the same room */
@@ -43,7 +46,7 @@
 }
 .next-name {
   margin-bottom: 10px;
-  font: 700 clamp(1.4rem, 3.4vh, 1.9rem) / 1.5 var(--font-letters);
+  font: 700 clamp(1.4rem, 3.4vh, 1.9rem) / 1.5 var(--font-title);
   color: var(--green);
 }
 .next-progress p {
@@ -63,7 +66,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  margin-top: auto;
 }
 .path-pages button {
   padding: clamp(4px, 1vh, 9px) 12px;
@@ -86,9 +88,18 @@
 .chapters {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  grid-auto-rows: minmax(0, 1fr);
+  /* they share out the room there is, but no card grows out of shape in a tall window */
+  grid-auto-rows: min(var(--tallest), (var(--room) - (var(--rows) - 1) * var(--gap)) / var(--rows));
   gap: var(--gap);
   min-height: 0;
+}
+.chapters-keys {
+  --rows: 5;
+  --tallest: 190px;
+}
+.chapters-texts {
+  --rows: 2;
+  --tallest: 280px;
 }
 .chapter {
   display: flex;
@@ -187,7 +198,7 @@
 .lesson-title {
   align-self: center;
   padding: 20px 8px 0;
-  font: 700 min(18cqh, 17cqw, 2.4rem) / 1.4 var(--font-letters);
+  font: 700 min(18cqh, 17cqw, 2.4rem) / 1.4 var(--font-title);
   color: var(--green);
 }
 /* only two rows of these: the name above, and its button below at the size of a button */
@@ -285,7 +296,10 @@
 @media (max-width: 899px), (max-height: 599px) {
   .path-page {
     display: block;
-    height: auto;
+    max-height: none;
+  }
+  .path-page .next-step {
+    max-height: none;
   }
   .chapters {
     grid-auto-rows: auto;

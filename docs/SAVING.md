@@ -4,7 +4,8 @@
 
 `shared/learning.ts` describes it, for the page and the database alike:
 
-- **learners**: a name, a keyboard (Mac or Windows), and how it is shown (hands and how faint, Latin letters)
+- **learners**: a name, a keyboard (Mac or Windows), and how it is shown (hands and how faint, Latin letters),
+  and the fonts chosen for the texts and for the interface
 - **attempts**: every finished practice, with its accuracy, speed and time
 - **key days**: for each character, its presses, slips and time, added up by day, so that a
   weakness that has been overcome can be left behind

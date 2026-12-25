@@ -1,0 +1,122 @@
+/* The fonts a learner can choose besides the app's own (domain/fonts.ts): Madar's, from the same
+   packages (@fontsource 5.3.0), SIL Open Font License. `size-adjust` brings those that are drawn
+   small, large or wide near the others, so that a line of text takes about the same room in each. Katibeh and Alkalami have no bold: the browser makes it. */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-weight: 400;
+  src: url('../assets/fonts/aref-ruqaa-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-weight: 700;
+  src: url('../assets/fonts/aref-ruqaa-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'El Messiri';
+  font-weight: 400;
+  size-adjust: 90%;
+  src: url('../assets/fonts/el-messiri-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'El Messiri';
+  font-weight: 700;
+  size-adjust: 90%;
+  src: url('../assets/fonts/el-messiri-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Katibeh';
+  font-weight: 400;
+  src: url('../assets/fonts/katibeh-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Scheherazade New';
+  font-weight: 400;
+  src: url('../assets/fonts/scheherazade-new-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Scheherazade New';
+  font-weight: 700;
+  src: url('../assets/fonts/scheherazade-new-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-weight: 400;
+  size-adjust: 86%;
+  src: url('../assets/fonts/noto-kufi-arabic-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-weight: 700;
+  size-adjust: 86%;
+  src: url('../assets/fonts/noto-kufi-arabic-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Reem Kufi';
+  font-weight: 400;
+  size-adjust: 90%;
+  src: url('../assets/fonts/reem-kufi-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Reem Kufi';
+  font-weight: 700;
+  size-adjust: 90%;
+  src: url('../assets/fonts/reem-kufi-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-weight: 400;
+  src: url('../assets/fonts/noto-naskh-arabic-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-weight: 700;
+  src: url('../assets/fonts/noto-naskh-arabic-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Markazi Text';
+  font-weight: 400;
+  size-adjust: 118%;
+  src: url('../assets/fonts/markazi-text-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Markazi Text';
+  font-weight: 700;
+  size-adjust: 118%;
+  src: url('../assets/fonts/markazi-text-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Alkalami';
+  font-weight: 400;
+  size-adjust: 110%;
+  src: url('../assets/fonts/alkalami-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Ruwudu';
+  font-weight: 400;
+  size-adjust: 104%;
+  src: url('../assets/fonts/ruwudu-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Ruwudu';
+  font-weight: 700;
+  size-adjust: 104%;
+  src: url('../assets/fonts/ruwudu-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}

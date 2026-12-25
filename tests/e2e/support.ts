@@ -20,6 +20,7 @@ export async function openAsLearner(
         name: 'سعاد',
         layout,
         keyboard: { hands: true, faintness: 0, latin: true },
+        fonts: { texts: 'amiri', interface: 'own' },
         createdAt: at,
       },
     ],

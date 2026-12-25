@@ -1,9 +1,11 @@
 <script setup lang="ts">
 // The settings: the keyboard now, and those still to come, by name.
 import { computed } from 'vue'
-import type { Learner } from '../../../shared/learning'
+import type { FontId, Fonts, Learner } from '../../../shared/learning'
+import FontPicker from './FontPicker.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import LayoutChoice from '@/components/learners/LayoutChoice.vue'
+import { FONT_FAMILIES } from '@/domain/fonts'
 import type { LayoutId } from '@/domain/layouts/types'
 import { useLearningStore } from '@/stores/learning-store'
 import { t } from '@/strings/ar'
@@ -12,7 +14,7 @@ const COMING = ['themes', 'language', 'textSize', 'sound', 'marks'] as const
 
 const learning = useLearningStore()
 
-const change = (changes: Partial<Pick<Learner, 'layout' | 'keyboard'>>) => {
+const change = (changes: Partial<Pick<Learner, 'layout' | 'keyboard' | 'fonts'>>) => {
   if (learning.learner) void learning.changeLearner(learning.learner.id, changes)
 }
 const layout = computed<LayoutId>({
@@ -27,6 +29,15 @@ const faintness = computed<number>({
   get: () => learning.keyboardLook.faintness,
   set: (value) => learning.tryKeyboardLook({ ...learning.keyboardLook, faintness: value }),
 })
+
+const FONTS = Object.keys(FONT_FAMILIES) as FontId[]
+const fontFor = <Use extends keyof Fonts>(use: Use) =>
+  computed<Fonts[Use]>({
+    get: () => learning.fonts[use],
+    set: (font) => change({ fonts: { ...learning.fonts, [use]: font } }),
+  })
+const textsFont = fontFor('texts')
+const interfaceFont = fontFor('interface')
 </script>
 
 <template>
@@ -67,6 +78,14 @@ const faintness = computed<number>({
     >
       {{ t.panels.keyboardLooks.latin }}
     </button>
+    <h3>{{ t.panels.fonts }}</h3>
+    <FontPicker v-model="textsFont" :label="t.panels.fontFor.texts" :fonts="FONTS" />
+    <FontPicker
+      v-model="interfaceFont"
+      :label="t.panels.fontFor.interface"
+      :fonts="['own', ...FONTS]"
+    />
+    <p class="font-hint">{{ t.panels.fontsHint }}</p>
     <p class="coming-tag">{{ t.panels.inPreparation }}</p>
     <ul class="coming-settings">
       <li v-for="setting in COMING" :key="setting">

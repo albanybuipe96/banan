@@ -15,7 +15,12 @@ import { MIGRATIONS } from '../../../electron/library/schema'
 import { SqliteConnection } from '../../../electron/library/sqlite-connection'
 import { handleLearningRequests } from '../../../electron/learning-ipc'
 import { CHANNELS } from '../../../shared/desktop-bridge'
-import { nothingSaved, type LearningData } from '../../../shared/learning'
+import {
+  DEFAULT_FONTS,
+  nothingSaved,
+  type Learner,
+  type LearningData,
+} from '../../../shared/learning'
 import { withLearner, withoutLearner, withPractice } from '@/domain/learners/change-saved'
 import { learner, practice } from '../../helpers/learning'
 
@@ -60,10 +65,11 @@ describe('the database', () => {
     }
     expect(page.keyDays[0]).toMatchObject({ character: 'ب', presses: 20, slips: 2, time: 6000 })
     // changing a learner keeps what the learner did
-    const changed = {
+    const changed: Learner = {
       ...a,
       name: 'مريم بنت علي',
       keyboard: { hands: false, faintness: 40, latin: true },
+      fonts: { texts: 'katibeh', interface: 'reem-kufi' },
     }
     writeLearner(db, changed)
     step(withLearner(page, changed))
@@ -74,7 +80,7 @@ describe('the database', () => {
     expect(page.attempts).toHaveLength(1)
   })
 
-  it('opens a database from before the keyboard could be changed, with everything in it', () => {
+  it('opens a database from before the keyboard and fonts could be changed, with everything in it', () => {
     const old = new SQL.Database()
     old.exec(MIGRATIONS[0]!)
     old.run('PRAGMA user_version = 1')
@@ -85,6 +91,18 @@ describe('the database', () => {
       { ...learner('a', 'مريم', 'windows'), createdAt: '2026-12-24T10:00:00.000Z' },
     ])
     expect(upgraded.attempts).toHaveLength(1)
+  })
+
+  it('keeps the keyboard chosen in a database from before the fonts', () => {
+    const old = new SQL.Database()
+    old.exec(MIGRATIONS[0]! + MIGRATIONS[1]!)
+    old.run('PRAGMA user_version = 2')
+    const keyboard = { hands: false, faintness: 60, latin: false }
+    old.run("INSERT INTO learners VALUES ('a', 'مريم', 'mac', '2026-12-25T01:00:00.000Z', ?)", [
+      JSON.stringify(keyboard),
+    ])
+    const { learners } = readLearning(new SqliteConnection(SQL, old.export()))
+    expect(learners[0]).toMatchObject({ keyboard, fonts: DEFAULT_FONTS })
   })
 
   it('answers false when a save fails, and keeps none of it', () => {

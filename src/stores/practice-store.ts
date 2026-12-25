@@ -18,6 +18,7 @@ import {
   typeCharacters,
   type TypingSession,
 } from '@/domain/typing/session'
+import { started, STOPPED, stopped, type Stopwatch } from '@/domain/typing/stopwatch'
 
 const WEAK_KEYS_SHOWN = 3
 export const BACKSPACE: KeyPress = { code: 'Backspace', shift: false, option: false }
@@ -32,6 +33,9 @@ interface Practice {
   sessions: TypingSession[]
   /** The key just pressed by mistake, until the next press. */
   wrongCode: string | null
+  watch: Stopwatch
+  /** Stopped by the learner: the keys wait too. */
+  isPaused: boolean
   /** Set when the last line is finished. */
   result: TypingResult | null
 }
@@ -42,6 +46,8 @@ const nothing = (): Practice => ({
   sources: [],
   sessions: [],
   wrongCode: null,
+  watch: STOPPED,
+  isPaused: false,
   result: null,
 })
 
@@ -56,6 +62,9 @@ function linesOf(part: LessonPart, seed: number): Passage[] {
   const material = { words: WORDS_BY_LESSON, weakKeys: progress.weakKeys }
   return buildDrill(part, material, seededRandom(seed)).map((text) => ({ text, source: '' }))
 }
+
+/** A session set down for a while: the time away isn't typing. */
+const rested = (session: TypingSession): TypingSession => ({ ...session, lastPressAt: null })
 
 const typeAs = (session: TypingSession, typed: string, now: number): TypingSession =>
   (session.mistakes ? typeOn : typeCharacters)(session, typed, now)
@@ -121,20 +130,46 @@ export const usePracticeStore = defineStore('practice', {
       const typed = charactersOf(useLearningStore().layout, press)
       const isErasing = press.code === 'Backspace' && session.mistakes !== null
       if (typed === null && !isErasing) return false
+      // while it is paused a key does nothing here, nor anywhere else
+      if (this.isPaused) return true
+      this.watch = started(this.watch, now)
       const after = isErasing ? eraseLast(session, now) : typeAs(session, typed!, now)
       this.wrongCode = after.wrongPresses > session.wrongPresses ? press.code : null
       this.sessions = [...this.sessions.slice(0, -1), after]
-      if (isFinished(after)) this.finishLine()
+      if (isFinished(after)) this.finishLine(now)
       return true
     },
 
-    finishLine() {
+    finishLine(now: number) {
       if (this.nextLine !== null) {
         this.sessions = [...this.sessions, startSession(this.nextLine, isText(this.part!.kind))]
         return
       }
+      this.watch = stopped(this.watch, now)
       this.result = resultOf(this.sessions)
       void useProgressStore().record(this.part!, this.result, keyTotalsOf(this.sessions))
+    },
+
+    /** Nothing to pause before the first key, or after the last. */
+    pause(now: number) {
+      if (this.watch.since === null) return
+      this.watch = stopped(this.watch, now)
+      this.sessions = this.sessions.map(rested)
+      this.isPaused = true
+    },
+
+    resume(now: number) {
+      if (!this.isPaused) return
+      this.isPaused = false
+      this.watch = started(this.watch, now)
+    },
+
+    /** The same text from its beginning. */
+    restart() {
+      const { part, lines, sources } = this
+      if (!part) return
+      const sessions = [startSession(lines[0]!, isText(part.kind))]
+      this.replaceWith({ ...nothing(), part, lines, sources, sessions })
     },
 
     /**
@@ -146,14 +181,16 @@ export const usePracticeStore = defineStore('practice', {
     },
 
     /** Back to the path. An essay takes a while, so one left before its end is kept. */
-    leave() {
+    leave(now = performance.now()) {
       const { part, lines, sources, sessions, result } = this
       const isBegun = sessions.some((session) => session.position > 0)
       if (part?.kind === 'essays' && !result && isBegun) {
-        // the time away isn't typing
-        const rested = sessions.map((session) => ({ ...session, lastPressAt: null }))
-        const kept = { ...nothing(), part, lines, sources, sessions: rested }
-        this.kept[keptId(part)] = kept
+        this.kept[keptId(part)] = {
+          ...nothing(),
+          ...{ part, lines, sources },
+          sessions: sessions.map(rested),
+          watch: stopped(this.watch, now),
+        }
       }
       this.replaceWith(nothing())
     },

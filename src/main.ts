@@ -1,10 +1,12 @@
 // Starts the Vue app: the styles, what is saved, then the page.
 import './styles/fonts.css'
+import './styles/fonts-to-choose.css'
 import './styles/base.css'
 import './styles/glass.css'
 import './styles/glass-pane.css'
 import './styles/header.css'
 import './styles/panels.css'
+import './styles/font-picker.css'
 import './styles/learners.css'
 import './styles/path.css'
 import './styles/practice.css'

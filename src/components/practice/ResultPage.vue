@@ -3,10 +3,12 @@
 import { computed } from 'vue'
 import GlassPane from '@/components/glass/GlassPane.vue'
 import { useTypingKeys } from '@/composables/use-typing-keys'
+import { withArabicDigits } from '@/domain/arabic-digits'
 import { shownAlone } from '@/domain/arabic-marks'
 import type { LessonPart } from '@/domain/path/lessons'
 import { isPass, MASTERY_MARKS } from '@/domain/path/mastery'
 import type { TypingResult } from '@/domain/typing/results'
+import { clockFace } from '@/domain/typing/stopwatch'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
 import { t } from '@/strings/ar'
@@ -71,6 +73,10 @@ useTypingKeys((press) => {
         <div>
           <dt>{{ t.practice.speed }}</dt>
           <dd>{{ t.practice.wordsPerMinute(result.speed) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t.practice.time }}</dt>
+          <dd dir="ltr">{{ withArabicDigits(clockFace(practice.watch.counted)) }}</dd>
         </div>
       </dl>
       <p v-if="practice.weakKeys.length" class="weak-keys">

@@ -100,8 +100,53 @@
 .practice-stats {
   display: flex;
   justify-content: center;
-  gap: 60px;
+  gap: clamp(28px, 4vw, 60px);
   margin: 16px 0 12px;
+}
+.practice-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin: 16px 0 12px;
+}
+.practice-bar .practice-stats {
+  margin: 0;
+}
+.practice-timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.timer-face {
+  min-width: 3.4em;
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--green);
+}
+.practice-timer button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: rgb(18 61 48 / 9%);
+  border: 0;
+  border-radius: 50%;
+  color: var(--green);
+}
+.practice-timer button:enabled:hover {
+  background: var(--gold-wash);
+}
+.practice-timer button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* the text waits too */
+.paused .practice-line,
+.paused .practice-next-line {
+  opacity: 0.35;
 }
 .practice-stats div {
   display: flex;
@@ -121,7 +166,7 @@
 }
 
 /* straight on the backdrop, so each brings a little glass of its own to be read on */
-.practice-space > .practice-stats,
+.practice-bar > *,
 .finger-tip {
   /* the hands go on under it */
   position: relative;
@@ -178,6 +223,12 @@
 }
 
 /* A short window: everything a little tighter, so that the keyboard never needs scrolling to. */
+/* the wider fonts take a line more of a long text */
+@media (max-height: 900px) {
+  .practice-page .glass-pane {
+    padding-block: 16px 12px;
+  }
+}
 @media (max-height: 800px) {
   .stage-ribbon {
     margin: 4px 0 10px;
@@ -195,10 +246,11 @@
   .practice-next-line {
     font-size: 1.25rem;
   }
-  .practice-page .practice-stats {
+  .practice-bar {
     margin: 10px 0 6px;
   }
-  .practice-stats dd {
+  .practice-stats dd,
+  .timer-face {
     font-size: 1.2rem;
   }
   .finger-tip {

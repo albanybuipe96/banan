@@ -4,9 +4,11 @@
  */
 import { defineStore } from 'pinia'
 import {
+  DEFAULT_FONTS,
   DEFAULT_KEYBOARD_LOOK,
   nothingSaved,
   type FinishedPractice,
+  type Fonts,
   type KeyboardLook,
   type LayoutId,
   type Learner,
@@ -36,6 +38,9 @@ export const useLearningStore = defineStore('learning', {
     keyboardLook(): KeyboardLook {
       return this.learner?.keyboard ?? DEFAULT_KEYBOARD_LOOK
     },
+    fonts(): Fonts {
+      return this.learner?.fonts ?? DEFAULT_FONTS
+    },
     layout(): KeyboardLayout {
       return LAYOUTS[this.learner?.layout ?? 'mac']
     },
@@ -63,6 +68,7 @@ export const useLearningStore = defineStore('learning', {
         name: name.trim(),
         layout,
         keyboard: { ...DEFAULT_KEYBOARD_LOOK },
+        fonts: { ...DEFAULT_FONTS },
         createdAt: now.toISOString(),
       }
       this.data = withLearner(this.data, learner)

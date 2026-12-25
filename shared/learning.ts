@@ -21,12 +21,38 @@ export const DEFAULT_KEYBOARD_LOOK: KeyboardLook = {
   latin: true,
 }
 
+/** The fonts of the family's apps, by the names Madar saves them with. */
+export type FontId =
+  | 'amiri'
+  | 'aref-ruqaa'
+  | 'ibm-plex-sans-arabic'
+  | 'el-messiri'
+  | 'katibeh'
+  | 'scheherazade-new'
+  | 'noto-kufi-arabic'
+  | 'reem-kufi'
+  | 'noto-naskh-arabic'
+  | 'markazi-text'
+  | 'alkalami'
+  | 'ruwudu'
+
+/** What a learner reads in. The keyboard on the screen keeps its own fonts. */
+export interface Fonts {
+  /** The letters being learned and the texts to type. */
+  texts: FontId
+  /** The rest of the app; `own` is as it comes, with titles in Amiri. */
+  interface: FontId | 'own'
+}
+
+export const DEFAULT_FONTS: Fonts = { texts: 'amiri', interface: 'own' }
+
 export interface Learner {
   id: string
   name: string
   /** The keyboard this learner types on. */
   layout: LayoutId
   keyboard: KeyboardLook
+  fonts: Fonts
   /** When the learner was added (ISO date and time). */
   createdAt: string
 }

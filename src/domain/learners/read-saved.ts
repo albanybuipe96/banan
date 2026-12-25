@@ -3,14 +3,18 @@
  * makes sense is kept, and the rest is left out rather than stopping the app.
  */
 import {
+  DEFAULT_FONTS,
   DEFAULT_KEYBOARD_LOOK,
   nothingSaved,
   type Attempt,
+  type Fonts,
   type KeyboardLook,
   type KeyDay,
   type Learner,
   type LearningData,
 } from '../../../shared/learning'
+
+import { isFont } from '../fonts'
 
 type Fields = Record<string, unknown>
 
@@ -38,6 +42,18 @@ function withKeyboard(learner: Learner): Learner {
   }
 }
 
+/** The same for the fonts, and for a font this version doesn't have. */
+function withFonts(learner: Learner): Learner {
+  const { texts, interface: ofInterface }: Partial<Fonts> = learner.fonts ?? {}
+  return {
+    ...learner,
+    fonts: {
+      texts: isFont(texts) ? texts : DEFAULT_FONTS.texts,
+      interface: isFont(ofInterface) ? ofInterface : DEFAULT_FONTS.interface,
+    },
+  }
+}
+
 const isAttempt = (value: Fields): boolean =>
   isText(value.part) && isText(value.at) && isCount(value.accuracy) && isCount(value.speed)
 
@@ -53,7 +69,7 @@ const listOf = <T>(value: unknown, isRight: (item: Fields) => boolean): T[] =>
 
 export function readSaved(value: unknown): LearningData {
   if (!isFields(value)) return nothingSaved()
-  const learners = listOf<Learner>(value.learners, isLearner).map(withKeyboard)
+  const learners = listOf<Learner>(value.learners, isLearner).map(withKeyboard).map(withFonts)
   const isKnown = (id: unknown) => learners.some((learner) => learner.id === id)
   return {
     learners,

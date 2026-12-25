@@ -25,4 +25,8 @@ export const MIGRATIONS: string[] = [
   `
   ALTER TABLE learners ADD COLUMN keyboard TEXT;
   `,
+  // 3: the fonts each learner reads in (JSON; null means as they come)
+  `
+  ALTER TABLE learners ADD COLUMN fonts TEXT;
+  `,
 ]

@@ -26,6 +26,21 @@ What the look is and why is in `docs/PLAN.md`, section 5.
   the room above. What doesn't fit would be cut off, so the end-to-end tests check every part
   (`practiceOverflow`).
 
+- **Cards have a tallest size** (`--tallest` in `styles/path.css`), so that a tall window leaves room
+  below them instead of drawing them out.
+
+## Fonts
+
+A learner chooses two in the settings, one for the texts to type and one for the interface
+(`FontPicker.vue`). They are the fonts Madar offers, from the same packages, all built in
+(`styles/fonts-to-choose.css`). `domain/fonts.ts` turns the choice into CSS variables
+(`--font-letters`, `--font-text`, `--font-title`), which `use-fonts.ts` puts on the page.
+
+- **The keyboard never changes:** its keys use `--font-keys` and `--font-key-names`, which nobody
+  sets, and the app's name uses `--font-brand`.
+- `size-adjust` brings the fonts near one another in size and width, so that every page still fits its
+  window. A new font needs a value there; `tests/e2e/fonts.spec.ts` tries every font on every page.
+
 ## Icons
 
 `assets/icons/icons.ts` holds the shapes, from Lucide (ISC licence, kept beside them), and
