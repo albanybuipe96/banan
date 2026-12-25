@@ -3,6 +3,7 @@
 import { ref, watch } from 'vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import LearnerForm from '@/components/learners/LearnerForm.vue'
+import { useGameStore } from '@/stores/game-store'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePanelStore } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
@@ -12,10 +13,12 @@ import { t } from '@/strings/ar'
 const learning = useLearningStore()
 const panel = usePanelStore()
 const practice = usePracticeStore()
+const game = useGameStore()
 const progress = useProgressStore()
 const editing = ref(false)
 
 function testLevel() {
+  game.leave()
   practice.startPlacement()
   panel.close()
 }
@@ -28,6 +31,7 @@ watch(
     if (learner) return
     panel.close()
     practice.leave()
+    game.leave()
   },
 )
 </script>

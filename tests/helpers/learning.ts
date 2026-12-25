@@ -1,4 +1,10 @@
-import type { FinishedPractice, Learner, LearningData, OwnText } from '../../shared/learning'
+import type {
+  FinishedPractice,
+  GameScore,
+  Learner,
+  LearningData,
+  OwnText,
+} from '../../shared/learning'
 import type { LearningStorage } from '@/storage/learning-storage'
 import { nothingSaved } from '../../shared/learning'
 
@@ -21,6 +27,13 @@ export const ownText = (id: string, learnerId: string): OwnText => ({
   withMarks: false,
   place: 0,
   createdAt: '2026-12-25T10:00:00.000Z',
+})
+
+export const score = (learnerId: string, points: number): GameScore => ({
+  learnerId,
+  game: 'rain',
+  score: points,
+  at: '2026-12-25T11:00:00.000Z',
 })
 
 export const practice = (
@@ -53,6 +66,7 @@ export function fakeStorage(saved: LearningData = nothingSaved()) {
     saveLastLearner: save('last'),
     saveText: save('text'),
     removeText: save('remove text'),
+    saveScore: save('score'),
   }
   return { storage, calls, state }
 }

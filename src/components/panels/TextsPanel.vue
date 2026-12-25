@@ -6,6 +6,7 @@ import TextForm from './TextForm.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { hasOrnaments, wordsOf } from '@/domain/own-texts/text-to-type'
 import { ownPart } from '@/domain/path/lessons'
+import { useGameStore } from '@/stores/game-store'
 import { usePanelStore } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useTextsStore } from '@/stores/texts-store'
@@ -13,6 +14,7 @@ import { t } from '@/strings/ar'
 
 const texts = useTextsStore()
 const practice = usePracticeStore()
+const game = useGameStore()
 const panel = usePanelStore()
 /** `new` for a text to add. */
 const editing = ref<OwnText | 'new' | null>(null)
@@ -25,6 +27,7 @@ function stateOf(text: OwnText): string {
 }
 
 function practise(id: string) {
+  game.leave()
   texts.practise(id)
   panel.close()
 }

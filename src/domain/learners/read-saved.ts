@@ -9,6 +9,7 @@ import {
   nothingSaved,
   type Attempt,
   type Fonts,
+  type GameScore,
   type KeyboardLook,
   type KeyDay,
   type Learner,
@@ -18,6 +19,7 @@ import {
 } from '../../../shared/learning'
 
 import { isFont } from '../fonts'
+import { GAMES, type GameId } from '../games/game'
 import { isLayout } from '../layouts/layouts'
 import { LAST_LESSON } from '../path/lessons'
 import { isKeySound } from '../sounds/key-sounds'
@@ -94,6 +96,9 @@ const isOwnText = (value: Fields): boolean =>
   typeof value.withMarks === 'boolean' &&
   isCount(value.place)
 
+const isScore = (value: Fields): boolean =>
+  GAMES.includes(value.game as GameId) && isText(value.at) && isCount(value.score)
+
 const listOf = <T>(value: unknown, isRight: (item: Fields) => boolean): T[] =>
   (Array.isArray(value) ? value.filter(isFields).filter(isRight) : []) as T[]
 
@@ -110,6 +115,7 @@ export function readSaved(value: unknown): LearningData {
     attempts: listOf<Attempt>(value.attempts, (item) => isAttempt(item) && isKnown(item.learnerId)),
     keyDays: listOf<KeyDay>(value.keyDays, (item) => isKeyDay(item) && isKnown(item.learnerId)),
     texts: listOf<OwnText>(value.texts, (item) => isOwnText(item) && isKnown(item.learnerId)),
+    scores: listOf<GameScore>(value.scores, (item) => isScore(item) && isKnown(item.learnerId)),
     lastLearnerId: isKnown(value.lastLearnerId) ? (value.lastLearnerId as string) : null,
   }
 }

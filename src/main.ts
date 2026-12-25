@@ -15,6 +15,7 @@ import './styles/practice.css'
 import './styles/placement.css'
 import './styles/keyboard.css'
 import './styles/progress.css'
+import './styles/games.css'
 import './styles/hands.css'
 
 import { createApp } from 'vue'

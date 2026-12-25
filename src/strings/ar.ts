@@ -3,6 +3,7 @@
  * English set joins later with the same keys (docs/PLAN.md, section 7, piece 8).
  */
 import { common } from './ar-common'
+import { games } from './ar-games'
 import { learners } from './ar-learners'
 import { panels } from './ar-panels'
 import { path } from './ar-path'
@@ -14,6 +15,7 @@ import { texts } from './ar-texts'
 
 export const t = {
   common,
+  games,
   learners,
   panels,
   path,

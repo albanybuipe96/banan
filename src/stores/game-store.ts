@@ -1,0 +1,148 @@
+/** The game being played: its state, whether it stands still, and the learner's best scores. */
+import { defineStore } from 'pinia'
+import type { GameId } from '../../shared/learning'
+import { plain, useLearningStore } from './learning-store'
+import { useProgressStore } from './progress-store'
+import { useTextsStore } from './texts-store'
+import { TEXTS_BY_LESSON } from '@/content/texts/texts-by-lesson'
+import { WORDS_BY_LESSON } from '@/content/words/words-by-lesson'
+import { seededRandom } from '@/domain/drills/random'
+import { CHAIN, type Chain } from '@/domain/games/chain'
+import { isOver, type GameBase, type GameRules } from '@/domain/games/game'
+import { MEMORY, type Memory } from '@/domain/games/memory'
+import { RACE, type Race } from '@/domain/games/race'
+import { letGo, RAIN, type Rain } from '@/domain/games/rain'
+import {
+  countWords,
+  FEWEST_WORDS,
+  lineSource,
+  wordOrder,
+  type WordSources,
+} from '@/domain/games/words'
+import { charactersOf } from '@/domain/layouts/layouts'
+import type { KeyPress } from '@/domain/layouts/types'
+import { paceOf, withScore } from '@/domain/learners/games'
+import { wordsOf, wordsToType } from '@/domain/own-texts/text-to-type'
+import { keysLearnedBy, topicOf } from '@/domain/path/lessons'
+
+type AnyGame = Rain | Chain | Memory | Race
+/** Each game's rules, given only its own state. */
+const RULES = { rain: RAIN, chain: CHAIN, memory: MEMORY, race: RACE } as unknown as Readonly<
+  Record<GameId, GameRules<AnyGame & GameBase>>
+>
+
+/** Enough for the longest game; then they come round again. */
+const WORDS_READY = 600
+
+/** The last lesson whose keys are learned: not the one whose keys are practised now. */
+function lessonKnown(): number {
+  const { current, lessonReached } = useProgressStore()
+  return current?.kind === 'keys' ? current.lesson - 1 : lessonReached
+}
+
+function wordSources(random: () => number): WordSources {
+  const known = lessonKnown()
+  const { texts, canType } = useTextsStore()
+  const lessons = Object.entries(WORDS_BY_LESSON)
+    .filter(([lesson]) => Number(lesson) <= known && topicOf(Number(lesson)) !== 'tashkeel')
+    .flatMap(([, words]) => words)
+  return {
+    lessons,
+    own: texts.map(({ text }) => wordsToType(text, false, canType).join(' ').split(' ')),
+    texts: Object.values(TEXTS_BY_LESSON).flatMap((all) => all.map(({ text }) => wordsOf(text))),
+    learned: keysLearnedBy(known),
+    weak: useProgressStore().weakKeys,
+    random,
+  }
+}
+
+export const useGameStore = defineStore('game', {
+  state: () => ({
+    id: null as GameId | null,
+    // replaced whole at every tick, so there is nothing inside it to watch
+    game: null as Readonly<AnyGame> | null,
+    isPaused: false,
+    /** The key just pressed by mistake, until the next press. */
+    wrongCode: null as string | null,
+    /** The best before this game; null when it is the first. */
+    bestBefore: null as number | null,
+  }),
+  getters: {
+    isOver: (state): boolean => state.game !== null && isOver(state.game),
+    bestOf(): (id: GameId) => number | null {
+      const { data, learnerId } = useLearningStore()
+      const scores = data.scores.filter((one) => one.learnerId === learnerId)
+      return (id) => {
+        const own = scores.filter(({ game }) => game === id).map(({ score }) => score)
+        return own.length ? Math.max(...own) : null
+      }
+    },
+    /** With the first letters only there are too few words to play with. */
+    canPlay: (): boolean => countWords(wordSources(() => 0)) >= FEWEST_WORDS,
+    learned: (): string[] => keysLearnedBy(lessonKnown()),
+  },
+  actions: {
+    start(id: GameId, seed: number = Date.now()) {
+      const { data, learnerId } = useLearningStore()
+      const random = seededRandom(seed)
+      const sources = wordSources(random)
+      const words = wordOrder(sources, WORDS_READY)
+      const pace = paceOf(data.attempts, learnerId)
+      this.id = id
+      this.bestBefore = this.bestOf(id)
+      this.isPaused = false
+      this.wrongCode = null
+      this.game = RULES[id].start({ words, line: lineSource(sources, words), pace, random })
+    },
+
+    /** Time passing, in milliseconds. */
+    tick(ms: number) {
+      if (this.isPaused) return
+      this.change((rules, game) => rules.tick(game, ms))
+    },
+
+    /** Returns whether the key means anything here. */
+    press(press: KeyPress): boolean {
+      if (!this.game || this.isOver) return false
+      if (press.code === 'Backspace') {
+        if (this.id === 'rain' && !this.isPaused) this.game = letGo(this.game as Rain)
+        return true
+      }
+      const typed = charactersOf(useLearningStore().layout, press)
+      if (typed === null) return false
+      if (this.isPaused) return true
+      const { slips } = this.game
+      this.change((rules, game) => [...typed].reduce(rules.press, game))
+      this.wrongCode = this.game.slips > slips ? press.code : null
+      return true
+    },
+
+    change(work: (rules: GameRules<AnyGame & GameBase>, game: AnyGame) => AnyGame) {
+      if (!this.id || !this.game || this.isOver) return
+      this.game = work(RULES[this.id], this.game as AnyGame)
+      if (this.isOver) void this.record()
+    },
+
+    async record(now = new Date()) {
+      const learning = useLearningStore()
+      if (!this.id || !this.game || learning.learnerId === null) return
+      const { score } = this.game
+      const { learnerId } = learning
+      const played = { learnerId, game: this.id, score, at: now.toISOString() }
+      learning.data = withScore(learning.data, played)
+      await learning.save((to) => to.saveScore(plain(played)))
+    },
+
+    pause() {
+      if (this.game && !this.isOver) this.isPaused = true
+    },
+    resume() {
+      this.isPaused = false
+    },
+    leave() {
+      this.id = null
+      this.game = null
+      this.isPaused = false
+    },
+  },
+})

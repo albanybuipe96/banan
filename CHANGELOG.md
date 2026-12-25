@@ -52,3 +52,5 @@
   is offered to a new learner, and is in the account.
 - Fixed: nothing could be pasted in the Mac app. It now has an Edit menu, and a menu under the right
   button in the fields.
+- Four games: rain, the chain, from memory, and the race. Their words are from the lessons reached and
+  the learner's own texts. Each grows harder until three lives are gone, and the best score is kept.

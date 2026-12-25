@@ -3,6 +3,7 @@
 // side panel. It stays in place while the page scrolls under it.
 import AppIcon from './AppIcon.vue'
 import StarMark from './StarMark.vue'
+import { useGameStore } from '@/stores/game-store'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePanelStore, type PanelId } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
@@ -11,6 +12,12 @@ import { t } from '@/strings/ar'
 const learning = useLearningStore()
 const panel = usePanelStore()
 const practice = usePracticeStore()
+const game = useGameStore()
+
+function back() {
+  practice.leave()
+  game.leave()
+}
 
 /** The first group is what a learner does; the second is about the app. */
 const GROUPS: PanelId[][] = [
@@ -26,7 +33,7 @@ const GROUPS: PanelId[][] = [
     <span class="app-name-latin" lang="en">{{ t.common.appNameLatin }}</span>
 
     <nav class="app-header-end" :aria-label="t.panels.tools">
-      <button v-if="practice.part" type="button" class="header-back" @click="practice.leave()">
+      <button v-if="practice.part || game.id" type="button" class="header-back" @click="back">
         <AppIcon name="back" :size="18" />
         {{ t.practice.back }}
       </button>
