@@ -14,7 +14,7 @@ isnaadinstitute.org).
 
 ## Workflow
 
-- **Branches:** `main` is the default branch; all work goes into **`dev`**. Never commit to `dev`
+- **Branches:** `master` is the default branch; all work goes into **`dev`**. Never commit to `dev`
   directly: branch from `dev` (`feature/...`) and open a pull request into `dev`.
 - **One pull request per piece of work**, reviewed and merged by the maintainer; never merge one
   yourself. Before pushing more to a branch, check that its pull request is still open; if it was
