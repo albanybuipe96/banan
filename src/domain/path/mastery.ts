@@ -16,6 +16,8 @@ export const MASTERY_MARKS: Readonly<Record<PartKind, MasteryMarks>> = {
   sentences: { accuracy: 0.96, speed: 18 },
   paragraphs: { accuracy: 0.96, speed: 25 },
   essays: { accuracy: 0.97, speed: 30 },
+  // nothing is asked of the learner's own texts
+  own: { accuracy: 0, speed: 0 },
 }
 
 /** The marks must be met this many times, so one lucky try is not enough. */

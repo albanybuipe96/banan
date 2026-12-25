@@ -33,7 +33,23 @@ over.
 من نفس، «وأنظرو» ← وأنظر، «حجر» (the mouse's) ← جحر، «وبع ذلك» ← وبعد ذلك. تهذيب الأسماء: «يتميا» ←
 يتيما. صيد الخاطر: «ما يدون له أجره» ← ما يدوم. To be checked against a printed copy.
 
-## Adding a text
+## The learner's own texts
+
+«نصوصي» in the bar: any text the learner pastes. It is saved as it was pasted, and what is typed is
+worked out each time by `domain/own-texts/text-to-type.ts`:
+
+- Without tashkīl and taṭwīl at first; each text has a switch to type them.
+- ﷺ, ﵁ and the like are spelled out, and so are letters copied from a PDF as glyphs.
+- A sign the keyboard in use doesn't have is typed as one it has (« as "), or left out. The form says
+  what is left out. The dagger alif is one of these on every arrangement but Apple's.
+- A long text is typed in sittings of five pages (`sitting.ts`). The place reached is saved in words,
+  so it means the same whatever is left out. A sitting left in the middle is kept, as an essay is,
+  until the app closes.
+
+It is practised as a whole text is (`kind: 'own'`), beside the path: it opens and masters nothing, but
+its results and weak keys count.
+
+## Adding a text to the lessons
 
 Add it to its file with its source. `tests/unit/content/texts.test.ts` checks that it uses only keys
 that have been taught, that its length suits its stage, and that it has a source. Lessons may have any

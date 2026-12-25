@@ -2,6 +2,7 @@
 import { defineStore } from 'pinia'
 import { useLearningStore } from './learning-store'
 import { useProgressStore } from './progress-store'
+import { useTextsStore } from './texts-store'
 import { TEXTS_BY_LESSON } from '@/content/texts/texts-by-lesson'
 import { WORDS_BY_LESSON } from '@/content/words/words-by-lesson'
 import { buildDrill } from '@/domain/drills/build-drill'
@@ -29,6 +30,8 @@ interface Practice {
   lines: string[]
   /** Where each line comes from; empty for drills. */
   sources: string[]
+  /** Where in a text of the learner's own it started (`OwnText.place`). */
+  place: number
   /** One session a line, the last one under way. */
   sessions: TypingSession[]
   /** The key just pressed by mistake, until the next press. */
@@ -44,6 +47,7 @@ const nothing = (): Practice => ({
   part: null,
   lines: [],
   sources: [],
+  place: 0,
   sessions: [],
   wrongCode: null,
   watch: STOPPED,
@@ -51,10 +55,17 @@ const nothing = (): Practice => ({
   result: null,
 })
 
+const isLong = ({ kind }: LessonPart) => kind === 'essays' || kind === 'own'
+
 const keptId = (part: LessonPart) => `${useLearningStore().learnerId} ${partId(part)}`
 
 function linesOf(part: LessonPart, seed: number): Passage[] {
   const progress = useProgressStore()
+  if (part.kind === 'own') {
+    const { byId, sittingOf } = useTextsStore()
+    const source = byId(part.textId)?.title ?? ''
+    return (sittingOf(part.textId)?.pages ?? []).map((text) => ({ text, source }))
+  }
   if (isText(part.kind)) {
     const done = progress.attempts[partId(part)]?.length ?? 0
     return textPractice(part.kind, TEXTS_BY_LESSON[part.lesson]!, done)
@@ -73,7 +84,7 @@ export const usePracticeStore = defineStore('practice', {
   state: () => ({
     ...nothing(),
     /**
-     * Essays left before their end, by learner and part, to go on with. They are kept while the app
+     * Essays and own texts left before their end, by learner and part, to go on with. They are kept while the app
      * is open.
      */
     kept: {} as Record<string, Practice>,
@@ -110,10 +121,12 @@ export const usePracticeStore = defineStore('practice', {
         return
       }
       const passages = linesOf(part, seed)
+      if (!passages.length) return
       const lines = passages.map(({ text }) => text)
       const sources = passages.map(({ source }) => source)
       const sessions = [startSession(lines[0]!, isText(part.kind))]
-      this.replaceWith({ ...nothing(), part, lines, sources, sessions })
+      const place = useTextsStore().byId(part.textId)?.place ?? 0
+      this.replaceWith({ ...nothing(), part, lines, sources, place, sessions })
     },
 
     /** Practice for the weak keys, if there are any. */
@@ -148,6 +161,7 @@ export const usePracticeStore = defineStore('practice', {
       this.watch = stopped(this.watch, now)
       this.result = resultOf(this.sessions)
       void useProgressStore().record(this.part!, this.result, keyTotalsOf(this.sessions))
+      void useTextsStore().typed(this.part!.textId, this.place)
     },
 
     /** Nothing to pause before the first key, or after the last. */
@@ -166,10 +180,10 @@ export const usePracticeStore = defineStore('practice', {
 
     /** The same text from its beginning. */
     restart() {
-      const { part, lines, sources } = this
+      const { part, lines, sources, place } = this
       if (!part) return
       const sessions = [startSession(lines[0]!, isText(part.kind))]
-      this.replaceWith({ ...nothing(), part, lines, sources, sessions })
+      this.replaceWith({ ...nothing(), part, lines, sources, place, sessions })
     },
 
     /**
@@ -180,14 +194,19 @@ export const usePracticeStore = defineStore('practice', {
       this.$patch((current) => void Object.assign(current, state))
     },
 
-    /** Back to the path. An essay takes a while, so one left before its end is kept. */
+    /** A text set down for later is let go. */
+    forget(part: LessonPart) {
+      delete this.kept[keptId(part)]
+    },
+
+    /** Back to the path. A long text takes a while, so one left before its end is kept. */
     leave(now = performance.now()) {
-      const { part, lines, sources, sessions, result } = this
+      const { part, lines, sources, place, sessions, result } = this
       const isBegun = sessions.some((session) => session.position > 0)
-      if (part?.kind === 'essays' && !result && isBegun) {
+      if (part && isLong(part) && !result && isBegun) {
         this.kept[keptId(part)] = {
           ...nothing(),
-          ...{ part, lines, sources },
+          ...{ part, lines, sources, place },
           sessions: sessions.map(rested),
           watch: stopped(this.watch, now),
         }

@@ -11,6 +11,7 @@ import type { TypingResult } from '@/domain/typing/results'
 import { clockFace } from '@/domain/typing/stopwatch'
 import { usePracticeStore } from '@/stores/practice-store'
 import { useProgressStore } from '@/stores/progress-store'
+import { useTextsStore } from '@/stores/texts-store'
 import { t } from '@/strings/ar'
 
 const props = defineProps<{ part: LessonPart; result: TypingResult }>()
@@ -20,17 +21,25 @@ const progress = useProgressStore()
 
 const marks = computed(() => MASTERY_MARKS[props.part.kind])
 const passed = computed(() => isPass(props.part.kind, props.result))
-const nextPart = computed(() =>
-  progress.isMastered(props.part) ? progress.after(props.part) : null,
-)
+const texts = useTextsStore()
+/** Of a text of one's own, what is typed after this; null once it was typed to its end. */
+const restOfText = computed(() => {
+  const text = texts.byId(props.part.textId)
+  return text && !texts.isFinished(text) ? props.part : null
+})
+const nextPart = computed(() => {
+  if (props.part.kind === 'own') return restOfText.value
+  return progress.isMastered(props.part) ? progress.after(props.part) : null
+})
 
 const primaryLabel = computed(() => {
-  if (nextPart.value) return t.result.next
+  if (nextPart.value) return props.part.kind === 'own' ? t.result.rest : t.result.next
   const isDone = props.part.kind === 'review' && !progress.weakKeys.length
   return isDone ? t.practice.back : t.result.again
 })
 
 const title = computed(() => {
+  if (props.part.kind === 'own') return nextPart.value ? t.result.wellDone : t.result.textDone
   if (!passed.value) return t.result.notYet
   if (props.part.kind === 'review') return t.result.reviewed
   return progress.isMastered(props.part) ? t.result.mastered : t.result.passed
@@ -44,6 +53,7 @@ const advice = computed(() => {
 
 /** The same again; a review takes the letters that are weak now, or ends when none are. */
 function again() {
+  if (props.part.kind === 'own' && nextPart.value) return practice.restart()
   if (props.part.kind !== 'review') practice.start(props.part)
   else if (progress.weakKeys.length) practice.review()
   else practice.leave()

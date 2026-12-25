@@ -11,7 +11,14 @@ import GlassPane from '@/components/glass/GlassPane.vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
 import { useKeySounds } from '@/composables/use-key-sounds'
 import { useTypingKeys } from '@/composables/use-typing-keys'
-import { isText, keysLearnedBy, textKind, topicOf, type LessonPart } from '@/domain/path/lessons'
+import {
+  EVERY_KEY,
+  isText,
+  keysLearnedBy,
+  textKind,
+  topicOf,
+  type LessonPart,
+} from '@/domain/path/lessons'
 import { useLearningStore } from '@/stores/learning-store'
 import { usePanelStore } from '@/stores/panel-store'
 import { usePracticeStore } from '@/stores/practice-store'
@@ -22,10 +29,14 @@ const props = defineProps<{ part: LessonPart }>()
 const practice = usePracticeStore()
 const learning = useLearningStore()
 const panel = usePanelStore()
-const learned = computed(() => keysLearnedBy(props.part.lesson))
+const learned = computed(() =>
+  props.part.kind === 'own' ? EVERY_KEY : keysLearnedBy(props.part.lesson),
+)
 
 const stage = computed(() => {
   const { lesson, kind } = props.part
+  // the learner's own texts are beside the path
+  if (kind === 'own') return null
   if (isText(kind)) return kind
   if (topicOf(lesson) !== 'letters') return 'signs'
   return kind === 'words' ? 'words' : 'keys'
@@ -33,6 +44,7 @@ const stage = computed(() => {
 
 const heading = computed(() => {
   const { lesson, kind } = props.part
+  if (kind === 'own') return t.panels.titles.texts
   if (isText(kind)) return `${t.path.lesson(lesson)}: ${t.path.texts[lesson]}`
   const about = t.practice.headings[textKind(props.part) as keyof typeof t.practice.headings]
   return kind === 'review' ? about : `${t.path.lesson(lesson)}: ${about}`
@@ -64,7 +76,8 @@ useTypingKeys((press, now) => {
 
 <template>
   <main class="practice-page">
-    <StageRibbon :current="stage" />
+    <StageRibbon v-if="stage" :current="stage" />
+    <div v-else class="stage-none" />
     <div class="practice-space">
       <GlassPane :class="{ paused: practice.isPaused && !panel.open }">
         <h1>{{ heading }}</h1>

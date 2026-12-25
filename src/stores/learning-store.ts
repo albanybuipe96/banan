@@ -27,7 +27,7 @@ let storage: LearningStorage | null = null
  * A copy without Vue's wrappers, which what is read from the store carries: Electron refuses to send
  * them to its other half, and nothing would be saved.
  */
-const plain = <T>(data: T): T => JSON.parse(JSON.stringify(data)) as T
+export const plain = <T>(data: T): T => JSON.parse(JSON.stringify(data)) as T
 
 /** Unique enough on one computer, and it works on pages that may not use `crypto.randomUUID`. */
 const newId = (now: Date) => `${now.getTime().toString(36)}-${Math.random().toString(36).slice(2)}`

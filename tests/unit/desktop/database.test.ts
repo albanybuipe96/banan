@@ -6,10 +6,12 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { keepDailyCopy, openDatabaseFile } from '../../../electron/library/database-file'
 import {
   deleteLearner,
+  deleteText,
   readLearning,
   writeLastLearner,
   writeLearner,
   writePractice,
+  writeText,
 } from '../../../electron/library/learning'
 import { MIGRATIONS } from '../../../electron/library/schema'
 import { SqliteConnection } from '../../../electron/library/sqlite-connection'
@@ -22,8 +24,14 @@ import {
   type Learner,
   type LearningData,
 } from '../../../shared/learning'
-import { withLearner, withoutLearner, withPractice } from '@/domain/learners/change-saved'
-import { learner, practice } from '../../helpers/learning'
+import {
+  withLearner,
+  withoutLearner,
+  withoutText,
+  withPractice,
+  withText,
+} from '@/domain/learners/change-saved'
+import { learner, ownText, practice } from '../../helpers/learning'
 
 let SQL: SqlJsStatic
 beforeAll(async () => {
@@ -75,11 +83,23 @@ describe('the database', () => {
     }
     writeLearner(db, changed)
     step(withLearner(page, changed))
+    for (const text of [
+      ownText('1', 'a'),
+      ownText('2', 'bb'),
+      ownText('3', 'bb'),
+      { ...ownText('2', 'bb'), title: 'آخر', withMarks: true, place: 2 },
+    ]) {
+      writeText(db, text)
+      step(withText(page, text))
+    }
+    deleteText(db, '3')
+    step(withoutText(page, '3'))
     writeLastLearner(db, 'a')
     step({ ...page, lastLearnerId: 'a' })
     deleteLearner(db, 'a')
     step(withoutLearner(page, 'a'))
     expect(page.attempts).toHaveLength(1)
+    expect(page.texts).toHaveLength(1)
   })
 
   it('opens a database from before the keyboard and fonts could be changed, with everything in it', () => {

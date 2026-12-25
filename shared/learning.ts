@@ -108,10 +108,25 @@ export interface KeyDay extends KeyTotals {
   day: string
 }
 
+/** A text the learner brought, to practise on. */
+export interface OwnText {
+  id: string
+  learnerId: string
+  title: string
+  /** As it was pasted. */
+  text: string
+  /** Whether its tashkīl and taṭwīl are typed too. */
+  withMarks: boolean
+  /** How far the learner has typed it, in words. */
+  place: number
+  createdAt: string
+}
+
 export interface LearningData {
   learners: Learner[]
   attempts: Attempt[]
   keyDays: KeyDay[]
+  texts: OwnText[]
   /** The learner to welcome back when the app opens. */
   lastLearnerId: string | null
 }
@@ -126,5 +141,6 @@ export const nothingSaved = (): LearningData => ({
   learners: [],
   attempts: [],
   keyDays: [],
+  texts: [],
   lastLearnerId: null,
 })

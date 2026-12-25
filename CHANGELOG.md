@@ -44,3 +44,5 @@
 - Fixed: the desktop app didn't keep changes to a learner's settings after a restart.
 - On a Mac the letters now lie where a PC has them («Arabic - PC»). Apple's own arrangement is a
   choice of its own, «ماك آبل», beside it and Windows.
+- «نصوصي»: paste any text and practise it, without its marks or with them. A long one is typed in
+  sittings, and each goes on from the last.

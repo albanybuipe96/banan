@@ -34,6 +34,7 @@ export async function openAsLearner(
       slips: 5,
       time: 0,
     })),
+    texts: [],
     lastLearnerId: 'a',
   }
   await page.goto('/')
@@ -92,7 +93,14 @@ export const practiceOverflow = (page: Page): Promise<string[]> =>
   page.evaluate(() => {
     const { scrollHeight, clientHeight, scrollWidth, clientWidth } = document.documentElement
     const problems = scrollHeight > clientHeight || scrollWidth > clientWidth ? ['scrolls'] : []
-    const parts = ['.stage-ribbon', '.glass-pane', '.practice-stats', '.finger-tip', '.keyboard']
+    const parts = [
+      '.app-header',
+      '.stage-ribbon, .stage-none',
+      '.glass-pane',
+      '.practice-stats',
+      '.finger-tip',
+      '.keyboard',
+    ]
     let above = 0
     for (const part of parts) {
       const { top, bottom } = document.querySelector(part)!.getBoundingClientRect()

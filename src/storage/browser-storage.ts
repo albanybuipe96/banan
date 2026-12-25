@@ -2,9 +2,15 @@
  * The web version's storage: one JSON text in localStorage. A browser may refuse it (a private
  * window, a full disk); then every save answers false and the learner is told.
  */
-import type { FinishedPractice, Learner, LearningData } from '../../shared/learning'
+import type { FinishedPractice, Learner, LearningData, OwnText } from '../../shared/learning'
 import type { LearningStorage } from './learning-storage'
-import { withLearner, withoutLearner, withPractice } from '@/domain/learners/change-saved'
+import {
+  withLearner,
+  withoutLearner,
+  withoutText,
+  withPractice,
+  withText,
+} from '@/domain/learners/change-saved'
 import { readSaved } from '@/domain/learners/read-saved'
 
 export const STORAGE_KEY = 'banan-v1'
@@ -30,6 +36,14 @@ export class BrowserStorage implements LearningStorage {
 
   saveLastLearner(id: string | null): Promise<boolean> {
     return this.change((data) => ({ ...data, lastLearnerId: id }))
+  }
+
+  saveText(text: OwnText): Promise<boolean> {
+    return this.change((data) => withText(data, text))
+  }
+
+  removeText(id: string): Promise<boolean> {
+    return this.change((data) => withoutText(data, id))
   }
 
   private read(): LearningData {

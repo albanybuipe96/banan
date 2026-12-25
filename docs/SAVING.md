@@ -9,6 +9,8 @@
 - **attempts**: every finished practice, with its accuracy, speed and time
 - **key days**: for each character, its presses, slips and time, added up by day, so that a
   weakness that has been overcome can be left behind
+- **own texts**: what the learner pasted, with its title, whether its marks are typed, and the place
+  reached
 - who was here last
 
 The learner's own music is kept apart, in IndexedDB (`docs/SOUNDS.md`).

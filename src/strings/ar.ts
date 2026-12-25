@@ -8,6 +8,7 @@ import { panels } from './ar-panels'
 import { path } from './ar-path'
 import { practice, result } from './ar-practice'
 import { sounds } from './ar-sounds'
+import { texts } from './ar-texts'
 
 export const t = {
   common,
@@ -17,4 +18,5 @@ export const t = {
   practice,
   result,
   sounds,
+  texts,
 }
