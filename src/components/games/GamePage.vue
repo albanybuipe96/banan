@@ -7,6 +7,7 @@ import GameOver from './GameOver.vue'
 import MemoryField from './MemoryField.vue'
 import RaceField from './RaceField.vue'
 import RainField from './RainField.vue'
+import SceneView from './SceneView.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import StarMark from '@/components/common/StarMark.vue'
 import KeyboardView from '@/components/keyboard/KeyboardView.vue'
@@ -54,6 +55,7 @@ useTypingKeys((press) => {
 
 <template>
   <main v-if="store.game" class="game-page">
+    <SceneView :id="id" :key="id" />
     <header class="game-bar" @mousedown.prevent>
       <h1>{{ t.games.names[id] }}</h1>
       <span class="lives" role="img" :aria-label="t.games.lives(store.game.lives)">

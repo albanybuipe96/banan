@@ -19,6 +19,7 @@ electron/        the desktop app: main.ts, the window, the menus, preload.ts (th
 src/
   domain/        the rules
   content/       word lists and texts, with their sources
+  scenery/       the landscapes behind the games, painted in code
   components/    the screen
   stores/        Pinia stores: the only place state changes
   storage/       saving: the desktop database or the browser
