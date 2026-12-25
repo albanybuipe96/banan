@@ -93,7 +93,7 @@ test('the hands and the Latin letters are hidden in the settings, and stay so', 
   await openPart(page, 1, 0)
   await expect(page.locator('.keyboard')).toBeVisible()
   await expect(page.locator('.hands')).toHaveCount(0)
-  await expect(page.locator('[data-code="KeyF"]')).toHaveText('ب')
+  await expect(page.locator('[data-code="KeyF"]')).toHaveText('ب[')
 })
 
 test('the hands are made fainter with the slider, at once and for good', async ({ page }) => {
@@ -117,4 +117,25 @@ test('the hands are made fainter with the slider, at once and for good', async (
   await page.reload()
   await openPart(page, 1, 0)
   expect(await opacity()).toBeCloseTo(0.135, 2)
+})
+
+test('the letters lie where a PC has them, or in the settings where Apple has them', async ({
+  page,
+}) => {
+  await openAsLearner(page)
+  const letters = async () => {
+    await openPart(page, 1, 0)
+    const keys = page.locator('.key-row').nth(3).locator('.key-main')
+    const found = (await keys.allTextContents()).slice(0, 4).join('')
+    // the keys themselves stay a Mac's
+    await expect(page.locator('.keyboard-mac')).toBeVisible()
+    await page.keyboard.press('Escape')
+    return found
+  }
+  expect(await letters()).toBe('ئءؤر')
+  await page.getByRole('button', { name: 'الإعدادات' }).click()
+  await page.getByRole('button', { name: 'ماك آبل' }).click()
+  await page.keyboard.press('Escape')
+  await page.reload()
+  expect(await letters()).toBe('ظطذد')
 })

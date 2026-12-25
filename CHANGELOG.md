@@ -42,3 +42,5 @@
 - The learner's own music plays behind the pages, one track after another, as loud as he likes. It is
   added from the sounds panel and stays on the computer.
 - Fixed: the desktop app didn't keep changes to a learner's settings after a restart.
+- On a Mac the letters now lie where a PC has them («Arabic - PC»). Apple's own arrangement is a
+  choice of its own, «ماك آبل», beside it and Windows.

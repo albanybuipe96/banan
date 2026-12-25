@@ -1,13 +1,18 @@
 /** Reading a press as a character, and finding the press that types a character. */
 import { otherDigit } from '../arabic-digits'
-import { MAC_LAYOUT } from './mac-layout'
+import { MAC_APPLE_LAYOUT } from './mac-apple-layout'
+import { MAC_PC_LAYOUT } from './mac-pc-layout'
 import type { KeyboardLayout, KeyPress, LayoutId } from './types'
 import { WINDOWS_LAYOUT } from './windows-layout'
 
 export const LAYOUTS: Readonly<Record<LayoutId, KeyboardLayout>> = {
-  mac: MAC_LAYOUT,
+  mac: MAC_PC_LAYOUT,
+  'mac-apple': MAC_APPLE_LAYOUT,
   windows: WINDOWS_LAYOUT,
 }
+
+export const isLayout = (value: unknown): value is LayoutId =>
+  typeof value === 'string' && Object.hasOwn(LAYOUTS, value)
 
 /** The layout people on this system most likely have (`navigator.platform` or Node's name). */
 export const suggestLayout = (platform: string): LayoutId =>
@@ -28,11 +33,11 @@ type Presses = ReadonlyMap<string, KeyPress>
 const pressesOfLayouts = new Map<LayoutId, Presses>()
 
 /**
- * The Mac types a taṭwīl from two keys. Shift and the hyphen is the one to teach: the other, left
+ * Apple's arrangement types a taṭwīl from two keys. Shift and the hyphen is the one to teach: the other, left
  * of 1, is in another place on European Macs. Either is right when pressed.
  */
 const isNotTaught = (layout: KeyboardLayout, code: string) =>
-  layout.id === 'mac' && code === 'Backquote'
+  layout.id === 'mac-apple' && code === 'Backquote'
 
 /** Every character of a layout with its easiest press: alone before Shift, Shift before Option. */
 function listPresses(layout: KeyboardLayout): Presses {

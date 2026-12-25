@@ -27,13 +27,13 @@ const isPressed = (code: string) => code.split(' ').some((one) => pressed.value.
 <template>
   <div
     class="keyboard"
-    :class="[`keyboard-${layout.id}`, { 'with-hands': look.hands }]"
+    :class="[`keyboard-${layout.keys}`, { 'with-hands': look.hands }]"
     dir="ltr"
     role="img"
     :aria-label="t.practice.keyboard"
   >
     <div class="key-rows">
-      <div v-for="(row, index) in KEY_ROWS[layout.id]" :key="index" class="key-row">
+      <div v-for="(row, index) in KEY_ROWS[layout.keys]" :key="index" class="key-row">
         <KeyCap
           v-for="shape in row"
           :key="shape.code"

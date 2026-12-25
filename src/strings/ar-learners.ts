@@ -10,7 +10,12 @@ export const learners = {
 
   name: 'الاسم',
   layoutLabel: 'لوحة الـمفاتيح',
-  layouts: { mac: 'ماك', windows: 'ويندوز' },
+  layouts: { mac: 'ماك', 'mac-apple': 'ماك آبل', windows: 'ويندوز' },
+  /**
+   * The bottom row's first keys, where they differ most. Arabic is read from the right, so the last
+   * written here is the leftmost, as on the keyboard.
+   */
+  layoutLetters: { mac: 'ر ؤ ء ئ', 'mac-apple': 'د ذ ط ظ', windows: 'ر ؤ ء ئ' },
   begin: 'ابدأ',
   save: 'حفظ',
   cancel: 'إلغاء',

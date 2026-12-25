@@ -1,12 +1,13 @@
 import type { KeyboardLayout } from './types'
 
 /**
- * The Windows «Arabic (101)» layout, called «Arabic - PC» on the Mac. From the Unicode project's
+ * The Windows «Arabic (101)» layout. From the Unicode project's
  * key maps (CLDR 43, ar-t-k0-windows). The keys that type two letters at once (لا and its hamza
  * forms) are kept as those two letters.
  */
 export const WINDOWS_LAYOUT: KeyboardLayout = {
   id: 'windows',
+  keys: 'windows',
   characters: {
     Backquote: { base: 'ذ', shift: '\u0651' }, // shadda
     Digit1: { base: '1', shift: '!' },

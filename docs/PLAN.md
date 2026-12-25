@@ -88,26 +88,30 @@ maintainer.**
 
 ## 3. The keyboard
 
-The app knows two layouts. The learner chooses at the start; the computer's own kind is suggested.
+The app knows three layouts, chosen at the start and in the settings; the computer's own kind is
+suggested.
 
-- **Arabic (Mac)**
-- **Arabic 101 (Windows)**, also called Arabic PC
+- **Mac**, with the letters where a PC has them (macOS calls it «Arabic - PC»): what a Mac gets first
+- **Mac, Apple's arrangement** («Arabic» in macOS), close to the iPad's
+- **Windows**, Arabic 101
 
-These 21 letters are in the same place on both, so lessons 1 to 7 are identical:
+The first and the last differ only in the digits (١ ٢ ٣ on the Mac) and in the keys drawn.
+
+These 21 letters are in the same place on all, so lessons 1 to 7 are identical:
 
     ض ص ث ق ف غ ع ه خ ح ج
     ش س ي ب ل ا ت ن م ك
 
 What differs:
 
-| | Mac | Windows (101) |
+| | Apple's arrangement | PC arrangement (Mac or Windows) |
 |---|---|---|
 | د ذ ر ز و ط ظ ة | bottom row, with ة at the end of the top row | bottom row, except د (end of the top row), ط (end of the home row), ذ (left of 1) |
 | ى | Shift + ي | its own key |
 | ء ئ ؤ | with Shift | their own keys |
 | أ | Shift + ز | Shift + ا |
 | لا | ل then ا | its own key, or ل then ا |
-| Digits typed | ١ ٢ ٣ | 1 2 3 |
+| Digits typed | ١ ٢ ٣ | ١ ٢ ٣ on the Mac, 1 2 3 on Windows |
 | Taṭwīl | Shift + the hyphen key | Shift + ت |
 | Dagger alif (هٰذا) | Option + ا | not on the standard layout |
 

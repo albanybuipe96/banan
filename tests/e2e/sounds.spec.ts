@@ -19,7 +19,12 @@ test.beforeEach(({ page }) =>
     } as typeof connect
     const RealAudio = window.Audio
     window.Audio = function () {
-      return (listening.player = new RealAudio())
+      const player = new RealAudio()
+      const play = player.play.bind(player)
+      // Chrome refuses only on sites it doesn't know yet; here it always does until a click or key
+      player.play = () =>
+        navigator.userActivation.hasBeenActive ? play() : Promise.reject(new Error('refused'))
+      return (listening.player = player)
     } as unknown as typeof Audio
   }),
 )

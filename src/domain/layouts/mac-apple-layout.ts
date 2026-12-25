@@ -1,12 +1,13 @@
 import type { KeyboardLayout } from './types'
 
 /**
- * The Mac's «Arabic» layout. From the Unicode project's key maps (CLDR 43, ar-t-k0-osx), which
+ * Apple's own arrangement, «Arabic» on the Mac; the iPad's letters lie much the same. From the Unicode project's key maps (CLDR 43, ar-t-k0-osx), which
  * describe macOS 10.9: to be checked on a real Mac before 1.0 (docs/PLAN.md, section 3). Of the
  * Option characters only the two that Arabic text needs are kept: the dagger alif and ٱ.
  */
-export const MAC_LAYOUT: KeyboardLayout = {
-  id: 'mac',
+export const MAC_APPLE_LAYOUT: KeyboardLayout = {
+  id: 'mac-apple',
+  keys: 'mac',
   characters: {
     Backquote: { base: 'ـ' },
     Digit1: { base: '١', shift: '!' },

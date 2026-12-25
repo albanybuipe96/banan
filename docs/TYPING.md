@@ -4,13 +4,15 @@ The rules behind practice, all in plain TypeScript (`src/domain/`).
 
 ## Layouts (`domain/layouts/`)
 
-`key-places.ts` says where each physical key is and which finger presses it; `mac-layout.ts` and
-`windows-layout.ts` say what each key types. A press is read by its **physical key**
+`key-places.ts` says where each physical key is and which finger presses it; `mac-pc-layout.ts`,
+`mac-apple-layout.ts` and `windows-layout.ts` say what each key types. A layout's `keys` says which
+keyboard is drawn, so the two Mac arrangements share one. A press is read by its **physical key**
 (`KeyboardEvent.code`), so the computer's own language doesn't matter. `pressFor` goes the other
 way, from a character to the press that types it, for the keyboard on the screen.
 
-The characters come from the Unicode project's key maps (CLDR 43). The Mac's describe macOS 10.9:
-check them on a real Mac before 1.0.
+The characters come from the Unicode project's key maps (CLDR 43). Apple's describe macOS 10.9.
+The Mac's PC arrangement has no map there: its letters follow the maintainer's picture, and its Shift
+characters are taken from Windows. Check both on a real Mac before 1.0.
 
 ## A typing session (`domain/typing/session.ts`)
 

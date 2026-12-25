@@ -96,7 +96,7 @@ test('the hand reaches for the key, and the key goes down with the real one', as
 })
 
 test('what is written on the keys stays on them, on both keyboards', async ({ page }) => {
-  for (const layout of ['mac', 'windows'] as const) {
+  for (const layout of ['mac', 'mac-apple', 'windows'] as const) {
     await openAsLearner(page, [], layout)
     await openPart(page, 1, 0)
     for (const size of [

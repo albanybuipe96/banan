@@ -17,6 +17,7 @@ import {
 } from '../../../shared/learning'
 
 import { isFont } from '../fonts'
+import { isLayout } from '../layouts/layouts'
 import { isKeySound } from '../sounds/key-sounds'
 
 type Fields = Record<string, unknown>
@@ -27,10 +28,7 @@ const isShare = (value: unknown): value is number => isCount(value) && value <= 
 const isFields = (value: unknown): value is Fields => typeof value === 'object' && value !== null
 
 const isLearner = (value: Fields): boolean =>
-  isText(value.id) &&
-  isText(value.name) &&
-  isText(value.createdAt) &&
-  (value.layout === 'mac' || value.layout === 'windows')
+  isText(value.id) && isText(value.name) && isText(value.createdAt) && isLayout(value.layout)
 
 /** Learners from before the choice was there get the keyboard as it comes. */
 function withKeyboard(learner: Learner): Learner {
