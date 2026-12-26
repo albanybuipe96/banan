@@ -175,7 +175,7 @@ export const useGameStore = defineStore('game', {
       this.wrongCode = null
       const from = cityReached(data.scores, learnerId)
       this.game = RULES[id].start({
-        ...{ ...words, pace, random, from, road: roadFrom },
+        ...{ ...words, pace, random, from, road: roadFrom, tuning: useLearningStore().games[id] },
       })
     },
 
@@ -204,7 +204,11 @@ export const useGameStore = defineStore('game', {
     change(work: (rules: GameRules<AnyGame & GameBase>, game: AnyGame) => AnyGame) {
       if (!this.id || !this.game || this.isOver) return
       const { score } = this.game
-      this.game = work(RULES[this.id], this.game as AnyGame)
+      // what is chosen in the panel while a game stands still holds from the next word on
+      const tuning = useLearningStore().games[this.id]
+      const isSame = this.game.setup.tuning === tuning
+      const game = isSame ? this.game : { ...this.game, setup: { ...this.game.setup, tuning } }
+      this.game = work(RULES[this.id], game as AnyGame)
       // every city is kept when it is reached: the journey goes on from there another day
       const isToKeep = this.id === 'journey' ? this.game.score > score : this.isOver
       if (isToKeep) void this.record()

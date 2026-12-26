@@ -82,3 +82,6 @@ The first version.
 - The app's icon: a key that bears the print of a fingertip, with Isnād's book at its heart and the dot of
   «ب» under it.
 - The Mac app and the Windows installer. The Mac app needs macOS 13 or later, as its Electron does.
+- Settings for each game: its speed, how many words come together, and the seconds between them (الرحلة has
+  its speed alone). They can be changed while playing.
+- A slider for the glass of the lesson cards, from solid to clear.

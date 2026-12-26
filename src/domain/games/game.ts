@@ -4,6 +4,7 @@
  * can be finished too.
  */
 import type { GameId } from '../../../shared/learning'
+import { AS_IT_COMES, type GameTuning } from '../../../shared/game-tuning'
 import { sameCharacter } from '../typing/same-character'
 
 export type { GameId }
@@ -26,6 +27,8 @@ export interface GameSetup {
   /** How fast the learner types, in characters a second: the games begin well under it. */
   pace: number
   random: () => number
+  /** What the learner chose for this game; it may change while it is played. */
+  tuning?: GameTuning
   /** The city that the journey goes on from. */
   from?: number
   /** The journey's: what is typed on the road from a city to the next. */
@@ -57,6 +60,15 @@ export const isOver = (game: GameBase): boolean => game.lives <= 0 || game.isDon
 export const isNext = (word: string, typed: number, character: string): boolean =>
   sameCharacter(character, word[typed] ?? '')
 
-/** The pace asked for: a share of the learner's own, growing with every step. */
-export const harder = (pace: number, share: number, growth: number, steps: number): number =>
-  pace * share * growth ** steps
+export const tuningOf = ({ tuning }: GameSetup): GameTuning => tuning ?? AS_IT_COMES
+/** What everything in the game is faster by: 1 as it comes. */
+export const speedOf = (setup: GameSetup): number => tuningOf(setup).speed / 100
+/** The time chosen between one and the next, in milliseconds, or else the game's own. */
+export const gapOr = (setup: GameSetup, own: number): number => {
+  const { gap } = tuningOf(setup)
+  return gap === null ? own : gap * 1000
+}
+
+/** The pace asked for: a share of the learner's own, at the speed chosen, growing with every step. */
+export const harder = (setup: GameSetup, share: number, growth: number, steps: number): number =>
+  setup.pace * speedOf(setup) * share * growth ** steps

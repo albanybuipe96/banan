@@ -208,7 +208,7 @@ export class Library implements Scene<Memory> {
 
   move(ms: number, game: Memory) {
     this.time += ms
-    const goal = { seen: 1, typed: 0.4, missed: 0.12 }[game.phase]
+    const goal = { seen: 1, typed: 0.4, missed: 0.12, done: 1 }[game.phase]
     this.light = towards(this.light, goal, ms, game.phase === 'missed' ? 90 : 420)
     const count = LIT_AT_FIRST + Math.floor(game.remembered / LINES_A_LAMP)
     LAMPS.forEach((_, index) => {

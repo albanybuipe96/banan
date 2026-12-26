@@ -28,7 +28,7 @@ test('the stars are alive, on the lessons page and while typing, and rest in a g
   expect(await changeIn(page, 700)).toBeGreaterThan(0.2)
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'الألعاب' }).click()
-  await page.locator('.games button').first().click()
+  await page.locator('.game-choice').first().click()
   await expect(page.locator('.app-backdrop')).toBeHidden()
 })
 

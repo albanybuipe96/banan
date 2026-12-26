@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { DEFAULT_GAMES } from '../../shared/game-tuning'
 import type { LayoutId, LearningData } from '../../shared/learning'
 import { localDay } from '../../src/domain/dates'
 
@@ -23,7 +24,14 @@ export async function openAsLearner(
         fonts: { texts: 'amiri', interface: 'own' },
         sounds: { keys: 'soft', keysVolume: 70, music: true, musicVolume: 50 },
         background: 'stars',
-        choices: { theme: 'green', textSize: 'usual', marks: 'usual', language: 'ar' },
+        choices: {
+          theme: 'green',
+          textSize: 'usual',
+          marks: 'usual',
+          language: 'ar',
+          clearness: 50,
+        },
+        games: DEFAULT_GAMES,
         startsAt: 1,
         createdAt: at,
       },

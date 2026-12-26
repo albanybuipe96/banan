@@ -25,6 +25,15 @@ import {
 import { isFont } from '../fonts'
 import { GAMES, type GameId } from '../games/game'
 import { isLayout } from '../layouts/layouts'
+import {
+  AS_IT_COMES,
+  DEFAULT_GAMES,
+  GAPS,
+  SPEEDS,
+  WORDS_TOGETHER,
+  type GamesTuning,
+  type GameTuning,
+} from '../../../shared/game-tuning'
 import { LAST_LESSON } from '../path/lessons'
 import { isKeySound } from '../sounds/key-sounds'
 
@@ -97,6 +106,24 @@ function withChoices(learner: Learner): Learner {
   return { ...learner, choices: { ...DEFAULT_CHOICES, ...choices } }
 }
 
+function readTuning(id: GameId, value: unknown): GameTuning {
+  if (!isFields(value)) return AS_IT_COMES
+  const { speed, words, gap } = value as Partial<GameTuning>
+  const isSpeed = isCount(speed) && speed >= SPEEDS.slowest && speed <= SPEEDS.fastest
+  return {
+    speed: isSpeed ? speed : AS_IT_COMES.speed,
+    words: WORDS_TOGETHER[id]?.find((one) => one === words) ?? null,
+    gap: (WORDS_TOGETHER[id] && GAPS.find((one) => one === gap)) ?? null,
+  }
+}
+
+function withGames(learner: Learner): Learner {
+  const saved: Partial<GamesTuning> = learner.games ?? {}
+  const ids = Object.keys(DEFAULT_GAMES) as GameId[]
+  const games = Object.fromEntries(ids.map((id) => [id, readTuning(id, saved[id])]))
+  return { ...learner, games: games as unknown as GamesTuning }
+}
+
 const isAttempt = (value: Fields): boolean =>
   isText(value.part) && isText(value.at) && isCount(value.accuracy) && isCount(value.speed)
 
@@ -130,6 +157,7 @@ export function readSaved(value: unknown): LearningData {
     .map(withStart)
     .map(withBackground)
     .map(withChoices)
+    .map(withGames)
   const isKnown = (id: unknown) => learners.some((learner) => learner.id === id)
   return {
     learners,
