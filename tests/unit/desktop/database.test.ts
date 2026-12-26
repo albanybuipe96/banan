@@ -18,6 +18,7 @@ import { MIGRATIONS } from '../../../electron/library/schema'
 import { SqliteConnection } from '../../../electron/library/sqlite-connection'
 import { handleLearningRequests } from '../../../electron/learning-ipc'
 import { CHANNELS } from '../../../shared/desktop-bridge'
+import { DEFAULT_GAMES } from '../../../shared/game-tuning'
 import {
   DEFAULT_FONTS,
   DEFAULT_SOUNDS,
@@ -82,7 +83,8 @@ describe('the database', () => {
       keyboard: { hands: false, faintness: 40, latin: true },
       fonts: { texts: 'katibeh', interface: 'reem-kufi' },
       background: 'dusk',
-      choices: { theme: 'wine', textSize: 'large', marks: 'strict', language: 'en' },
+      choices: { theme: 'wine', textSize: 'large', marks: 'strict', language: 'en', clearness: 80 },
+      games: { ...DEFAULT_GAMES, rain: { speed: 70, words: 3, gap: 2 } },
       startsAt: 16,
       sounds: { keys: 'wood', keysVolume: 10, music: false, musicVolume: 20 },
     }

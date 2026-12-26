@@ -1,5 +1,16 @@
 /** Rain: words fall, and each is typed before it lands. The first letter chooses the word. */
-import { harder, isNext, isOver, newGame, type GameBase, type GameRules } from './game'
+import {
+  gapOr,
+  harder,
+  isNext,
+  isOver,
+  newGame,
+  speedOf,
+  tuningOf,
+  type GameBase,
+  type GameRules,
+  type GameSetup,
+} from './game'
 
 export interface Drop {
   id: number
@@ -30,9 +41,28 @@ const LONGEST_WAIT = 700
 /** How far ahead to look for a word that begins with another letter than those in the air. */
 const LOOK_AHEAD = 8
 
-/** Milliseconds from one word to the next. */
-const gapAfter = ({ setup, score }: Rain, word: string) =>
-  ((word.length + 1) / harder(setup.pace, 0.55, 1.015, score)) * 1000
+const isTuned = (setup: GameSetup) => tuningOf(setup).words !== null || tuningOf(setup).gap !== null
+
+/**
+ * How many words may be in the air. With a time chosen between them they are kept to one a lane: a short
+ * one would have them fall over each other.
+ */
+const mostTogether = (setup: GameSetup) =>
+  tuningOf(setup).words ?? (tuningOf(setup).gap === null ? Infinity : LANES)
+
+/** Milliseconds from top to bottom. */
+function fallFor({ setup, score }: Rain): number {
+  const own = SLOWEST_FALL / 1.012 ** score
+  // where the words no longer come quicker and quicker, their fall alone brings the end
+  return (isTuned(setup) ? own : Math.max(own, FASTEST_FALL)) / speedOf(setup)
+}
+
+/** Milliseconds from one word to the next: as they are typed, or often enough for as many as were chosen. */
+function gapAfter({ setup, score }: Rain, word: string, fall: number): number {
+  const asTyped = ((word.length + 1) / harder(setup, 0.55, 1.015, score)) * 1000
+  const { words } = tuningOf(setup)
+  return gapOr(setup, words === null ? asTyped : Math.min(asTyped, fall / words))
+}
 
 function fallOne(game: Rain): Rain {
   const { setup, drops, fallen } = game
@@ -45,7 +75,7 @@ function fallOne(game: Rain): Rain {
   const taken = new Set(drops.slice(-(LANES - 1)).map(({ lane }) => lane))
   const free = Array.from({ length: LANES }, (_, lane) => lane).filter((lane) => !taken.has(lane))
   const lane = free[Math.floor(setup.random() * free.length)]!
-  const fall = Math.max(SLOWEST_FALL / 1.012 ** game.score, FASTEST_FALL)
+  const fall = fallFor(game)
   // the word found ahead changes places with the one that was due, which comes later
   const words = [...setup.words]
   const [due, found] = [fallen % words.length, (fallen + ahead.indexOf(word)) % words.length]
@@ -55,8 +85,18 @@ function fallOne(game: Rain): Rain {
     setup: { ...setup, words },
     drops: [...drops, { id: fallen, word, typed: 0, lane, height: 0, fall }],
     fallen: fallen + 1,
-    nextIn: gapAfter(game, word),
+    nextIn: gapAfter(game, word, fall),
   }
+}
+
+/**
+ * What is left of the wait for the next word. Where both the words and the time were chosen, the time is
+ * kept whole: it begins when there is room for a word.
+ */
+function waitOf({ setup, nextIn }: Rain, ms: number, inAir: number, hasRoom: boolean): number {
+  const { words, gap } = tuningOf(setup)
+  if (gap !== null) return hasRoom || words === null ? nextIn - ms : nextIn
+  return Math.min(nextIn - ms, inAir ? Infinity : LONGEST_WAIT)
 }
 
 function tick(game: Rain, ms: number): Rain {
@@ -64,9 +104,9 @@ function tick(game: Rain, ms: number): Rain {
   const drops = moved.filter(({ height }) => height < 1)
   const lives = Math.max(game.lives - (moved.length - drops.length), 0)
   const target = drops.some(({ id }) => id === game.target) ? game.target : null
-  const nextIn = Math.min(game.nextIn - ms, drops.length ? Infinity : LONGEST_WAIT)
-  const after = { ...game, drops, lives, target, nextIn }
-  return nextIn <= 0 && !isOver(after) ? fallOne(after) : after
+  const hasRoom = drops.length < mostTogether(game.setup)
+  const after = { ...game, drops, lives, target, nextIn: waitOf(game, ms, drops.length, hasRoom) }
+  return after.nextIn <= 0 && hasRoom && !isOver(after) ? fallOne(after) : after
 }
 
 function press(game: Rain, character: string): Rain {

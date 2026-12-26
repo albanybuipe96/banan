@@ -13,6 +13,7 @@ import BackgroundChoice from './BackgroundChoice.vue'
 import FontPicker from './FontPicker.vue'
 import ThemeChoice from './ThemeChoice.vue'
 import ChoiceRow from '@/components/common/ChoiceRow.vue'
+import SliderRow from '@/components/common/SliderRow.vue'
 import LayoutChoice from '@/components/learners/LayoutChoice.vue'
 import { FONT_FAMILIES } from '@/domain/fonts'
 import type { LayoutId } from '@/domain/layouts/types'
@@ -59,6 +60,12 @@ const faintness = computed<number>({
   set: (value) => learning.tryOut({ keyboard: { ...learning.keyboardLook, faintness: value } }),
 })
 
+/** The same for the glass of the lesson cards, seen on the page beside the panel. */
+const clearness = computed<number>({
+  get: () => learning.choices.clearness,
+  set: (value) => learning.tryOut({ choices: { ...learning.choices, clearness: value } }),
+})
+
 const FONTS = Object.keys(FONT_FAMILIES) as FontId[]
 const fontFor = <Use extends keyof Fonts>(use: Use) =>
   computed<Fonts[Use]>({
@@ -84,22 +91,13 @@ const interfaceFont = fontFor('interface')
     >
       {{ t.panels.keyboardLooks.hands }}
     </button>
-    <label v-if="learning.keyboardLook.hands" class="slider">
-      {{ t.panels.handsFaintness }}
-      <span class="slider-line">
-        <small aria-hidden="true">{{ t.panels.handsClearer }}</small>
-        <input
-          v-model.number="faintness"
-          type="range"
-          min="0"
-          max="100"
-          step="5"
-          :aria-label="t.panels.handsFaintness"
-          @change="change({ keyboard: learning.keyboardLook })"
-        />
-        <small aria-hidden="true">{{ t.panels.handsFainter }}</small>
-      </span>
-    </label>
+    <SliderRow
+      v-if="learning.keyboardLook.hands"
+      v-model="faintness"
+      :label="t.panels.handsFaintness"
+      :ends="[t.panels.handsClearer, t.panels.handsFainter]"
+      @chosen="change({ keyboard: learning.keyboardLook })"
+    />
     <button
       type="button"
       role="switch"
@@ -111,6 +109,12 @@ const interfaceFont = fontFor('interface')
     </button>
     <h3>{{ t.panels.theme }}</h3>
     <ThemeChoice v-model="theme" />
+    <SliderRow
+      v-model="clearness"
+      :label="t.panels.cardsClearness"
+      :ends="[t.panels.cardsSolid, t.panels.cardsClear]"
+      @chosen="change({ choices: learning.choices })"
+    />
     <h3>{{ t.panels.background }}</h3>
     <BackgroundChoice v-model="background" />
     <h3>{{ t.panels.textSize }}</h3>

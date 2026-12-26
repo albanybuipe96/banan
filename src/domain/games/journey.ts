@@ -37,7 +37,7 @@ function withLine(journey: Journey): Journey {
   const { setup, city, lines } = journey
   const { typed: line, unknown } = setup.road!(city)[lines]!
   const characters = line.length + TO_READ + unknown * TO_FIND
-  const time = (characters / harder(setup.pace, 0.55, 1.06, city)) * 1000
+  const time = (characters / harder(setup, 0.55, 1.06, city)) * 1000
   return { ...journey, line, typed: 0, time, left: time }
 }
 

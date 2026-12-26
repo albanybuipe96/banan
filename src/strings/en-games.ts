@@ -40,6 +40,7 @@ export const games = {
     seen: 'Remember it, then begin when you like',
     typed: 'Type what you remember',
     missed: 'This was the line',
+    done: 'Well done!',
   },
   you: 'You',
   race: {
@@ -47,6 +48,33 @@ export const games = {
     running: '',
     won: 'You won!',
     lost: 'It was faster this time',
+  },
+
+  tuning: {
+    open: (name: string) => `Settings: ${name}`,
+    speed: 'Speed',
+    slower: 'Slower',
+    faster: 'Faster',
+    auto: 'Auto',
+    number: (value: number) => String(value),
+    words: {
+      rain: 'How many words in the sky together?',
+      chain: 'How many words do you see together?',
+      memory: 'How many words in a line?',
+      race: 'How many words in a race?',
+    },
+    gap: {
+      rain: 'How many seconds between one word and the next?',
+      chain: 'How many seconds of rest between two words?',
+      memory: 'How many seconds of rest between two lines?',
+      race: 'How many seconds of rest between two races?',
+    },
+    hint: {
+      others:
+        '“Auto” fits your speed in the lessons. Whatever you choose, the game grows harder little by little.',
+      journey: 'The faster the journey, the sooner the water runs out.',
+    },
+    reset: 'Put it back as it was',
   },
 
   over: 'The game is over',

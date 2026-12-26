@@ -80,6 +80,13 @@ useTypingKeys((press) => {
         {{ t.games.best(id) }}: {{ t.games.score[id](store.bestBefore!) }}
       </small>
       <button
+        type="button"
+        :aria-label="t.games.tuning.open(t.games.names[id])"
+        @click="panel.show('games')"
+      >
+        <AppIcon name="settings" :size="18" />
+      </button>
+      <button
         v-if="!store.isOver"
         type="button"
         :aria-label="store.isPaused ? t.practice.resume : t.practice.pause"

@@ -1,4 +1,5 @@
 /** Reading and writing what the learners have done (shared/learning.ts) in the database. */
+import { DEFAULT_GAMES } from '../../shared/game-tuning'
 import {
   DEFAULT_BACKGROUND,
   DEFAULT_CHOICES,
@@ -17,12 +18,16 @@ import type { SqliteConnection } from './sqlite-connection'
 
 const LAST_LEARNER = 'lastLearnerId'
 
-type LearnerRow = Omit<Learner, 'keyboard' | 'fonts' | 'sounds' | 'background' | 'choices'> & {
+type LearnerRow = Omit<
+  Learner,
+  'keyboard' | 'fonts' | 'sounds' | 'background' | 'choices' | 'games'
+> & {
   keyboard: string | null
   fonts: string | null
   sounds: string | null
   background: Learner['background'] | null
   choices: string | null
+  games: string | null
 }
 
 /** A learner from before the choice was there, or an unreadable one, gets it as it comes. */
@@ -41,7 +46,7 @@ export function readLearning(db: SqliteConnection): LearningData {
   return {
     learners: db
       .all<LearnerRow>(
-        `SELECT id, name, layout, keyboard, fonts, sounds, background, choices, starts_at AS startsAt, created_at AS createdAt
+        `SELECT id, name, layout, keyboard, fonts, sounds, background, choices, games, starts_at AS startsAt, created_at AS createdAt
          FROM learners ORDER BY created_at, rowid`,
       )
       .map((row) => ({
@@ -51,6 +56,7 @@ export function readLearning(db: SqliteConnection): LearningData {
         sounds: readChoice(row.sounds, DEFAULT_SOUNDS),
         background: row.background ?? DEFAULT_BACKGROUND,
         choices: readChoice(row.choices, DEFAULT_CHOICES),
+        games: readChoice(row.games, DEFAULT_GAMES),
       })),
     attempts: db.all<Attempt>(
       'SELECT learner_id AS learnerId, part, accuracy, speed, at FROM attempts ORDER BY id',
@@ -78,11 +84,11 @@ export function writeLearner(db: SqliteConnection, learner: Learner): void {
     // not INSERT OR REPLACE: that deletes the old row first, and the learner's work with it
     db.run(
       `INSERT INTO learners (id, name, layout, keyboard, fonts, sounds, background, choices,
-         starts_at, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         games, starts_at, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (id) DO UPDATE SET name = excluded.name, layout = excluded.layout,
          keyboard = excluded.keyboard, fonts = excluded.fonts, sounds = excluded.sounds, background = excluded.background,
-         choices = excluded.choices,
+         choices = excluded.choices, games = excluded.games,
          starts_at = excluded.starts_at`,
       [
         learner.id,
@@ -93,6 +99,7 @@ export function writeLearner(db: SqliteConnection, learner: Learner): void {
         JSON.stringify(learner.sounds),
         learner.background,
         JSON.stringify(learner.choices),
+        JSON.stringify(learner.games),
         learner.startsAt,
         learner.createdAt,
       ],

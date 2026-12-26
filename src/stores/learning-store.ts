@@ -3,6 +3,7 @@
  * once; if saving fails, `notSaved` says so and the app goes on.
  */
 import { defineStore } from 'pinia'
+import { DEFAULT_GAMES, type GamesTuning } from '../../shared/game-tuning'
 import {
   DEFAULT_BACKGROUND,
   DEFAULT_CHOICES,
@@ -59,6 +60,9 @@ export const useLearningStore = defineStore('learning', {
     background(): BackgroundId {
       return this.learner?.background ?? DEFAULT_BACKGROUND
     },
+    games(): GamesTuning {
+      return this.learner?.games ?? DEFAULT_GAMES
+    },
     choices(): Choices {
       if (this.learner) return this.learner.choices
       // the list of learners is in the look and language of the one who was here last
@@ -99,6 +103,7 @@ export const useLearningStore = defineStore('learning', {
         sounds: { ...DEFAULT_SOUNDS },
         background: DEFAULT_BACKGROUND,
         choices: { ...DEFAULT_CHOICES, language: this.choices.language },
+        games: DEFAULT_GAMES,
         startsAt: 1,
         createdAt: now.toISOString(),
       }
@@ -108,7 +113,7 @@ export const useLearningStore = defineStore('learning', {
     },
 
     /** Shows (or sounds) a choice while a slider moves; `changeLearner` keeps it. */
-    tryOut(choice: Partial<Pick<Learner, 'keyboard' | 'sounds'>>) {
+    tryOut(choice: Partial<Pick<Learner, 'keyboard' | 'sounds' | 'choices' | 'games'>>) {
       if (this.learner) this.data = withLearner(this.data, { ...this.learner, ...choice })
     },
 

@@ -62,4 +62,8 @@ export const MIGRATIONS: string[] = [
   `
   ALTER TABLE learners ADD COLUMN choices TEXT;
   `,
+  // 10: how each learner wants the games to go (JSON; null means as they come)
+  `
+  ALTER TABLE learners ADD COLUMN games TEXT;
+  `,
 ]
