@@ -6,6 +6,10 @@ Curriculum Designer.
 
 Developer: Albany Buipe, [Isnād Institute](https://isnaadinstitute.org).
 
+## Download
+
+For Mac and Windows: [the latest version](https://github.com/albanybuipe96/banan/releases/latest).
+
 ## Running it
 
 With Node.js 22:

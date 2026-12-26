@@ -60,4 +60,11 @@ CHROME_PATH=/path/to/chrome node tools/icon/render.mjs
 
 1. Change `version` in `package.json` (and `npm install`, for `package-lock.json`).
 2. In the CHANGELOG, give what is under "Unreleased" a heading with the version and the date.
-3. Merge `dev` into `master`, then build.
+3. Write `docs/releases/<version>.md`: what people read on the download page, in Arabic and English.
+4. Merge `dev` into `master`.
+5. Tag it: `git checkout master && git pull && git tag v<version> && git push origin v<version>`.
+
+The **Release** workflow (`.github/workflows/release.yml`) does the rest: it builds and tries the apps, and only
+if all is well publishes them at <https://github.com/albanybuipe96/banan/releases>, where anyone can
+download them and nothing expires. A tag that isn't the version of `package.json` is refused. If a Mac build is
+cancelled for want of a machine, press **Re-run failed jobs**: nothing has been published yet.

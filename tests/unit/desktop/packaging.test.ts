@@ -54,4 +54,12 @@ describe('the packaged apps', () => {
   it('are of a version that the CHANGELOG has', () => {
     expect(readFileSync('CHANGELOG.md', 'utf8')).toContain(`## ${version} (`)
   })
+
+  it('have a download page that names each file, twice: in Arabic and in English', () => {
+    const page = readFileSync(`docs/releases/${version}.md`, 'utf8')
+    const files = ['-arm64.dmg', '-universal.dmg'].map((end) => `Banan-${version}${end}`)
+    for (const file of [...files, `Banan-Setup-${version}-x64.exe`]) {
+      expect(page.split(`\`${file}\``), file).toHaveLength(3)
+    }
+  })
 })

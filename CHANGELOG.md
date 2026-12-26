@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 1.0.0 (25 December 2026)
+## 1.0.0 (26 December 2026)
 
 The first version.
 
