@@ -12,12 +12,16 @@ export const panels = {
     sound: 'Sounds',
     settings: 'Settings',
     account: 'Learner',
+    about: 'About Banan',
   },
 
   keyboardLooks: { hands: 'Show the hands', latin: 'Latin letters on the keys' },
   handsFaintness: 'How see-through the hands are',
   handsClearer: 'Clearer',
   handsFainter: 'Fainter',
+  birds: 'Birds in the sky',
+  fish: 'Fish in the water',
+  lifeAmounts: { none: 'None', few: 'A few', many: 'Many' },
   theme: 'Theme',
   themes: { green: 'Green', lapis: 'Lapis', wine: 'Wine', night: 'Night' },
   cardsClearness: 'How clear the lesson cards are',
@@ -63,5 +67,4 @@ export const panels = {
       text: 'Enter takes you to the next practice, and Esc takes you back to the path.',
     },
   ],
-  about: (version: string) => `Banan ${version}, from Isnād Institute`,
 }

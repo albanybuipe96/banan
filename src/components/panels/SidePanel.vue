@@ -2,6 +2,7 @@
 // The panel that slides in beside the page. A real <dialog>: it takes the keyboard while it is
 // open (so nothing is typed into a practice behind it), closes with Esc, and gives the focus back.
 import { computed, useTemplateRef, watch, type Component } from 'vue'
+import AboutPanel from './AboutPanel.vue'
 import AccountPanel from './AccountPanel.vue'
 import CertificatesPanel from './CertificatesPanel.vue'
 import GamesPanel from './GamesPanel.vue'
@@ -25,6 +26,7 @@ const PANELS: Record<PanelId, Component> = {
   sound: SoundPanel,
   settings: SettingsPanel,
   account: AccountPanel,
+  about: AboutPanel,
 }
 
 const panel = usePanelStore()
@@ -36,7 +38,12 @@ const content = computed(() => (panel.open ? PANELS[panel.open] : null))
 watch(
   () => panel.open,
   (open) => {
-    if (open) return dialog.value?.showModal()
+    if (open) {
+      // one panel may lead to another, and an open dialog can't be opened
+      if (!dialog.value?.open) dialog.value?.showModal()
+      dialog.value?.scrollTo(0, 0)
+      return
+    }
     dialog.value?.close()
     // the focus goes back to the icon; but where one types, Enter would press it again
     const isTyping = practice.part !== null || game.id !== null

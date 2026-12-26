@@ -2,7 +2,15 @@
 import { defineStore } from 'pinia'
 
 export type PanelId =
-  'progress' | 'texts' | 'games' | 'certificates' | 'help' | 'sound' | 'settings' | 'account'
+  | 'progress'
+  | 'texts'
+  | 'games'
+  | 'certificates'
+  | 'help'
+  | 'sound'
+  | 'settings'
+  | 'account'
+  | 'about'
 
 export const usePanelStore = defineStore('panel', {
   state: () => ({ open: null as PanelId | null }),

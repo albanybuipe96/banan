@@ -13,6 +13,7 @@ export const panels = {
     sound: 'الأصوات',
     settings: 'الإعدادات',
     account: 'الـمتعلّم',
+    about: 'حول بَنان',
   },
 
   keyboardLooks: {
@@ -31,6 +32,9 @@ export const panels = {
     dusk: 'الوادي غروبًا',
     night: 'الوادي ليلًا',
   },
+  birds: 'طيور في السماء',
+  fish: 'أسماك في الـماء',
+  lifeAmounts: { none: 'بلا', few: 'قليلة', many: 'كثيرة' },
   theme: 'السِّمة',
   themes: { green: 'الأخضر', lapis: 'اللازوردي', wine: 'العنّابي', night: 'الليلي' },
   cardsClearness: 'شفافية بطاقات الدروس',
@@ -68,5 +72,4 @@ export const panels = {
       text: 'مفتاح الإدخال ينقلك إلـىٰ التمرين التالي، ومفتاح Esc يعيدك إلـىٰ الـمسار.',
     },
   ],
-  about: (version: string) => `بَنان ${version}، من معهد الإسناد`,
 }

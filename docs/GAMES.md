@@ -104,7 +104,8 @@ than they are.
 ## The scenes
 
 Behind each game is a landscape as large as the window, painted in code (`src/scenery/`): no pictures,
-no people, no animals.
+no people, no animals. (The background of the app may have birds and fish, for a learner who chooses them: see
+`docs/INTERFACE.md`.)
 
 | Game | Scene | What moves it |
 |---|---|---|

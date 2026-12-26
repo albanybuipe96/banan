@@ -87,3 +87,8 @@ The first version.
 - A slider for the glass of the lesson cards, from solid to clear.
 - The hands reach far keys as real ones do: the palm goes there, while the index keeps to its ridge and the
   thumb to the space bar. No finger is stretched any more, and each lies on its key.
+- «حول بَنان»: what the app is, its version, the institute, where its texts are from, where the progress is kept,
+  and the fonts and icons. It opens from the app's name in the bar, the help and the desktop menu.
+- The Mac app is built and tried on GitHub too, for Apple silicon and for Intel, and is signed on the spot, so that
+  a downloaded copy opens.
+- Birds in the sky and fish in the lake, few or many, for a learner who chooses them in the settings.

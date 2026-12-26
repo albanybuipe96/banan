@@ -10,6 +10,7 @@ import PathPage from '@/components/path/PathPage.vue'
 import PlacementResult from '@/components/practice/PlacementResult.vue'
 import PracticePage from '@/components/practice/PracticePage.vue'
 import ResultPage from '@/components/practice/ResultPage.vue'
+import { useAppMenu } from '@/composables/use-app-menu'
 import { useFonts } from '@/composables/use-fonts'
 import { useLook } from '@/composables/use-look'
 import { useMusic } from '@/composables/use-music'
@@ -23,6 +24,7 @@ const certificates = useCertificatesStore()
 const learning = useLearningStore()
 const game = useGameStore()
 const practice = usePracticeStore()
+useAppMenu()
 useFonts()
 useLook()
 useMusic()

@@ -124,3 +124,23 @@ turns it into three CSS variables, set by `use-look.ts` and used in `styles/card
 alone: its cards, their chapters and the column beside them. In the middle nothing differs from the glass
 of the themes. Over a dim valley it stays whiter however clear it is chosen, and on clear glass the
 fainter words darken, so that all can be read. A computer set to less transparency has plain sheets.
+
+## «حول بَنان»
+
+`AboutPanel.vue`, opened from the app's name in the bar, from the help, and from the desktop app's own menu
+(`use-app-menu.ts`; the main process only asks the page to show it). Its words are in `strings/ar-about.ts`: when a
+text from a new book is added, name its author there too. The fonts' names are in `app-info.ts`; the desktop
+apps carry their licences and the icons' in `licences/`.
+
+## Birds and fish
+
+Under the background in the settings, each «بلا», «قليلة» or «كثيرة» (`choices.birds`, `choices.fish`); there are none
+until the learner chooses. They are silhouettes in the colours of each hour (`valley-hours.ts`), without
+features, and are where the time says: nothing about them is kept from one picture to the next.
+
+- **Birds** (`scenery/birds.ts`) cross in flocks, far ones in a wedge between the sky and the mountains, near ones
+  over the lake. Over the stars they are of the stars' own glass, and follow the theme.
+- **Fish** (`scenery/fish.ts`) swim under the lake, and one leaps now and then. The stars have no water, so there
+  the choice isn't shown.
+- With them the background is shown 30 times a second, not 20 (`isLively`): wings look stiff otherwise. A slow
+  computer still shows it less often (`pace.ts`), and one set to little motion shows them standing still.

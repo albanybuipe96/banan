@@ -4,6 +4,7 @@
  *   assets/icon.icns         the Mac app
  *   assets/icon.ico          the Windows app and its installer
  *   assets/icon-1024.png     the same picture, to look at or to use elsewhere
+ *   src/assets/banan-icon.png  «حول بَنان»
  *   src/assets/favicon.png   the browser's tab, for the web version
  *
  * «بَنان» is the fingertips: a key of the keyboard bears the print of one, whose green and gold ridges meet
@@ -184,5 +185,6 @@ for (const [name, size] of [
 }
 writeFileSync('assets/icon.icns', icns(mac))
 writeFileSync('assets/icon-1024.png', mac.at(-1)[1])
+writeFileSync('src/assets/banan-icon.png', await png(224, false))
 writeFileSync('src/assets/favicon.png', await png(64, false, SMALL))
 await browser.close()

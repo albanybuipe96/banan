@@ -64,8 +64,19 @@
       "out/**/*",
       "package.json"
     ],
+    "extraResources": [
+      {
+        "from": "src/assets",
+        "to": "licences",
+        "filter": [
+          "fonts/OFL-*.txt",
+          "icons/LICENSE-*.txt"
+        ]
+      }
+    ],
     "mac": {
       "icon": "assets/icon.icns",
+      "identity": "-",
       "category": "public.app-category.education",
       "minimumSystemVersion": "13.0",
       "target": [
