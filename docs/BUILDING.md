@@ -2,25 +2,32 @@
 
 ## The Mac
 
-On a Mac with Apple silicon, with Node.js 22:
+**On GitHub.** The **Mac app** workflow (`.github/workflows/mac.yml`) builds two disk images on a Mac, copies the
+app out of each into Applications and tries it there (`tools/desktop/smoke-test.mjs`). They are kept for 30 days on
+the run's page, under «Artifacts»:
 
-```sh
-npm install
-npm run dist            # dist/Banan-<version>-arm64.dmg
-npm run dist:universal  # Apple silicon and Intel in one app
-```
+| File | For |
+|---|---|
+| `Banan-<version>-arm64.dmg` | Macs with Apple silicon (M1 and later) |
+| `Banan-<version>-universal.dmg` | any Mac, Intel ones too; about twice the size |
 
-It runs on macOS 13 (Ventura) and later, as Electron 45 does.
+It runs on pull requests that touch the desktop app or its packaging, and by hand: Actions ▸ Mac app ▸ Run
+workflow.
 
-The app is not signed with an Apple developer certificate. The first time it opens, macOS says it can't
-verify it: open **System Settings ▸ Privacy & Security** and click **Open Anyway**. If macOS says that the
-app "is damaged", run `xattr -cr /Applications/Banan.app`.
+**On a Mac** with Node.js 22, the same with `npm install`, then `npm run dist` or `npm run dist:universal`.
+
+The app runs on macOS 13 (Ventura) and later, as Electron 45 does.
+
+**It has no Apple developer certificate,** only a signature made on the spot (`"identity": "-"`), which costs
+nothing. The first time it opens, macOS says it can't verify it: open **System Settings ▸ Privacy & Security**
+and click **Open Anyway**. Without even that signature, Apple silicon says that a downloaded app "is damaged",
+and won't open it at all.
 
 ## Windows
 
 The **Windows installer** workflow (`.github/workflows/windows.yml`) builds
 `Banan-Setup-<version>-x64.exe` on a Windows machine, installs it, tries the installed app
-(`tools/windows/smoke-test.mjs`), uninstalls it, and checks that the learners' progress is still there. The
+(`tools/desktop/smoke-test.mjs`), uninstalls it, and checks that the learners' progress is still there. The
 installer is kept for 30 days on the run's page, under «Artifacts». It runs on pull requests that touch the
 desktop app or its packaging, and by hand: Actions ▸ Windows installer ▸ Run workflow.
 

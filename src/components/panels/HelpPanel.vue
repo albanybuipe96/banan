@@ -1,10 +1,11 @@
 <script setup lang="ts">
 // How the app works, in a few lines.
-import { APP_INFO } from '@/app-info'
 import { PASSES_NEEDED } from '@/domain/path/mastery'
+import { usePanelStore } from '@/stores/panel-store'
 import { useProgressStore } from '@/stores/progress-store'
 import { t } from '@/strings'
 
+const panel = usePanelStore()
 const progress = useProgressStore()
 </script>
 
@@ -17,6 +18,8 @@ const progress = useProgressStore()
       <h3>{{ topic.title }}</h3>
       <p>{{ topic.text }}</p>
     </template>
-    <p class="panel-footnote">{{ t.panels.about(APP_INFO.version) }}</p>
+    <div class="panel-actions">
+      <button type="button" @click="panel.show('about')">{{ t.panels.titles.about }}</button>
+    </div>
   </section>
 </template>

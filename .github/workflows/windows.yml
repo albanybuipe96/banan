@@ -1,5 +1,5 @@
 # Builds the Windows installer on a Windows machine, installs it, tries the installed app
-# (tools/windows/smoke-test.mjs), uninstalls it, and keeps the installer as the run's artifact. Runs on pull
+# (tools/desktop/smoke-test.mjs), uninstalls it, and keeps the installer as the run's artifact. Runs on pull
 # requests that touch the desktop app or its packaging, and by hand from the Actions tab.
 # See docs/BUILDING.md.
 name: Windows installer
@@ -12,7 +12,7 @@ on:
       - 'assets/**'
       - 'package.json'
       - 'package-lock.json'
-      - 'tools/windows/**'
+      - 'tools/desktop/**'
       - '.github/workflows/windows.yml'
   workflow_dispatch:
 
@@ -47,7 +47,7 @@ jobs:
           Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait
 
       - name: Try the installed app
-        run: node tools/windows/smoke-test.mjs smoke-test
+        run: node tools/desktop/smoke-test.mjs smoke-test
 
       - name: Uninstall it
         shell: pwsh

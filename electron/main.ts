@@ -4,6 +4,7 @@ import { app, BrowserWindow, dialog, ipcMain, Menu } from 'electron'
 import initSqlJs from 'sql.js'
 // electron-vite copies the WebAssembly file next to the built main.js and gives its path
 import sqlWasmPath from 'sql.js/dist/sql-wasm.wasm?asset'
+import { CHANNELS } from '../shared/desktop-bridge'
 import { handleLearningRequests } from './learning-ipc'
 import { readLearning } from './library/learning'
 import { openDatabaseFile, type DatabaseFile } from './library/database-file'
@@ -40,20 +41,20 @@ function writeDatabase(): void {
   }
 }
 
-function showAbout(): void {
-  void dialog.showMessageBox({
-    type: 'info',
-    title: APP_NAME,
-    message: mainStrings().aboutTitle,
-    detail: mainStrings().aboutDetail(app.getVersion(), databaseFile?.path ?? ''),
-  })
-}
-
 /** Brings the window forward, opening it if there is none (as macOS allows). */
-function showWindow(): void {
+function showWindow(): BrowserWindow {
   const window = mainWindow() ?? createMainWindow()
   if (window.isMinimized()) window.restore()
   window.focus()
+  return window
+}
+
+/** The page has «حول بَنان»; a window that has just been opened is waited for. */
+function showAbout(): void {
+  const { webContents } = showWindow()
+  const show = () => webContents.send(CHANNELS.showAbout)
+  if (webContents.isLoading()) webContents.once('did-finish-load', show)
+  else show()
 }
 
 async function start(): Promise<void> {
@@ -68,6 +69,7 @@ async function start(): Promise<void> {
   const isMac = process.platform === 'darwin'
   Menu.setApplicationMenu(Menu.buildFromTemplate(buildMenuTemplate({ about: showAbout }, isMac)))
   handlePdfRequests(ipcMain)
+  ipcMain.handle(CHANNELS.dataPath, () => databaseFile?.path ?? '')
   createMainWindow()
   // macOS: clicking the Dock icon with no window open opens a new one
   app.on('activate', () => {

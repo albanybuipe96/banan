@@ -7,7 +7,10 @@
 import type { DesktopBridge } from '../../shared/desktop-bridge'
 import { BrowserStorage } from './browser-storage'
 
-export type LearningStorage = Omit<DesktopBridge, 'isDesktop' | 'platform' | 'savePdf'>
+export type LearningStorage = Omit<
+  DesktopBridge,
+  'isDesktop' | 'platform' | 'savePdf' | 'dataPath' | 'onShowAbout'
+>
 
 /** The desktop bridge, or null in the web version. */
 export const desktopBridge = (): DesktopBridge | null => window.bananDesktop ?? null

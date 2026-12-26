@@ -19,8 +19,8 @@ isnaadinstitute.org).
 - **One pull request per piece of work**, reviewed and merged by the maintainer; never merge one
   yourself. Before pushing more to a branch, check that its pull request is still open; if it was
   merged, branch again from `dev`.
-- **Don't build the .dmg.** The maintainer runs `npm run dist` on his Mac. The Windows installer is built
-  and tried by the Windows installer workflow on GitHub (`docs/BUILDING.md`).
+- **The .dmg and the Windows installer** are built and tried by their workflows on GitHub
+  (`docs/BUILDING.md`); don't try to build them elsewhere.
 - **Questions to the maintainer** are asked as choices he can click, not as a list to answer in
   writing.
 

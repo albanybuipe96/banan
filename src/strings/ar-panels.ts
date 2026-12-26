@@ -13,6 +13,7 @@ export const panels = {
     sound: 'الأصوات',
     settings: 'الإعدادات',
     account: 'الـمتعلّم',
+    about: 'حول بَنان',
   },
 
   keyboardLooks: {
@@ -68,5 +69,4 @@ export const panels = {
       text: 'مفتاح الإدخال ينقلك إلـىٰ التمرين التالي، ومفتاح Esc يعيدك إلـىٰ الـمسار.',
     },
   ],
-  about: (version: string) => `بَنان ${version}، من معهد الإسناد`,
 }

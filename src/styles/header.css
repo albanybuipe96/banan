@@ -26,6 +26,14 @@
   color: #ecd6a2;
 }
 
+.app-header .app-brand {
+  gap: 12px;
+  padding: 0 16px 0 2px;
+}
+:dir(ltr) > .app-header .app-brand {
+  padding: 0 16px 0 2px;
+}
+
 .app-header-end {
   display: flex;
   align-items: center;

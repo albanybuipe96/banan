@@ -47,6 +47,10 @@ describe('the packaged apps', () => {
     expect(build.mac.minimumSystemVersion).toBe('13.0')
   })
 
+  it('are signed on a Mac, if only on the spot: a downloaded one would not open', () => {
+    expect(build.mac.identity).toBe('-')
+  })
+
   it('are of a version that the CHANGELOG has', () => {
     expect(readFileSync('CHANGELOG.md', 'utf8')).toContain(`## ${version} (`)
   })
