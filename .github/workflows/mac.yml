@@ -1,0 +1,77 @@
+# Builds the Mac disk images on a Mac, copies the app out of each into Applications, checks its signature, tries
+# it (tools/desktop/smoke-test.mjs), and keeps the images as the run's artifacts. Runs on pull requests that
+# touch the desktop app or its packaging, and by hand from the Actions tab. See docs/BUILDING.md.
+name: Mac app
+
+on:
+  pull_request:
+    paths:
+      - 'electron/**'
+      - 'shared/**'
+      - 'assets/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tools/desktop/**'
+      - '.github/workflows/mac.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    name: dmg (${{ matrix.arch }})
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: arm64, script: dist, machine: macos-latest }
+          # tried on an Intel Mac, which is whom it is for
+          - { arch: universal, script: 'dist:universal', machine: macos-15-intel }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+        env:
+          # electron-builder downloads the Electron it packages by itself.
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+
+      - name: Build the disk image
+        run: npm run ${{ matrix.script }}
+
+      - name: Copy the app into Applications, as from the disk image's window
+        run: |
+          hdiutil attach dist/Banan-*-${{ matrix.arch }}.dmg -nobrowse -mountpoint /tmp/banan
+          cp -R /tmp/banan/Banan.app /Applications/
+          hdiutil detach /tmp/banan
+
+      - name: Check its signature and what it runs on
+        run: |
+          codesign --verify --deep --strict --verbose=2 /Applications/Banan.app
+          lipo -archs /Applications/Banan.app/Contents/MacOS/Banan
+
+      - name: Try the installed app
+        run: node tools/desktop/smoke-test.mjs smoke-test
+
+      - name: Keep the disk image
+        uses: actions/upload-artifact@v4
+        with:
+          name: banan-mac-${{ matrix.arch }}
+          path: dist/Banan-*-${{ matrix.arch }}.dmg
+          retention-days: 30
+
+      - name: Keep the pictures of the installed app
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-mac-${{ matrix.arch }}
+          path: smoke-test/
+          retention-days: 7

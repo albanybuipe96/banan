@@ -17,6 +17,8 @@ export const CHANNELS = {
   removeText: 'learning:remove-text',
   saveScore: 'learning:save-score',
   savePdf: 'page:save-pdf',
+  dataPath: 'app:data-path',
+  showAbout: 'app:show-about',
 } as const
 
 export type SaveOutcome = 'saved' | 'cancelled' | 'failed'
@@ -39,6 +41,10 @@ export interface DesktopBridge {
   saveScore(score: GameScore): Promise<boolean>
   /** The page as it prints, in a PDF with this name, where the learner chooses. */
   savePdf(name: string): Promise<SaveOutcome>
+  /** The file that has all the learners' progress. */
+  dataPath(): Promise<string>
+  /** Calls back when «حول بَنان» is chosen in the app's menu. */
+  onShowAbout(show: () => void): void
 }
 
 /** The bridge's name on the page's `window`. */

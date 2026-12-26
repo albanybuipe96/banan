@@ -16,6 +16,9 @@ const bridge: DesktopBridge = {
   removeText: (id) => ipcRenderer.invoke(CHANNELS.removeText, id),
   saveScore: (score) => ipcRenderer.invoke(CHANNELS.saveScore, score),
   savePdf: (name) => ipcRenderer.invoke(CHANNELS.savePdf, name),
+  dataPath: () => ipcRenderer.invoke(CHANNELS.dataPath),
+  // the event itself isn't handed on: it would give the page the whole of ipcRenderer
+  onShowAbout: (show) => void ipcRenderer.on(CHANNELS.showAbout, () => show()),
 }
 
 contextBridge.exposeInMainWorld(BRIDGE_NAME, bridge)

@@ -31,9 +31,18 @@ const GROUPS: PanelId[][] = [
 
 <template>
   <header class="app-header">
-    <StarMark :size="34" />
-    <span class="app-name">{{ t.common.appName }}</span>
-    <span class="app-name-latin" lang="en">{{ t.common.appNameLatin }}</span>
+    <button
+      type="button"
+      class="app-brand"
+      :aria-label="t.panels.titles.about"
+      :title="t.panels.titles.about"
+      :aria-expanded="panel.open === 'about'"
+      @click="panel.show('about')"
+    >
+      <StarMark :size="34" />
+      <span class="app-name">{{ t.common.appName }}</span>
+      <span class="app-name-latin" lang="en">{{ t.common.appNameLatin }}</span>
+    </button>
 
     <nav class="app-header-end" :aria-label="t.panels.tools">
       <button

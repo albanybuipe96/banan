@@ -1,4 +1,5 @@
 /** Every word of the interface in Arabic. The English set (en.ts) has the same keys. */
+import { about } from './ar-about'
 import { certificates } from './ar-certificates'
 import { common } from './ar-common'
 import { games } from './ar-games'
@@ -13,6 +14,7 @@ import { sounds } from './ar-sounds'
 import { texts } from './ar-texts'
 
 export const ar = {
+  about,
   certificates,
   common,
   games,

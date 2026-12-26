@@ -124,3 +124,10 @@ turns it into three CSS variables, set by `use-look.ts` and used in `styles/card
 alone: its cards, their chapters and the column beside them. In the middle nothing differs from the glass
 of the themes. Over a dim valley it stays whiter however clear it is chosen, and on clear glass the
 fainter words darken, so that all can be read. A computer set to less transparency has plain sheets.
+
+## «حول بَنان»
+
+`AboutPanel.vue`, opened from the app's name in the bar, from the help, and from the desktop app's own menu
+(`use-app-menu.ts`; the main process only asks the page to show it). Its words are in `strings/ar-about.ts`: when a
+text from a new book is added, name its author there too. The fonts' names are in `app-info.ts`; the desktop
+apps carry their licences and the icons' in `licences/`.

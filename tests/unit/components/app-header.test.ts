@@ -25,12 +25,16 @@ describe('the bar', () => {
   it('names every icon, and opens its panel', async () => {
     await useLearningStore().addLearner('مريم', 'mac')
     const header = mount(AppHeader)
-    const { account, ...icons } = t.panels.titles
+    const { account, about, ...icons } = t.panels.titles
     expect(names(header)).toEqual(Object.values(icons))
     expect(header.find('.header-account').text()).toBe('مريم')
     await header.find('.header-account').trigger('click')
     expect(usePanelStore().open).toBe('account')
     expect(account).toBeTruthy()
     expect(header.find('.header-account').attributes('aria-expanded')).toBe('true')
+    // the app's own name leads to what it is
+    expect(header.find('.app-brand').attributes('aria-label')).toBe(about)
+    await header.find('.app-brand').trigger('click')
+    expect(usePanelStore().open).toBe('about')
   })
 })

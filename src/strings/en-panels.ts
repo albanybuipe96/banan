@@ -12,6 +12,7 @@ export const panels = {
     sound: 'Sounds',
     settings: 'Settings',
     account: 'Learner',
+    about: 'About Banan',
   },
 
   keyboardLooks: { hands: 'Show the hands', latin: 'Latin letters on the keys' },
@@ -63,5 +64,4 @@ export const panels = {
       text: 'Enter takes you to the next practice, and Esc takes you back to the path.',
     },
   ],
-  about: (version: string) => `Banan ${version}, from Isnād Institute`,
 }

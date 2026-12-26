@@ -10,9 +10,6 @@ import type { LanguageId } from '../shared/learning'
 export const APP_NAME = 'Banan'
 
 const ar = {
-  aboutTitle: 'بَنان',
-  aboutDetail: (version: string, path: string) =>
-    `تعلُّم الكتابة بالعربية على لوحة الـمفاتيح\nالإصدار ${version}\n\nIsnād Institute · Albany Buipe\nisnaadinstitute.org\n\nبيانات الـمتعلّمين: ${path}`,
   databaseUnreadable: (movedTo: string) =>
     `تعذّرت قراءة بيانات الـمتعلّمين، فبُدئ ملف جديد.\nوحُفظ الـملف القديم باسم:\n${movedTo}`,
   databaseFailed: (message: string) => `تعذّر فتح بيانات الـمتعلّمين:\n${message}`,
@@ -50,9 +47,6 @@ const ar = {
 }
 
 const en: typeof ar = {
-  aboutTitle: 'Banan',
-  aboutDetail: (version: string, path: string) =>
-    `Learn to type in Arabic\nVersion ${version}\n\nIsnād Institute · Albany Buipe\nisnaadinstitute.org\n\nThe learners’ data: ${path}`,
   databaseUnreadable: (movedTo: string) =>
     `The learners’ data couldn’t be read, so a new file was begun.\nThe old one is kept as:\n${movedTo}`,
   databaseFailed: (message: string) => `The learners’ data couldn’t be opened:\n${message}`,
