@@ -53,4 +53,4 @@ CHROME_PATH=/path/to/chrome node tools/icon/render.mjs
 
 1. Change `version` in `package.json` (and `npm install`, for `package-lock.json`).
 2. In the CHANGELOG, give what is under "Unreleased" a heading with the version and the date.
-3. Merge `dev` into `main`, then build.
+3. Merge `dev` into `master`, then build.
