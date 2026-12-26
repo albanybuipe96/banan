@@ -1,4 +1,6 @@
 /** The four lights of the valley behind the app, and which of them the clock asks for. */
+import type { Distance } from './birds'
+import type { FishColours } from './fish'
 import type { Stop } from './paint'
 
 export type HourId = 'dawn' | 'day' | 'dusk' | 'night'
@@ -21,6 +23,9 @@ export interface HourLook {
   hill: Slope
   near: Slope
   trees: string
+  /** For those who want them: far ones are nearly of the sky's colour. */
+  birds: Readonly<Record<Distance, string>>
+  fish: FishColours
   /** What drifts in the air. */
   motes: string
 }
@@ -46,6 +51,8 @@ export const HOURS: Readonly<Record<HourId, HourLook>> = {
     hill: ['#5f8a78', '#8fb29a'],
     near: ['#35695a', '#214a40'],
     trees: '#27554a',
+    birds: { far: '#8f86a4', near: '#4f4a6a' },
+    fish: { under: '#4d7482', leaping: '#c98a6c', ring: 'rgb(255 250 236)' },
     motes: 'rgb(255 244 214)',
   },
   day: {
@@ -67,6 +74,8 @@ export const HOURS: Readonly<Record<HourId, HourLook>> = {
     hill: ['#5d9f74', '#93c498'],
     near: ['#2f7a5c', '#1b5242'],
     trees: '#22604a',
+    birds: { far: '#4f8299', near: '#ffffff' },
+    fish: { under: '#1f6678', leaping: '#f0b04e', ring: 'rgb(255 255 255)' },
     motes: 'rgb(255 255 240)',
   },
   dusk: {
@@ -89,6 +98,8 @@ export const HOURS: Readonly<Record<HourId, HourLook>> = {
     hill: ['#3f3a5c', '#6d4a63'],
     near: ['#26284a', '#15172e'],
     trees: '#1b1c38',
+    birds: { far: '#6a3f6c', near: '#241a3c' },
+    fish: { under: '#4a2f5e', leaping: '#2a1d42', ring: 'rgb(255 226 176)' },
     motes: 'rgb(255 214 140)',
   },
   night: {
@@ -110,6 +121,8 @@ export const HOURS: Readonly<Record<HourId, HourLook>> = {
     hill: ['#143a48', '#1f5058'],
     near: ['#0c2730', '#06151d'],
     trees: '#081d26',
+    birds: { far: '#7fa1bf', near: '#bdd2e4' },
+    fish: { under: '#1d4763', leaping: '#d3e4ef', ring: 'rgb(206 226 240)' },
     motes: 'rgb(255 220 140)',
   },
 }

@@ -37,7 +37,7 @@ const background = computed<BackgroundId>({
   get: () => learning.background,
   set: (choice) => change({ background: choice }),
 })
-const choice = <Name extends 'theme' | 'textSize' | 'language'>(name: Name) =>
+const choice = <Name extends 'theme' | 'textSize' | 'language' | 'birds' | 'fish'>(name: Name) =>
   computed<Choices[Name]>({
     get: () => learning.choices[name],
     set: (chosen) => change({ choices: { ...learning.choices, [name]: chosen } }),
@@ -45,6 +45,8 @@ const choice = <Name extends 'theme' | 'textSize' | 'language'>(name: Name) =>
 const theme = choice('theme')
 const textSize = choice('textSize')
 const language = choice('language')
+const birds = choice('birds')
+const fish = choice('fish')
 /** Each in its own language, for one who can't read the other. */
 const LANGUAGES = { ar: 'العربية', en: 'English' } as const
 const marks = computed<MarksLevel>({
@@ -117,6 +119,12 @@ const interfaceFont = fontFor('interface')
     />
     <h3>{{ t.panels.background }}</h3>
     <BackgroundChoice v-model="background" />
+    <h4>{{ t.panels.birds }}</h4>
+    <ChoiceRow v-model="birds" :label="t.panels.birds" :names="t.panels.lifeAmounts" />
+    <template v-if="background !== 'stars'">
+      <h4>{{ t.panels.fish }}</h4>
+      <ChoiceRow v-model="fish" :label="t.panels.fish" :names="t.panels.lifeAmounts" />
+    </template>
     <h3>{{ t.panels.textSize }}</h3>
     <ChoiceRow v-model="textSize" :label="t.panels.textSize" :names="t.panels.textSizes" />
     <h3>{{ t.panels.marks }}</h3>

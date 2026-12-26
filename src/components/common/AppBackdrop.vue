@@ -63,6 +63,14 @@ watch(
   },
   { immediate: true },
 )
+watch(
+  () => learning.choices,
+  ({ birds, fish }) => {
+    for (const each of [stars, valley]) each.keep({ birds, fish })
+    if (isStill) show()
+  },
+  { immediate: true },
+)
 watchEffect(() => {
   document.documentElement.dataset.light = hour.value && isDim(hour.value) ? 'dim' : 'bright'
 })

@@ -5,7 +5,8 @@
  */
 import type { ThemeId } from '../../shared/learning'
 import { seededRandom } from '@/domain/drills/random'
-import type { Backdrop } from './backdrop'
+import { NO_LIFE, type Backdrop, type Life } from './backdrop'
+import { birdsAt, showFoldedBird } from './birds'
 import { fillDown, glow, type Brush, type Size } from './paint'
 import { towards } from './scene'
 import { STAR_LOOKS, type Glass, type StarLook } from './star-colours'
@@ -75,6 +76,7 @@ export class Stars implements Backdrop {
   private push = 0
   private wave: number | null = null
   private shadow = 0
+  private life: Life = NO_LIFE
   private readonly sparks = Array.from({ length: SPARKS }, (_, index) => {
     const random = seededRandom(index + 3)
     return { x: random(), y: random(), pace: 0.4 + random(), size: 2.5 + random() * 5 }
@@ -89,6 +91,9 @@ export class Stars implements Backdrop {
     this.look = STAR_LOOKS[theme]
   }
 
+  keep(life: Life) {
+    this.life = life
+  }
   travel(characters: number) {
     this.push = Math.min(this.push + characters * PUSH, MOST_PUSH)
   }
@@ -99,7 +104,9 @@ export class Stars implements Backdrop {
     this.shadow = 1
   }
   get isLively(): boolean {
-    return this.push > 0.004 || this.wave !== null || this.shadow > 0.02
+    return (
+      this.life.birds !== 'none' || this.push > 0.004 || this.wave !== null || this.shadow > 0.02
+    )
   }
 
   move(ms: number) {
@@ -143,6 +150,7 @@ export class Stars implements Backdrop {
     for (const [index, star] of STARS.entries()) this.showStar(brush, star, index)
     const [x, y] = this.light
     glow(brush, x, y, height * 0.6, look.light, 'rgb(0 0 0 / 0%)')
+    this.showBirds(brush)
     this.showSparks(brush)
     if (this.wave !== null) this.showWave(brush, this.wave)
     if (this.shadow > 0.01) {
@@ -193,6 +201,19 @@ export class Stars implements Backdrop {
       brush.restore()
     }
     brush.restore()
+  }
+
+  private showBirds(brush: Brush) {
+    const { glass, line } = this.look
+    for (const distance of ['far', 'near'] as const) {
+      brush.globalAlpha = distance === 'far' ? 0.6 : 0.92
+      const kinds = distance === 'far' ? (['leaf', 'gold'] as const) : (['gold', 'deep'] as const)
+      birdsAt(this.life.birds, distance, this.size, this.time).forEach((bird, index) => {
+        const [pale, full] = glass[kinds[index % 2]!]
+        showFoldedBird(brush, bird, { pale, full, line })
+      })
+    }
+    brush.globalAlpha = 1
   }
 
   /** Small stars rising, coming and going. */
