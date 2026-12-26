@@ -14,6 +14,8 @@ on:
       - 'tools/desktop/**'
       - '.github/workflows/mac.yml'
   workflow_dispatch:
+  # for a release (release.yml)
+  workflow_call:
 
 permissions:
   contents: read

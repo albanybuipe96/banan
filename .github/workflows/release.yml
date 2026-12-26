@@ -1,0 +1,80 @@
+# Publishes a version on GitHub, for everyone to download: pushing the tag v1.2.3 builds and tries the Mac and
+# Windows apps by their own workflows, then makes a release with their three installers and the words of
+# docs/releases/1.2.3.md. Nothing is published unless every app was built and tried. On a pull request that
+# changes this file or the words, all of it runs but the publishing. See docs/BUILDING.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'docs/releases/**'
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the version, and find its words
+        id: read
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test -f "docs/releases/$version.md" || { echo "docs/releases/$version.md is missing"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Compare the tag with it
+        if: github.ref_type == 'tag'
+        run: |
+          test "$GITHUB_REF_NAME" = "v${{ steps.read.outputs.version }}" || {
+            echo "the tag is $GITHUB_REF_NAME, but package.json says ${{ steps.read.outputs.version }}"
+            exit 1
+          }
+
+  mac:
+    needs: version
+    uses: ./.github/workflows/mac.yml
+
+  windows:
+    needs: version
+    uses: ./.github/workflows/windows.yml
+
+  publish:
+    needs: [version, mac, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gather the installers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: banan-*
+          path: installers
+          merge-multiple: true
+
+      - name: Check that all three are there
+        run: |
+          cd installers
+          ls -l
+          for file in "Banan-$VERSION-arm64.dmg" "Banan-$VERSION-universal.dmg" "Banan-Setup-$VERSION-x64.exe"; do
+            test -s "$file" || { echo "$file is missing"; exit 1; }
+          done
+
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        run: |
+          gh release create "$GITHUB_REF_NAME" installers/* --verify-tag --latest \
+            --title "بَنان · Banan $VERSION" --notes-file "docs/releases/$VERSION.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
