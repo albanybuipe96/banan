@@ -8,7 +8,7 @@ const before = (lesson: number) =>
 const NAMES = ['الـمطر', 'السلسلة', 'الـحفظ', 'السباق', 'الرحلة']
 async function play(page: Page, name: string) {
   await page.getByRole('button', { name: 'الألعاب' }).click()
-  await page.getByRole('dialog').getByRole('button', { name }).click()
+  await page.locator('.game-choice', { hasText: name }).first().click()
   await expect(page.locator('.game-bar h1')).toHaveText(name)
 }
 
@@ -35,7 +35,7 @@ async function type(page: Page, text: string) {
 test('the games open with the third lesson, and are left with Esc', async ({ page }) => {
   await openAsLearner(page)
   await page.getByRole('button', { name: 'الألعاب' }).click()
-  await expect(page.locator('.games button').first()).toBeDisabled()
+  await expect(page.locator('.game-choice').first()).toBeDisabled()
   await openAsLearner(page, before(4))
   await play(page, NAMES[0]!)
   // the icon that opened the panel has let go of the keys
@@ -165,7 +165,7 @@ test('the journey: along a maqāmah to its city, and on another day from there',
   await page.reload()
   await page.getByRole('button', { name: 'الألعاب' }).click()
   await expect(page.getByRole('dialog')).toContainText('أبعد مدينة: صنعاء')
-  await page.getByRole('dialog').getByRole('button', { name: NAMES[4]! }).click()
+  await page.locator('.game-choice', { hasText: NAMES[4]! }).click()
   await page.getByRole('button', { name: 'إلـىٰ حلوان' }).click()
   await expect(page.locator('.game-line')).toBeVisible()
 })
@@ -248,7 +248,7 @@ test('the journey fits a small window in every city and on every road, in Englis
       )
       await page.reload()
       await page.locator('.header-icon').nth(2).click()
-      await page.locator('.games button').nth(4).click()
+      await page.locator('.game-choice').nth(4).click()
       expect(await problems(), `${language} ${score}`).toEqual(none)
       await page.keyboard.press('Enter')
       expect(await problems(), `${language} ${score} road`).toEqual(none)

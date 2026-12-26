@@ -1,6 +1,15 @@
 /** The race: a line against one's own pace, which quickens with every race won. */
 import { CHARACTERS_IN_A_WORD } from '../typing/results'
-import { harder, isNext, isOver, newGame, type GameBase, type GameRules } from './game'
+import {
+  gapOr,
+  harder,
+  isNext,
+  isOver,
+  newGame,
+  tuningOf,
+  type GameBase,
+  type GameRules,
+} from './game'
 
 export type RacePhase = 'waiting' | 'running' | 'won' | 'lost'
 
@@ -19,14 +28,14 @@ const WORDS_IN_A_RACE = 6
 const BETWEEN_RACES = 1500
 
 /** The other's pace, in characters a second. */
-export const otherPace = ({ setup, won }: Race): number => harder(setup.pace, 0.8, 1.06, won)
+export const otherPace = ({ setup, won }: Race): number => harder(setup, 0.8, 1.06, won)
 /** The same in words a minute. */
 export const otherSpeed = (race: Race): number => (otherPace(race) * 60) / CHARACTERS_IN_A_WORD
 
 const nextRace = (race: Race): Race => ({
   ...race,
   phase: 'waiting',
-  line: race.setup.line(WORDS_IN_A_RACE),
+  line: race.setup.line(tuningOf(race.setup).words ?? WORDS_IN_A_RACE),
   typed: 0,
   other: 0,
 })
@@ -44,7 +53,7 @@ function tick(race: Race, ms: number): Race {
     other: race.line.length,
     phase: 'lost',
     lives: race.lives - 1,
-    left: BETWEEN_RACES,
+    left: gapOr(race.setup, BETWEEN_RACES),
   }
 }
 
@@ -62,7 +71,7 @@ function press(race: Race, character: string): Race {
     // the speed that was beaten
     score: Math.max(race.score, Math.floor(otherSpeed(race))),
     won: race.won + 1,
-    left: BETWEEN_RACES,
+    left: gapOr(race.setup, BETWEEN_RACES),
   }
 }
 

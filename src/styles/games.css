@@ -166,6 +166,9 @@
   color: rgb(255 250 240 / 86%);
 }
 .game-next {
+  display: flex;
+  justify-content: center;
+  gap: 1.4em;
   font: 1.5rem/1.6 var(--font-letters);
   opacity: 0.7;
 }
@@ -199,6 +202,7 @@
 .race-field.lost .game-hint {
   color: #ffb3a4;
 }
+.memory-field.done :is(.game-hint, .game-line),
 .race-field.won .game-hint {
   font-weight: 600;
   color: #ffd27a;
@@ -270,7 +274,7 @@
   padding: 0;
   list-style: none;
 }
-.games button {
+.game-choice {
   display: flex;
   align-items: center;
   gap: 18px;
@@ -282,24 +286,24 @@
   text-align: start;
   line-height: 1.6;
 }
-.games button:enabled:hover {
+.game-choice:enabled:hover {
   background: var(--sheet);
   border-color: var(--gold);
 }
-.games button:disabled {
+.game-choice:disabled {
   opacity: 0.5;
   cursor: default;
 }
-.games .app-icon {
+.game-choice .app-icon {
   flex: none;
   color: var(--green-soft);
 }
-.games b {
+.game-choice b {
   display: block;
   font: 700 1.35rem/1.5 var(--font-title);
   color: var(--green);
 }
-.games small {
+.game-choice small {
   display: block;
   color: var(--gold-text);
 }

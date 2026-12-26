@@ -120,6 +120,20 @@ describe('the browser storage', () => {
     ])
   })
 
+  it('keeps how each game goes, as far as it is a choice that is offered', async () => {
+    const { games, ...before } = learner('l0')
+    const own = { speed: 70, words: 3, gap: 2 }
+    const odd = { rain: own, chain: { speed: 900, words: 40, gap: 'x' }, race: 5, journey: own }
+    const learners = [before, { ...learner('l1'), games: odd }]
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ learners }))
+    const saved = await new BrowserStorage().load()
+    expect(saved.learners.map((one) => one.games)).toEqual([
+      games,
+      // the journey has a speed alone
+      { ...games, rain: own, journey: { speed: 70, words: null, gap: null } },
+    ])
+  })
+
   it('gives the usual sounds where none, or an unknown one, was saved', async () => {
     const { sounds, ...before } = learner('a')
     const strange = { keys: 'bang', keysVolume: 900, music: 'yes', musicVolume: -1 }

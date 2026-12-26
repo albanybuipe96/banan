@@ -1,0 +1,56 @@
+/* Each game's settings, under it in the panel. */
+.games li {
+  position: relative;
+}
+/* on the game's own card, but a button of its own */
+.game-tune {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  width: 36px;
+  height: 36px;
+}
+.game-tune[aria-expanded='true'] {
+  background: var(--gold-wash);
+}
+.game-tune .app-icon {
+  color: var(--green);
+}
+.game-choice b {
+  padding-inline-end: 34px;
+}
+.game-settings {
+  margin: 6px 0 14px;
+  padding: 10px 4px 4px;
+}
+.game-settings h4 {
+  margin: 12px 0 4px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.game-settings .choice-row {
+  display: flex;
+}
+.game-settings .choice-row button {
+  flex: 1;
+  padding: 3px 4px;
+}
+.game-settings .choice-row button:first-child {
+  flex: none;
+  padding-inline: 12px;
+}
+.game-settings .slider b {
+  margin-inline-start: 8px;
+  font-weight: 600;
+  color: var(--green);
+}
+.as-it-came {
+  padding: 3px 18px;
+  background: var(--glass-tile);
+  border: 1px solid var(--glass-line);
+  border-radius: 99px;
+}
+.as-it-came:hover {
+  background: var(--sheet);
+}

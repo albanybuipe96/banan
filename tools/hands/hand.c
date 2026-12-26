@@ -134,45 +134,170 @@ static void bend(int i, V from, V to, V pole, float first) {
 static const float HOME_X[5] = {2.25f, 3.25f, 4.25f, 5.25f, 6.12f};
 #define PAD 0.36f /* the fingertip lies this far below the middle of its key */
 
+/*
+ * How the hand stands. A finger can't grow: it reaches a far key because the palm goes there. So the wrist's
+ * place and turn are looked for that bring the typing finger to its key at a natural bend, while the others
+ * stay where they lie as well as they can: the index and the thumb above all, which keep the hand's place
+ * by the ridge on its key and the space bar.
+ */
+typedef struct { float x, y, turn; } Stand;
+static const Stand AT_REST = {3.6f, 7.72f, 0.07f};
+/* a forearm's length behind the wrist at rest */
+#define ELBOW_X 2.9f
+#define ELBOW_Y 17.7f
+static V wrist, ahead, aside, slope;
+static const V UP = {0, 0, 1};
+
+static void stand(Stand at) {
+  ahead = v(sinf(at.turn), -cosf(at.turn), 0);
+  aside = v(cosf(at.turn), sinf(at.turn), 0);
+  wrist = v(at.x, at.y, 1.1f);
+  slope = norm(add(ahead, mul(UP, 0.13f)));
+}
+/* a place in the hand: towards the thumb, towards the fingers, up from the palm */
+static V inHand(float a, float b, float c) {
+  return add(wrist, add(mul(aside, a * S), add(mul(slope, b * S), mul(UP, c * S))));
+}
+static V rootOf(int i) {
+  return i == 4 ? inHand(0.88f, 0.55f, -0.3f) : inHand(KNUCKLES[i][0], KNUCKLES[i][1], KNUCKLES[i][2]);
+}
+
+/* where the fingertips lie at rest, and how much it matters that each stays there */
+static V homeOf(int i) {
+  return i == 4 ? v(HOME_X[4], 4.42f, 0.4f * S + 0.1f)
+                : v(HOME_X[i], 2.5f + PAD, 0.02f + SIZES[i][3] * S * 0.92f);
+}
+static const float STAYS[5] = {0.5f, 0.35f, 0.5f, 9.0f, 5.0f};
+
+/* a finger's share of its whole length, and its angle to the hand: what it does, and what it can do */
+typedef struct { float length, angle; } Reach;
+static const float LONGEST = 0.93f, SHORTEST = 0.5f;
+/* one that types is not curled up so much: the palm draws back from a near key */
+#define TYPING_SHORTEST 0.68f
+static const float SPREAD[5][2] = {{-0.62f, 0.12f}, {-0.3f, 0.03f}, {-0.16f, 0.21f}, {-0.12f, 0.5f},
+                                   {0.2f, 1.25f}};
+/* side by side, never across each other: the least angle between two neighbours */
+#define APART 0.1f
+
+static float boneLength(int i) { return (BONES[i][0] + BONES[i][1] + BONES[i][2]) * S; }
+static Reach reachOf(int i, V tip) {
+  V way = sub(tip, rootOf(i));
+  return (Reach){len(way) / boneLength(i), atan2f(dot(way, aside), dot(way, ahead))};
+}
+/* the angle of the finger that types, which the others keep to their own side of */
+static int typing = -1;
+static float typingAngle;
+/* the nearest place to `tip` that the finger comes to without being strained */
+static V within(int i, V tip) {
+  V root = rootOf(i);
+  Reach r = reachOf(i, tip);
+  float least = SPREAD[i][0], most = SPREAD[i][1];
+  if (typing >= 0 && i < 4) {
+    float side = typingAngle + (i - typing) * APART;
+    if (i < typing) { most = fminf(most, side); least = fminf(least, most); }
+    else { least = fmaxf(least, side); most = fmaxf(most, least); }
+  }
+  float angle = clampf(r.angle, least, most), z = tip.z - root.z;
+  float length = clampf(r.length, SHORTEST, LONGEST) * boneLength(i);
+  float flat = sqrtf(fmaxf(length * length - z * z, 0.01f));
+  V to = add(root, mul(add(mul(aside, sinf(angle)), mul(ahead, cosf(angle))), flat));
+  return v(to.x, to.y, tip.z);
+}
+
+static float square(float x) { return x * x; }
+static float past(float x, float a, float b) { return x < a ? a - x : x > b ? x - b : 0; }
+
+static Reach rested[5];
+static float strain(Stand at, int finger, V key) {
+  stand(at);
+  typing = finger;
+  if (finger >= 0) typingAngle = reachOf(finger, key).angle;
+  float cost = 0.25f * (square(at.x - AT_REST.x) + square(at.y - AT_REST.y)) +
+               2.0f * square(at.turn - AT_REST.turn);
+  for (int i = 0; i < 5; i++) {
+    if (i == finger) {
+      Reach r = reachOf(i, key);
+      cost += 4000 * (square(past(r.length, TYPING_SHORTEST, LONGEST)) +
+                      square(past(r.angle, SPREAD[i][0], SPREAD[i][1])));
+      /* the way is shared between the finger and the palm */
+      cost += 14 * square(r.length - rested[i].length) + 3 * square(r.angle - rested[i].angle);
+      continue;
+    }
+    V home = homeOf(i), tip = within(i, home);
+    /* the thumb may slide along the space bar, but not off it */
+    cost += STAYS[i] * (square(tip.x - home.x) * (i == 4 ? 0.12f : 1) + square(tip.y - home.y));
+  }
+  return cost;
+}
+
+/* the least strained stand, looked for in smaller and smaller steps */
+static Stand standFor(int finger, V key) {
+  stand(AT_REST);
+  typing = -1;
+  for (int i = 0; i < 5; i++) rested[i] = reachOf(i, homeOf(i));
+  if (finger < 0 || finger == 4) return AT_REST;
+  Stand best = AT_REST;
+  float least = strain(best, finger, key);
+  for (float step = 0.8f; step > 0.002f; step *= 0.7f)
+    for (int again = 0; again < 12; again++) {
+      Stand from = best;
+      for (int n = 0; n < 27; n++) {
+        Stand to = {from.x + (n % 3 - 1) * step, from.y + (n / 3 % 3 - 1) * step,
+                    from.turn + (n / 9 - 1) * step * 0.3f};
+        float cost = strain(to, finger, key);
+        if (cost < least) { least = cost; best = to; }
+      }
+      if (best.x == from.x && best.y == from.y && best.turn == from.turn) break;
+    }
+  return best;
+}
+
 static void pose(int finger, float keyX, float keyY) {
   active = finger;
-  float mx = 0, my = 0;
-  if (finger >= 0 && finger < 4) {
-    mx = keyX - HOME_X[finger];
-    my = keyY - 2.5f;
+  V key = v(keyX, keyY + PAD, 0);
+  if (finger >= 0 && finger < 4) key.z = SIZES[finger][3] * S * 0.92f - 0.03f;
+  Stand at = standFor(finger, key);
+  stand(at);
+  typing = finger < 4 ? finger : -1;
+  if (typing >= 0) typingAngle = reachOf(finger, key).angle;
+  if (getenv("SAY")) {
+    fprintf(stderr, "finger %d key %.2f %.2f: wrist %+.2f %+.2f turn %+.2f |", finger, keyX, keyY,
+            at.x - AT_REST.x, at.y - AT_REST.y, at.turn - AT_REST.turn);
+    for (int i = 0; i < 5; i++) {
+      V tip = i == finger && i < 4 ? key : within(i, homeOf(i)), off = sub(tip, homeOf(i));
+      Reach r = reachOf(i, tip);
+      fprintf(stderr, " %s%.2f %+.2f (%+.2f %+.2f)", i == finger ? "*" : "", r.length, r.angle, off.x, off.y);
+    }
+    fprintf(stderr, "\n");
   }
-  /* the hand goes most of the way with a far reach, and turns a little towards it */
-  float hx = mx * 0.6f, hy = my * 0.55f;
-  float yaw = 0.13f + 0.035f * mx - (finger == 0 ? 0.03f * my : 0);
-  V ahead = v(sinf(yaw), -cosf(yaw), 0), aside = v(cosf(yaw), sinf(yaw), 0), up = v(0, 0, 1);
-  V wrist = v(3.42f + hx, 8.3f + hy, 1.1f);
-  V slope = norm(add(ahead, mul(up, 0.13f)));
-#define LOCAL(a, b, c) \
-  add(wrist, add(mul(aside, (a)*S), add(mul(slope, (b)*S), mul(up, (c)*S))))
   palms = 0;
   static const float ROOTS[4] = {-0.62f, -0.24f, 0.16f, 0.55f};
   for (int i = 0; i < 4; i++) {
-    V knuckle = LOCAL(KNUCKLES[i][0], KNUCKLES[i][1], KNUCKLES[i][2]);
-    V tip = v(HOME_X[i] + hx, 2.5f + PAD + hy, 0);
-    /* the others stay near, a little above the keys */
-    tip.z = finger >= 0 && finger < 4 && finger != i ? 0.16f : 0.02f;
-    if (finger == i) tip = v(keyX, keyY + PAD, -0.03f);
-    tip.z += SIZES[i][3] * S * 0.92f;
-    bend(i, knuckle, tip, up, 1);
-    V root = LOCAL(ROOTS[i], 0.1f, 0.02f);
+    V knuckle = rootOf(i), tip = i == finger ? key : within(i, homeOf(i));
+    if (i != finger && finger >= 0 && finger < 4) {
+      /* those that stay touch their keys; one carried away from its own is held above the others */
+      V off = sub(tip, homeOf(i));
+      tip.z += 0.05f + 0.3f * smooth(0.15f, 0.9f, hypotf(off.x, off.y));
+    }
+    bend(i, knuckle, tip, UP, 1);
+    V root = inHand(ROOTS[i], 0.1f, 0.02f);
     palm[palms++] = (Cone){root, knuckle, 0.6f * S, (SIZES[i][0] - 0.01f) * S};
     /* the flesh of the palm, under the bones */
-    palm[palms++] = (Cone){LOCAL(ROOTS[i], 0.5f, -0.42f),
-                           LOCAL(KNUCKLES[i][0], KNUCKLES[i][1] - 0.5f, -0.5f), 0.6f * S, 0.5f * S};
-    tendon[i][0] = add(root, mul(up, 0.56f * S));
-    tendon[i][1] = add(knuckle, mul(up, SIZES[i][0] * S * 0.92f));
+    palm[palms++] = (Cone){inHand(ROOTS[i], 0.5f, -0.42f),
+                           inHand(KNUCKLES[i][0], KNUCKLES[i][1] - 0.5f, -0.5f), 0.6f * S, 0.5f * S};
+    tendon[i][0] = add(root, mul(UP, 0.56f * S));
+    tendon[i][1] = add(knuckle, mul(UP, SIZES[i][0] * S * 0.92f));
   }
-  V base = LOCAL(0.88f, 0.55f, -0.3f);
-  V thumb = v(HOME_X[4] + hx * 0.9f, 4.42f + hy * 0.8f, 0.4f * S + (finger == 4 ? -0.02f : 0.1f));
+  V base = rootOf(4), thumb = within(4, homeOf(4));
+  if (finger == 4) thumb.z -= 0.12f;
   bend(4, base, thumb, norm(v(0.9f, 0.25f, 0.55f)), 0.55f);
   palm[palms++] = (Cone){base, F[4].joint[1], 0.68f * S, 0.55f * S};
   for (int side = -1; side <= 1; side += 2) {
-    V near = LOCAL(side * 0.42f, 0.0f, 0.0f), far = LOCAL(side * 0.62f, -5.0f, 0.1f);
+    /* the elbow hardly moves, so the wrist bends: the forearm turns half as much as the hand */
+    float to = 0.5f * (at.turn + atan2f(at.x - ELBOW_X, ELBOW_Y - at.y));
+    V down = v(-sinf(to), cosf(to), -0.1f), across = v(cosf(to), sinf(to), 0);
+    V near = inHand(side * 0.42f, 0.0f, 0.0f);
+    V far = add(add(wrist, mul(down, 5 * S)), mul(across, side * 0.62f * S));
     palm[palms++] = (Cone){near, far, 0.66f * S, 0.85f * S};
   }
 }

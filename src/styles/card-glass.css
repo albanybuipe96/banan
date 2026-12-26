@@ -1,0 +1,72 @@
+/* How clear the glass of the path's cards is, as the learner chose (use-look.ts):
+     --solid   0% as it comes, 100% a plain sheet
+     --keep    100% as it comes, less for clearer glass
+   At the middle of the slider both leave the glass exactly as it is. */
+.path-page {
+  --kept: max(var(--keep), var(--least-glass));
+  --least-glass: 0%;
+}
+/* what is written on it must still be read over a dim valley */
+[data-light='dim'] .path-page {
+  --least-glass: 76%;
+}
+.path-page .chapter,
+.path-page .next-step {
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--sheet) var(--solid), var(--glass)) var(--kept),
+    transparent
+  );
+  backdrop-filter: blur(calc(22px * var(--frost))) saturate(1.35);
+}
+.path-page .lesson-card:not(:hover) {
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--sheet) var(--solid), var(--glass-tile)) var(--kept),
+    transparent
+  );
+}
+/* a locked one stays fainter than an open one */
+.path-page .lesson-card.locked:not(:hover) {
+  background: color-mix(
+    in srgb,
+    color-mix(
+        in srgb,
+        var(--sheet) calc(var(--solid) * 0.5),
+        color-mix(in srgb, var(--sheet) 30%, transparent)
+      )
+      var(--kept),
+    transparent
+  );
+}
+/* white edges aren't seen on a white sheet */
+.path-page .lesson-card {
+  border-color: color-mix(in srgb, var(--glass-line) var(--solid), var(--glass-edge));
+}
+/* the fainter words are nearly as dark as the others on clear glass, which also have a little of the sheet
+   around them */
+.path-page :is(.chapter, .next-step) {
+  --faint: color-mix(in srgb, var(--ink) calc(100% - var(--kept)), var(--ink-muted));
+}
+.path-page
+  :is(.chapter > header, .lesson-card h3, .lesson-part:disabled, .next-step h2, .next-progress p) {
+  color: var(--faint);
+}
+.path-page :is(.chapter > header, .lesson-card, .next-step) {
+  --halo: color-mix(in srgb, var(--sheet) calc(100% - var(--kept)), transparent);
+  text-shadow:
+    0 0 3px var(--halo),
+    0 0 9px var(--halo);
+}
+.path-page :is(.primary, .current) {
+  text-shadow: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .path-page .chapter,
+  .path-page .next-step,
+  .path-page .lesson-card:not(:hover) {
+    background: var(--glass);
+    backdrop-filter: none;
+  }
+}

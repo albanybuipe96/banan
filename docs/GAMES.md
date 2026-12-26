@@ -44,6 +44,28 @@ Each begins well under the learner's own pace (`paceOf`: the last ten practices 
 small part with every step (`harder`). One who types at their usual pace goes on for two or three
 minutes, which a test checks.
 
+## What a learner can choose
+
+The gear on each game in «الألعاب», and in the bar over a game being played (which stands still meanwhile):
+`components/panels/GameSettings.vue`. Kept with the learner, in `games` (`shared/game-tuning.ts`).
+
+| Game | Speed (50–200%) quickens | Words together | Seconds between |
+|---|---|---|---|
+| الـمطر | the fall, and how often words come | the most in the sky at once | one word and the next |
+| السلسلة | the time for each word | the words shown, this one and those to come | words: a rest before the time runs |
+| الـحفظ | how soon the line hides | the words in every line | lines |
+| السباق | the other | the words in every race | races |
+| الرحلة | the water | — | — |
+
+- **«تلقائي»** is the game as it was made: fitted to the learner, and growing harder by itself.
+- **The rules read `setup.tuning`** through `speedOf`, `gapOr` and `tuningOf` (`game.ts`). It may change in the
+  middle of a game: it holds from the next word on.
+- **In the rain,** a number of words also makes them come often enough to be so many. With both chosen, the
+  seconds are counted from when there is room for a word; with seconds alone, there is a word a lane at most.
+- **Every game still ends:** where words no longer come quicker, their fall (rain) or the time to read
+  (memory) has no least. A test plays the easiest that can be chosen.
+- A score counts for the best whatever was chosen.
+
 ## The journey
 
 Built around the maqāmāt of al-Ḥarīrī (the maintainer's idea), whose places and words it follows.

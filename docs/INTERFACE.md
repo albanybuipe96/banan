@@ -116,3 +116,11 @@ learner gets the language on the screen, and the list of learners is in that of 
 - **Time in the charts** runs the way the page is read, and so do their arrow keys.
 - **The desktop app's own menus and messages** (`electron/strings.ts`) take the language when it starts.
 - `tests/e2e/language.spec.ts` looks for Arabic left on the page and for anything that doesn't fit.
+
+## The glass of the lesson cards
+
+A slider under the themes, `choices.clearness`: 0 solid, 50 as it comes, 100 nearly clear. `domain/card-glass.ts`
+turns it into three CSS variables, set by `use-look.ts` and used in `styles/card-glass.css`, for the path page
+alone: its cards, their chapters and the column beside them. In the middle nothing differs from the glass
+of the themes. Over a dim valley it stays whiter however clear it is chosen, and on clear glass the
+fainter words darken, so that all can be read. A computer set to less transparency has plain sheets.

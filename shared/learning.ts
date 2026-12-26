@@ -3,6 +3,8 @@
  * and by the desktop app's database, so both agree on its shape.
  */
 
+import type { GamesTuning } from './game-tuning'
+
 /** `mac` has the letters where a PC has them, `mac-apple` where Apple has them. */
 export type LayoutId = 'mac' | 'mac-apple' | 'windows'
 
@@ -93,18 +95,22 @@ export interface Choices {
   marks: MarksLevel
   /** Of the interface: what is typed is always Arabic. */
   language: LanguageId
+  /** How clear the glass of the lesson cards is: 0 solid, 50 as it comes, 100 nearly not there. */
+  clearness: number
 }
 export const CHOICES: { readonly [Name in keyof Choices]: readonly Choices[Name][] } = {
   theme: ['green', 'lapis', 'wine', 'night'],
   textSize: ['small', 'usual', 'large'],
   marks: ['gentle', 'usual', 'strict'],
   language: ['ar', 'en'],
+  clearness: Array.from({ length: 21 }, (_, index) => index * 5),
 }
 export const DEFAULT_CHOICES: Choices = {
   theme: 'green',
   textSize: 'usual',
   marks: 'usual',
   language: 'ar',
+  clearness: 50,
 }
 
 export interface Learner {
@@ -117,6 +123,7 @@ export interface Learner {
   sounds: Sounds
   background: BackgroundId
   choices: Choices
+  games: GamesTuning
   /**
    * What is before this lesson is open, whatever the attempts say: the placement test put the learner
    * here, or the marks were made stricter when they had come so far. 1 at first.
