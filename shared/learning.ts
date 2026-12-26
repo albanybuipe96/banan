@@ -88,6 +88,10 @@ export type MarksLevel = 'gentle' | 'usual' | 'strict'
 
 export type LanguageId = 'ar' | 'en'
 
+/** How many birds or fish live in the background. */
+export type LifeAmount = 'none' | 'few' | 'many'
+const LIFE_AMOUNTS: readonly LifeAmount[] = ['none', 'few', 'many']
+
 /** Smaller choices, kept together. */
 export interface Choices {
   theme: ThemeId
@@ -97,6 +101,9 @@ export interface Choices {
   language: LanguageId
   /** How clear the glass of the lesson cards is: 0 solid, 50 as it comes, 100 nearly not there. */
   clearness: number
+  birds: LifeAmount
+  /** In the valley's lake: the stars have no water. */
+  fish: LifeAmount
 }
 export const CHOICES: { readonly [Name in keyof Choices]: readonly Choices[Name][] } = {
   theme: ['green', 'lapis', 'wine', 'night'],
@@ -104,6 +111,8 @@ export const CHOICES: { readonly [Name in keyof Choices]: readonly Choices[Name]
   marks: ['gentle', 'usual', 'strict'],
   language: ['ar', 'en'],
   clearness: Array.from({ length: 21 }, (_, index) => index * 5),
+  birds: LIFE_AMOUNTS,
+  fish: LIFE_AMOUNTS,
 }
 export const DEFAULT_CHOICES: Choices = {
   theme: 'green',
@@ -111,6 +120,8 @@ export const DEFAULT_CHOICES: Choices = {
   marks: 'usual',
   language: 'ar',
   clearness: 50,
+  birds: 'none',
+  fish: 'none',
 }
 
 export interface Learner {

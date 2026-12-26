@@ -30,6 +30,8 @@ export async function openAsLearner(
           marks: 'usual',
           language: 'ar',
           clearness: 50,
+          birds: 'none',
+          fish: 'none',
         },
         games: DEFAULT_GAMES,
         startsAt: 1,

@@ -12,7 +12,9 @@ import {
   type Sheet,
   type Size,
 } from './paint'
-import type { Backdrop } from './backdrop'
+import { NO_LIFE, type Backdrop, type Life } from './backdrop'
+import { birdsAt, showBird, type Distance } from './birds'
+import { showFish } from './fish'
 import { towards } from './scene'
 import { LANDS, PAINTERS, paintSky, SHORE, SPEEDS, type Land } from './valley-lands'
 import { HOURS, type HourId, type HourLook } from './valley-hours'
@@ -43,6 +45,7 @@ export class Valley implements Backdrop {
   private goal = 0
   private light = 0
   private shadow = 0
+  private life: Life = NO_LIFE
   private readonly motes = Array.from({ length: MOTES }, (_, index) => {
     const random = seededRandom(index + 40)
     return { x: random(), y: 0.3 + random() * 0.65, pace: 0.4 + random(), size: 1 + random() * 1.8 }
@@ -65,6 +68,9 @@ export class Valley implements Backdrop {
     this.now = this.paint(HOURS[hour])
   }
 
+  keep(life: Life) {
+    this.life = life
+  }
   travel(characters: number) {
     this.goal += characters * STRIDE
   }
@@ -75,6 +81,8 @@ export class Valley implements Backdrop {
     this.shadow = 1
   }
   get isLively(): boolean {
+    // wings and fins look stiff when shown less often
+    if (this.life.birds !== 'none' || this.life.fish !== 'none') return true
     return this.goal - this.road > 4 || this.light > 0.02 || this.shadow > 0.02 || this.fade > 0
   }
 
@@ -133,12 +141,22 @@ export class Valley implements Backdrop {
     brush.drawImage(sky.image, 0, 0, width, height)
     showTiled(brush, clouds[0]!, this.time * 0.006, 0, width)
     land('far')
+    this.showBirds(brush, look, 'far')
     land('middle')
     showTiled(brush, clouds[1]!, this.time * 0.013, 0, width)
     this.showLake(brush, look)
+    const { time, road, life } = this
+    showFish(brush, this.size, { time, road, amount: life.fish }, look.fish)
     land('shore')
+    this.showBirds(brush, look, 'near')
     land('hill')
     land('near')
+  }
+
+  private showBirds(brush: Brush, look: HourLook, distance: Distance) {
+    for (const bird of birdsAt(this.life.birds, distance, this.size, this.time)) {
+      showBird(brush, bird, look.birds[distance])
+    }
   }
 
   /** The lake, with the light of the sky on it, broken by small waves. */

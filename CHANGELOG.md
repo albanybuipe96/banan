@@ -91,3 +91,4 @@ The first version.
   and the fonts and icons. It opens from the app's name in the bar, the help and the desktop menu.
 - The Mac app is built and tried on GitHub too, for Apple silicon and for Intel, and is signed on the spot, so that
   a downloaded copy opens.
+- Birds in the sky and fish in the lake, few or many, for a learner who chooses them in the settings.
