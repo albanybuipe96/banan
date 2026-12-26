@@ -12,6 +12,9 @@ const PIXELS_TO_A_KEY = 104
 const QUALITY = 84
 const FINGERS = ['little', 'ring', 'middle', 'index', 'thumb']
 
+/** Wide keys are met at their near side, this far from their middle. */
+const NEAR_SIDE = { Backspace: -0.45, ShiftLeft: 0.6, ShiftRight: -0.8 }
+
 const root = resolve(import.meta.dirname, '../..')
 const into = join(root, 'src/assets/hands')
 const work = mkdtempSync(join(tmpdir(), 'hands-'))
@@ -32,8 +35,7 @@ await vite.close()
 
 const line = (hand, at, finger) => {
   const { x: middle, y } = KEY_CENTRES.mac.get(at) ?? { x: 0, y: 0 }
-  // a wide key: the little finger meets its near side
-  const x = at === 'Backspace' ? middle - 0.45 : middle
+  const x = middle + (NEAR_SIDE[at] ?? 0)
   const number = finger ? FINGERS.indexOf(finger) : -1
   return `${join(work, `${hand}-${at}.pam`)} ${hand === 'left' ? 0 : 1} ${number} ${x} ${y}`
 }

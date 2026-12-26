@@ -85,3 +85,5 @@ The first version.
 - Settings for each game: its speed, how many words come together, and the seconds between them (الرحلة has
   its speed alone). They can be changed while playing.
 - A slider for the glass of the lesson cards, from solid to clear.
+- The hands reach far keys as real ones do: the palm goes there, while the index keeps to its ridge and the
+  thumb to the space bar. No finger is stretched any more, and each lies on its key.
