@@ -45,17 +45,24 @@ const about = await app.evaluate(({ app }) => ({
 expect(about.version).toBe(version)
 done(`it opens, and is version ${version}`)
 
-/** Chooses from the app's own menus, as the mouse does, or on a Mac the shortcut beside the item. */
+/** Chooses from the app's own menus. */
 const choose = (find) =>
   app.evaluate(({ BrowserWindow, Menu }, { role, label }) => {
     const items = Menu.getApplicationMenu().items.flatMap(({ submenu }) => submenu?.items ?? [])
     const item = items.find((one) => (role ? one.role === role : label.includes(one.label)))
+    if (!item) throw new Error(`the menus have no ${role ?? label}`)
+    // the Mac runs its editing commands itself, by the name that ⌘V and its item both send
+    if (role && process.platform === 'darwin') return Menu.sendActionToFirstResponder(`${role}:`)
     const window = BrowserWindow.getAllWindows()[0]
     item.click(undefined, window, window.webContents)
   }, find)
 
 await app.evaluate(({ clipboard }, name) => clipboard.writeText(name), NAME)
 await page.locator('input').first().focus()
+await app.evaluate(({ app, BrowserWindow }) => {
+  app.focus({ steal: true })
+  BrowserWindow.getAllWindows()[0].focus()
+})
 await choose({ role: 'paste' })
 await expect(page.locator('input').first()).toHaveValue(NAME)
 done('Edit ▸ Paste pastes into a field')
