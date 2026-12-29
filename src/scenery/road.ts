@@ -5,6 +5,7 @@
 import { seededRandom } from '@/domain/drills/random'
 import { CITIES } from '@/domain/games/cities'
 import { wayGone, type Journey } from '@/domain/games/journey'
+import { AlHarith } from './al-harith'
 import { paintCity } from './city'
 import { CITY_PLANS } from './city-plans'
 import { smoothNoise } from './noise'
@@ -24,7 +25,7 @@ import {
 } from './paint'
 import { ROAD_LANDS, type RoadLand } from './road-lands'
 import { towards, type Scene } from './scene'
-import { HOURS } from './valley-hours'
+import { HOURS, type HourId } from './valley-hours'
 
 /** How fast each part of the land goes by, from the furthest. */
 const SPEEDS = { far: 0.03, middle: 0.1, near: 0.5, front: 1 }
@@ -37,6 +38,10 @@ const CITY_TALL = 0.27
 const SMALLEST = 0.16
 
 interface Painted {
+  hourId: HourId
+  /** How high the ground beside the road is, along its sheet. */
+  crest: (x: number) => number
+  rider: AlHarith
   hour: (typeof HOURS)[keyof typeof HOURS]
   sky: Sheet
   clouds: Sheet
@@ -152,6 +157,7 @@ function paintGround(brush: Brush, size: Size, land: RoadLand, isFront: boolean)
     const tall = size.height * (isFront ? 0.15 : 0.062) * (0.7 + random() * 0.6)
     TREES[land.trees](brush, x, line(x) + 4, tall, colour, random())
   }
+  return line
 }
 
 export class Road implements Scene<Journey> {
@@ -171,10 +177,10 @@ export class Road implements Scene<Journey> {
     this.size = size
     this.sharpness = sharpness
     this.before = null
-    if (this.goal >= 0) this.now = this.paint(this.goal)
+    if (this.now) this.now = this.paint(this.goal, this.now.rider)
   }
 
-  private paint(place: number): Painted {
+  private paint(place: number, rider: AlHarith): Painted {
     const { size, sharpness } = this
     const { id } = CITIES[place]!
     const land = ROAD_LANDS[id]
@@ -182,9 +188,13 @@ export class Road implements Scene<Journey> {
     const sheet = (across: number, paint: (brush: Brush, whole: Size) => void) =>
       paintSheet({ width: size.width * across, height: size.height }, sharpness, paint)
     const tall = size.height * CITY_TALL
+    let crest: Painted['crest'] = () => size.height * 0.74
     const around = { width: tall * plan.wide * 2.5, height: tall * 1.35 }
     return {
+      rider,
       hour: HOURS[land.hour],
+      hourId: land.hour,
+      crest: (x) => crest(x),
       sky: sheet(1, (brush, whole) => paintSky(brush, whole, land)),
       clouds: paintSheet({ width: size.width * 1.4, height: size.height }, 0.5, (brush, whole) =>
         paintClouds(brush, whole, {
@@ -198,7 +208,9 @@ export class Road implements Scene<Journey> {
         paintCity(brush, whole.width / 2, whole.height - tall * 0.04, tall, plan),
       ),
       near: sheet(1.6, (brush, whole) => paintGround(brush, whole, land, false)),
-      front: sheet(1.5, (brush, whole) => paintGround(brush, whole, land, true)),
+      front: sheet(1.5, (brush, whole) => {
+        crest = paintGround(brush, whole, land, true)
+      }),
     }
   }
 
@@ -210,15 +222,20 @@ export class Road implements Scene<Journey> {
       this.wayBefore = this.way
       this.fade = this.before ? FADE : 0
       this.goal = goal
-      this.now = this.paint(goal)
+      this.now = this.paint(goal, new AlHarith(game.phase === 'resting'))
       this.way = wayGone(game)
     }
     const way = towards(this.way, wayGone(game), ms, 500)
     const characters = 6 * Math.max(game.line.length, 30)
     this.road += Math.max(way - this.way, 0) * characters * STRIDE
     this.way = way
+    this.now?.rider.move(ms, this.goingOf(game), this.size)
     this.fade = Math.max(this.fade - ms, 0)
     if (!this.fade) this.before = null
+  }
+
+  private goingOf({ phase, left, time }: Journey) {
+    return { isResting: phase === 'resting', road: this.road, water: time ? left / time : 1 }
   }
 
   show(brush: Brush) {
@@ -252,7 +269,14 @@ export class Road implements Scene<Journey> {
       ...([city.width * size, city.height * size] as const),
     )
     tiled('near')
-    tiled('front')
+    const { front, crest, hourId, rider } = painted
+    const along = (across: number) => {
+      const place = (across - this.road * SPEEDS.front) % front.width
+      return crest(place < 0 ? place + front.width : place)
+    }
+    if (!rider.isAway) tiled('front')
+    rider.show(brush, this.size, hourId, along)
+    if (rider.isAway) tiled('front')
   }
 
   /** Dust and seeds in the wind. */

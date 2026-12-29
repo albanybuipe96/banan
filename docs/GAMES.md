@@ -104,8 +104,8 @@ than they are.
 ## The scenes
 
 Behind each game is a landscape as large as the window, painted in code (`src/scenery/`): no pictures,
-no people, no animals. (The background of the app may have birds and fish, for a learner who chooses them: see
-`docs/INTERFACE.md`.)
+no people and no animals but the traveller of the journey (below). (The background of the app may have birds and
+fish, for a learner who chooses them: see `docs/INTERFACE.md`.)
 
 | Game | Scene | What moves it |
 |---|---|---|
@@ -114,6 +114,17 @@ no people, no animals. (The background of the app may have birds and fish, for a
 | الـحفظ | an old library at night (`library.ts`) | the lamps sink while the line is hidden, and more are lit as lines are remembered |
 | السباق | a desert road (`desert.ts`) | the land goes by as fast as one types; each race won brings night, dawn or dusk |
 | الرحلة | the land around each city (`road.ts`, `road-lands.ts`, `city.ts`, `city-plans.ts`) | the city ahead grows with every letter, and each has its own land and hour |
+
+**Al-Ḥārith b. Hammām** rides the journey's road, as the maintainer asked: the lines are in his voice. He has a
+cloak and a turban, and no face (`rider.ts`); his camel paces, the two legs of a side together (`camel.ts`).
+`al-harith.ts` moves them:
+
+- they go as far as is typed, over the ground as it rises and falls, and stand when nothing is typed;
+- as the water goes down, the skin at the camel's side empties and its head hangs;
+- come to a city, he rides away to it, the camel kneels, and he waits on his feet until one sets off;
+- they have the light of each hour (`TRAVELLER_COLOURS`).
+
+Abū Zayd al-Sarūjī, in the disguise of each city's maqāmah, may come later.
 
 - A scene has three parts (`scene.ts`): `fit` paints its sheets for a size of window, `move` lets time
   pass with the game as it is, `show` puts the sheets together. Painting once and only moving
