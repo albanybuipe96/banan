@@ -4,7 +4,6 @@
 import { computed } from 'vue'
 import JourneyMap from './JourneyMap.vue'
 import TypedWord from './TypedWord.vue'
-import StarMark from '@/components/common/StarMark.vue'
 import { MAQAMAT } from '@/content/maqamat'
 import { CITIES } from '@/domain/games/cities'
 import { wayGone, type Journey } from '@/domain/games/journey'
@@ -62,7 +61,7 @@ const said = computed(() => {
   <div v-else class="journey-road">
     <div class="track own" :style="{ '--share': wayGone(game) }">
       <span class="journey-goal">{{ t.journey.to(game.city + 1) }}</span>
-      <b><StarMark :size="30" /></b>
+      <b />
     </div>
     <p dir="rtl" class="game-line"><TypedWord :word="game.line" :typed="game.typed" /></p>
     <template v-if="said">

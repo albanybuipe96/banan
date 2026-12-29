@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 1.0.0 (26 December 2026)
+## 1.0.0 (29 December 2026)
 
 The first version.
 
@@ -92,3 +92,5 @@ The first version.
 - The Mac app is built and tried on GitHub too, for Apple silicon and for Intel, and is signed on the spot, so that
   a downloaded copy opens.
 - Birds in the sky and fish in the lake, few or many, for a learner who chooses them in the settings.
+- Al-Ḥārith b. Hammām, who tells the maqāmāt, rides the journey's road on his camel: he goes as one types, and
+  waits at each city.

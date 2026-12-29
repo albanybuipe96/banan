@@ -17,6 +17,14 @@
   inset: auto auto 14px 0;
   font: 700 1.15rem/1.4 var(--font-title);
 }
+/* al-Ḥārith himself rides in the scene: here is only how far he has come */
+.journey-road .track.own b {
+  right: calc(var(--share) * (100% - 14px));
+  width: 14px;
+  height: 14px;
+  bottom: -8px;
+  box-shadow: 0 0 12px 4px rgb(255 210 122 / 70%);
+}
 /* water in a long glass, which goes down */
 .water {
   position: relative;
