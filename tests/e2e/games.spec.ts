@@ -154,12 +154,16 @@ test('the journey: along a maqāmah to its city, and on another day from there',
   await openAsLearner(page, before(26))
   await play(page, NAMES[4]!)
   await expect(page.locator('.journey-said h2')).toHaveText('البصرة')
+  // Abū Zayd is met in the cities ahead, and not on the road
+  await expect(page.locator('.journey-abu-zayd')).toHaveCount(0)
   await page.keyboard.press('Enter')
   await expect(page.locator('.journey-goal')).toHaveText('صنعاء')
   await expect(page.locator('.journey-vowels')).toContainText('غارِبَ الاغتِرابِ')
   await expect(page.locator('.journey-meaning')).toHaveText('الغارِب: مقدَّم سنام البعير')
+  await expect(page.locator('.journey-abu-zayd')).toHaveCount(0)
   for (let i = 0; i < 6; i++) await type(page, await page.locator('.game-line').innerText())
   await expect(page.locator('.journey-said h2')).toHaveText('صنعاء')
+  await expect(page.locator('.journey-abu-zayd')).toContainText('أُهْبَةُ السّياحَةِ')
   await expect(page.locator('.journey-map .reached')).toHaveCount(2)
   await expect(page.locator('.journey-words p')).toHaveCount(6)
   await page.reload()
@@ -230,9 +234,17 @@ test('the journey fits a small window in every city and on every road, in Englis
       const isBroken = line
         ? line.clientHeight > parseFloat(getComputedStyle(line).fontSize) * 2.6
         : false
-      return { outside: outside.length, over: over.length, isBroken }
+      const name = document.querySelector('.journey-abu-zayd')?.getBoundingClientRect()
+      const keyboard = document.querySelector('.keyboard')!.getBoundingClientRect()
+      const card = document.querySelector('.journey-card')?.getBoundingClientRect()
+      const isNameOver =
+        !!name &&
+        (name.left < 0 ||
+          name.right > keyboard.left ||
+          (name.right > card!.left && name.top < card!.bottom))
+      return { outside: outside.length, over: over.length, isBroken, isNameOver }
     })
-  const none = { outside: 0, over: 0, isBroken: false }
+  const none = { outside: 0, over: 0, isBroken: false, isNameOver: false }
   for (const language of ['ar', 'en']) {
     for (const score of [0, 1, 2, 3, 4]) {
       await page.evaluate(

@@ -3,8 +3,9 @@
  * Around each city is a land of its own; setting off, one land gives way to the next.
  */
 import { seededRandom } from '@/domain/drills/random'
-import { CITIES } from '@/domain/games/cities'
+import { CITIES, type CityId } from '@/domain/games/cities'
 import { wayGone, type Journey } from '@/domain/games/journey'
+import { showAbuZayd } from './abu-zayd'
 import { AlHarith } from './al-harith'
 import { paintCity } from './city'
 import { CITY_PLANS } from './city-plans'
@@ -38,6 +39,7 @@ const CITY_TALL = 0.27
 const SMALLEST = 0.16
 
 interface Painted {
+  id: CityId
   hourId: HourId
   /** How high the ground beside the road is, along its sheet. */
   crest: (x: number) => number
@@ -191,6 +193,7 @@ export class Road implements Scene<Journey> {
     let crest: Painted['crest'] = () => size.height * 0.74
     const around = { width: tall * plan.wide * 2.5, height: tall * 1.35 }
     return {
+      id,
       rider,
       hour: HOURS[land.hour],
       hourId: land.hour,
@@ -269,7 +272,7 @@ export class Road implements Scene<Journey> {
       ...([city.width * size, city.height * size] as const),
     )
     tiled('near')
-    const { front, crest, hourId, rider } = painted
+    const { id, front, crest, hourId, rider } = painted
     const along = (across: number) => {
       const place = (across - this.road * SPEEDS.front) % front.width
       return crest(place < 0 ? place + front.width : place)
@@ -277,6 +280,8 @@ export class Road implements Scene<Journey> {
     if (!rider.isAway) tiled('front')
     rider.show(brush, this.size, hourId, along)
     if (rider.isAway) tiled('front')
+    // he is seen as al-Ḥārith comes near
+    showAbuZayd(brush, this.size, id, this.time, Math.min(Math.max(rider.arrival * 2 - 0.4, 0), 1))
   }
 
   /** Dust and seeds in the wind. */
