@@ -4,6 +4,7 @@
 import { computed } from 'vue'
 import JourneyMap from './JourneyMap.vue'
 import TypedWord from './TypedWord.vue'
+import { ABU_ZAYD } from '@/content/abu-zayd'
 import { MAQAMAT } from '@/content/maqamat'
 import { CITIES } from '@/domain/games/cities'
 import { wayGone, type Journey } from '@/domain/games/journey'
@@ -29,6 +30,11 @@ const stop = computed(() => {
 })
 const go = () => (store.isOver ? store.start('journey') : store.setOff())
 
+/** He is met in the cities, and only when one has come there. */
+const abuZayd = computed(() =>
+  props.game.phase === 'resting' ? ABU_ZAYD[CITIES[props.game.city]!.id] : undefined,
+)
+
 const said = computed(() => {
   const { city, lines } = props.game
   return linesOf(city + 1)[lines]
@@ -37,6 +43,10 @@ const said = computed(() => {
 
 <template>
   <div v-if="game.phase === 'resting' || isStopped" class="journey-stop">
+    <p v-if="abuZayd" class="journey-abu-zayd" :class="{ seated: abuZayd.isSeated }">
+      <b>{{ t.journey.abuZayd }}</b>
+      <span>{{ abuZayd[currentLanguage()] }}</span>
+    </p>
     <div class="journey-card">
       <JourneyMap :city="game.city" />
       <div v-if="linesOf(game.city).length" class="journey-words">

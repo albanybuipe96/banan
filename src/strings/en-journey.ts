@@ -22,6 +22,7 @@ export const journey = {
   title: (city: number) => cityLines[city]![0],
   about: (city: number) => cityLines[city]![1],
   words: 'Some of its words',
+  abuZayd: 'Abū Zayd al-Sarūjī',
   setOff: (next: number) => `On to ${cityNames[next]}`,
   to: (next: number) => cityNames[next]!,
   water: 'Water',

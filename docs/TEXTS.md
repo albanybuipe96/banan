@@ -47,6 +47,9 @@ shortened from al-Sharīshī's شرح مقامات الحريري (Shamela 760),
 | الكوفية | 47, 48, 49 | 134, 136, 137, 139 |
 | المراغية | 57, 59, 60, 61, 62 | 157, 160, 162, 165, 167 |
 
+How Abū Zayd looks in each city (`src/content/abu-zayd.ts`) is from the same edition, pages 19 (الصنعانية), 29
+(الحلوانية), 45 (الدمياطية), 48 (الكوفية) and 57 (المراغية); the أهبة السياحة is explained by al-Sharīshī on 1/41.
+
 - Words that only join a line to the one before are left off at its beginning («لمّا اقتعدت» ← اقتعدت).
 - «وأسكنتَ الدارَ بانيَها» follows al-Sharīshī; the other copy has «ثانيَها», a slip. Its «دُمياط» is written
   دِمياط, and «الى» إلى.

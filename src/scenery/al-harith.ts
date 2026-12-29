@@ -109,6 +109,10 @@ export class AlHarith {
     this.water = towards(this.water, isResting ? 1 : water, ms, 300)
   }
 
+  /** How far he has come from the road to the city's gate, from 0 to 1. */
+  get arrival() {
+    return this.arrived
+  }
   /** He has left the road, and what stands beside it is before him. */
   get isAway() {
     return this.arrived > 0.06

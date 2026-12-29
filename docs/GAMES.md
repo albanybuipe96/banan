@@ -104,7 +104,7 @@ than they are.
 ## The scenes
 
 Behind each game is a landscape as large as the window, painted in code (`src/scenery/`): no pictures,
-no people and no animals but the traveller of the journey (below). (The background of the app may have birds and
+no people and no animals but al-Ḥārith, Abū Zayd and the camel of the journey (below). (The background of the app may have birds and
 fish, for a learner who chooses them: see `docs/INTERFACE.md`.)
 
 | Game | Scene | What moves it |
@@ -124,7 +124,21 @@ cloak and a turban, and no face (`rider.ts`); his camel paces, the two legs of a
 - come to a city, he rides away to it, the camel kneels, and he waits on his feet until one sets off;
 - they have the light of each hour (`TRAVELLER_COLOURS`).
 
-Abū Zayd al-Sarūjī, in the disguise of each city's maqāmah, may come later.
+**Abū Zayd al-Sarūjī** is in each city as al-Ḥārith finds him there, large at the left of the keyboard
+(`abu-zayd.ts`, with `person.ts` for the cloak, the turban and the arms; he has no face either). His name is
+over him, with al-Ḥarīrī's own words for how he looks (`content/abu-zayd.ts`; the pages are in `docs/TEXTS.md`):
+
+| City | Who he seems | In the book |
+|---|---|---|
+| صنعاء | a preacher with the staff, water skin and wool of a wandering worshipper | «عليه أهبة السياحة»، and al-Sharīshī's explanation of it |
+| حلوان | a shabby man with a thick beard, among the books | «ذو لحية كثة وهيئة رثة»، in «دار كتبها» |
+| دمياط | a traveller talking with his son | «وعليهما بردان رثان» |
+| الكوفة | a guest bent by travel, who knocks at the door at night | «محقوقفا مصفرا» |
+| الـمراغة | a man sitting at the edge, who gives out a letter without dots, then with | «كهل جالس في الحاشية» |
+
+- He isn't in البصرة, where the road begins, for he hasn't been met yet; nor on the road. Cities added later need
+  his guise in `GUISES` and `ABU_ZAYD`: a test asks for both.
+- The books, the bookstand, the carpet, the sheet and the patches are ours, to show the place.
 
 - A scene has three parts (`scene.ts`): `fit` paints its sheets for a size of window, `move` lets time
   pass with the game as it is, `show` puts the sheets together. Painting once and only moving

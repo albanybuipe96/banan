@@ -177,3 +177,40 @@
   stroke-linejoin: round;
   paint-order: stroke;
 }
+
+/* Abū Zayd's name over his head, where the scene has him: at the left, beside the keyboard */
+.journey-abu-zayd {
+  position: fixed;
+  z-index: 2;
+  left: 1.2vw;
+  bottom: 27.5vh;
+  width: 16.4vw;
+  padding: 6px 10px 8px;
+  text-align: center;
+  font-size: clamp(0.76rem, 2vh, 1.05rem);
+  line-height: 1.6;
+  color: rgb(255 250 240 / 96%);
+  background: rgb(14 22 34 / 64%);
+  border: 1px solid rgb(255 250 240 / 26%);
+  border-radius: 14px;
+  text-shadow: none;
+  text-wrap: balance;
+  /* after al-Ḥārith has set out towards him */
+  animation: abu-zayd-seen 900ms 700ms ease-out backwards;
+}
+.journey-abu-zayd.seated {
+  bottom: 21vh;
+}
+@keyframes abu-zayd-seen {
+  from {
+    opacity: 0;
+  }
+}
+.journey-abu-zayd b {
+  display: block;
+  font: 700 1.2em/1.5 var(--font-title);
+  color: #ffd27a;
+}
+.journey-abu-zayd:dir(rtl) span {
+  font: 1.16em/1.7 var(--font-letters);
+}

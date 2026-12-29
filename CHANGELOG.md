@@ -94,3 +94,5 @@ The first version.
 - Birds in the sky and fish in the lake, few or many, for a learner who chooses them in the settings.
 - Al-Ḥārith b. Hammām, who tells the maqāmāt, rides the journey's road on his camel: he goes as one types, and
   waits at each city.
+- Abū Zayd al-Sarūjī is met in each city of the journey, in the disguise he wears in its maqāmah, with
+  al-Ḥarīrī's words for how he looks.
